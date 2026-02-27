@@ -62,7 +62,7 @@ export default function Home() {
             Thought leaders In Front End digital Transformation
           </h1>
           <p className={styles.description}>
-            Elasticmind is more than just a software development company. We’re
+            Elasticmind is more than just a software development company. We're
             a team of people driven by innovation who pull off the impossible
             with the blend of the brightest technological minds and edge
             technologies.
@@ -80,19 +80,37 @@ export default function Home() {
           <div className={styles.carouselCardWrapper}>
             <h2 className={styles.titleCarousel}>Priorities</h2>
 
-            <Carousel key="carousel-priorities">
+            {/* Carousel — desktop */}
+            <div className={styles.carouselDesktop}>
+              <Carousel key="carousel-priorities">
+                {priorities.map((priority) => (
+                  <motion.div
+                    key={priority.id}
+                    className={styles.containerCard}
+                  >
+                    <div className={styles.card}>
+                      <CardPriority
+                        category={priority.category}
+                        title={priority.title}
+                        listDescription={priority.listDescription}
+                      />
+                    </div>
+                  </motion.div>
+                ))}
+              </Carousel>
+            </div>
+
+            {/* Grid — mobile */}
+            <div className={styles.gridMobile}>
               {priorities.map((priority) => (
-                <motion.div key={priority.id} className={styles.containerCard}>
-                  <div className={styles.card}>
-                    <CardPriority
-                      category={priority.category}
-                      title={priority.title}
-                      listDescription={priority.listDescription}
-                    />
-                  </div>
-                </motion.div>
+                <CardPriority
+                  key={priority.id}
+                  category={priority.category}
+                  title={priority.title}
+                  listDescription={priority.listDescription}
+                />
               ))}
-            </Carousel>
+            </div>
           </div>
         </div>
 
@@ -188,7 +206,6 @@ export default function Home() {
         <div id="portfolio" className={styles.businesses}>
           <h2 className={styles.titleCarousel}>Businesses</h2>
           <div className={styles.businessesContent}>
-            {" "}
             <p className={styles.businessesText}>
               Depending on{" "}
               <span className={styles.businessesEmphasis}>business</span>{" "}
@@ -282,7 +299,6 @@ export default function Home() {
                 </button>
               </div>
               <div className={styles.buttonsDivisor}>
-                {" "}
                 <button
                   onClick={() => handleChangeService("Partnerships & Sales")}
                   className={`${styles.buttonContact} ${
@@ -374,7 +390,6 @@ export default function Home() {
         </div>
 
         <div className={styles.footer}>
-          {" "}
           <Footer />
         </div>
       </section>

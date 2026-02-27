@@ -12,11 +12,11 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function handleLogoClick() {
-    if (window.innerWidth <= 620) {
-      setMenuOpen((prev) => !prev);
-    } else {
-      router.push("/");
-    }
+    router.push("/");
+  }
+
+  function toggleMenu() {
+    setMenuOpen((prev) => !prev);
   }
 
   function handleItemClick(section: string) {
@@ -37,39 +37,42 @@ export function Header() {
           }`}
         >
           <ul className={styles.listLinks}>
-            <li
-              className={styles.listItem}
-              onClick={() => handleItemClick("clients")}
-            >
-              For Clients
-            </li>
-            <li
-              className={styles.listItem}
-              onClick={() => handleItemClick("services")}
-            >
-              Services
-            </li>
-            <li
-              className={styles.listItem}
-              onClick={() => handleItemClick("portfolio")}
-            >
-              Portfolio
-            </li>
-            <li
-              className={styles.listItem}
-              onClick={() => handleItemClick("careers")}
-            >
-              Careers
-            </li>
-            <li
-              className={styles.listItem}
-              onClick={() => handleItemClick("blog")}
-            >
-              Blog
-            </li>
+            {[
+              { label: "For Clients", section: "clients" },
+              { label: "Services", section: "services" },
+              { label: "Portfolio", section: "portfolio" },
+              { label: "Careers", section: "careers" },
+              { label: "Blog", section: "blog" },
+            ].map(({ label, section }) => (
+              <li
+                key={section}
+                className={styles.listItem}
+                onClick={() => handleItemClick(section)}
+              >
+                {label}
+              </li>
+            ))}
           </ul>
+
+          <button
+            className={styles.buttonMobile}
+            onClick={() => handleItemClick("contact")}
+          >
+            Get in touch
+          </button>
         </nav>
       </section>
+
+      <button
+        className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`}
+        onClick={toggleMenu}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
 
       <section className={styles.rightContent}>
         <button

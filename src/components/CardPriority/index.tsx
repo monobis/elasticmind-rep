@@ -30,8 +30,8 @@ export function CardPriority({
         className={styles.button}
         onClick={() => handleScrollToSection("blog")}
       >
-        <span className={styles.buttonText}>Visit Blog</span>
-        <ArrowRight />
+        <span>Visit Blog</span>
+        <ArrowRight size={16} />
       </button>
     </section>
   );

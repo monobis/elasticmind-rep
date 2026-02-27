@@ -3,9 +3,13 @@
   background-repeat: no-repeat;
   background-size: 70%;
   background-position: right top;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   color: white;
+}
+
+.content {
+  width: 100%;
 }
 
 .centerContent {
@@ -56,7 +60,7 @@
 
 .carousel {
   margin-top: 10.5rem;
-  margin-inline-start: 1rem;
+  margin-inline-start: 0;
 }
 
 .titleCarousel {
@@ -69,11 +73,23 @@
   margin-bottom: 0.8rem;
 }
 
+.carouselCardWrapper {
+  width: 100%;
+}
+
+.carouselDesktop {
+  display: block;
+}
+
+.gridMobile {
+  display: none;
+}
+
 .containerCard {
   width: 100%;
-  min-width: 50rem;
-  min-height: 12.5rem;
-  padding-inline-start: 4rem;
+  min-width: 38rem;
+  min-height: unset;
+  padding-inline-start: 2rem;
   padding-inline-end: 2rem;
 }
 
@@ -88,19 +104,22 @@
 
 .containerCardTech {
   width: 100%;
-  min-width: 50rem;
-  min-height: 12.5rem;
-  padding-inline-start: 0;
-  padding-inline-end: 0;
+  min-width: 48rem;
+  padding-inline: 1rem;
+  box-sizing: border-box;
 }
 
-.carousel {
-  margin-inline-start: 0;
+.cardTech {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
 }
 
 .cardTechnologySecondary {
   display: flex;
   gap: 1rem;
+  width: 100%;
 }
 
 .ourServices {
@@ -170,10 +189,8 @@
   flex-wrap: wrap;
   gap: 2rem;
   justify-content: center;
-  margin-inline-start: 4rem;
-  padding-inline-end: 2rem;
-  margin-top: 16rem;
   padding-inline: 4rem;
+  margin-top: 16rem;
   max-width: 140rem;
 }
 
@@ -366,15 +383,15 @@
 .checkbox {
   width: 1.7rem;
   height: 1.7rem;
-  margin-right: 0.7rem;
+  margin-right: 1rem;
   background-color: transparent;
   border-radius: 0.1rem;
   border: 1px solid var(--color-gray-100);
-  margin-right: 1rem;
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
   position: relative;
+  flex-shrink: 0;
 }
 
 .checkbox:checked {
@@ -467,193 +484,400 @@
   margin-top: 10rem;
 }
 
-@media (max-width: 1950px) {
-  .services {
-    margin-inline-start: 1rem;
-    padding-inline-end: 1rem;
-  }
-}
-
-@media (max-width: 800px) {
+@media (max-width: 1440px) {
   .centerContent {
-    width: 100%;
-    margin-top: 6rem;
-    padding-inline: 1rem;
-    margin-left: 0;
-    background-size: 120vw auto;
+    width: 34rem;
+    margin-left: 6rem;
   }
 
   .title {
-    display: flex;
-    justify-content: center;
+    font-size: var(--font-size-2xl);
+    line-height: 4rem;
+  }
+
+  .description {
+    width: 26rem;
+  }
+
+  .numberData {
+    width: 38rem;
+    padding-block: 4rem;
+  }
+
+  .ourServicesTitle {
+    font-size: var(--font-size-2xl);
+    max-width: 28rem;
+    line-height: 4rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .centerContent {
+    width: 30rem;
+    margin-left: 4rem;
+    margin-top: 8rem;
+  }
+
+  .title {
     font-size: var(--font-size-xl);
     line-height: 3.5rem;
   }
 
   .description {
-    display: flex;
-    justify-content: center;
-    width: 25rem;
-    font-size: var(--font-size-md);
+    width: 24rem;
   }
 
   .buttonReview {
-    display: flex;
-    justify-content: center;
-    margin: 2.5rem auto 0;
-    font-size: var(--font-size-md);
-  }
-
-  .titleCarousel,
-  .containerCard,
-  .services,
-  .feedbackContainer,
-  .blogContent {
-    padding-inline: 1rem;
-  }
-
-  .ourServices {
-    margin-top: 2rem;
-    padding-inline: 1rem;
+    margin-left: 2rem;
   }
 
   .ourServicesContent {
-    display: flex;
-    justify-content: space-between;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0;
+    flex-direction: column;
     gap: 2rem;
+    padding-inline: 1rem;
   }
 
   .ourServicesTitle {
-    flex: 1;
-    max-width: 18rem;
-    font-size: var(--font-size-lg);
-    line-height: 3rem;
-  }
-  .containerCard {
-    min-width: 25rem;
-  }
-
-  .containerCardTech {
-    min-width: 25rem;
-    display: flex;
-    gap: 2rem;
+    font-size: var(--font-size-xl);
+    max-width: 100%;
+    line-height: 3.5rem;
   }
 
   .numberData {
     width: 100%;
-    max-width: 28rem;
-    padding: 3rem 0.8rem;
-    display: flex;
-    gap: 10px;
+    max-width: 40rem;
+    padding-block: 3rem;
   }
+
+  .formContact {
+    width: 65%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    background-size: 90%;
+  }
+
+  .centerContent {
+    width: 26rem;
+    margin-left: 2rem;
+    margin-top: 7rem;
+  }
+
+  .title {
+    font-size: var(--font-size-xl);
+    line-height: 3rem;
+  }
+
+  .description {
+    width: 22rem;
+  }
+
+  .buttonReview {
+    margin-left: 1rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .carousel {
+    margin-top: 7rem;
+  }
+
+  .containerCardTech {
+    min-width: 40rem;
+  }
+
+  .ourServices {
+    margin-top: 10rem;
+    padding-inline: 2rem;
+  }
+
+  .ourServicesContent {
+    flex-direction: column;
+    gap: 2rem;
+    padding-inline: 0;
+  }
+
+  .ourServicesTitle {
+    max-width: 100%;
+    font-size: var(--font-size-lg);
+    line-height: 3rem;
+  }
+
+  .numberData {
+    width: 100%;
+    max-width: 100%;
+    padding-block: 2.5rem;
+  }
+
   .clientsNumber {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-xl);
+  }
+
+  .clientsText {
+    font-size: var(--font-size-sm);
   }
 
   .services {
-    margin-top: 5rem;
+    margin-top: 8rem;
+    padding-inline: 2rem;
+  }
+
+  .businesses {
+    margin-top: 8rem;
+    padding-inline: 2rem;
+  }
+
+  .businessesContent {
+    margin-left: 0;
+  }
+
+  .businessesText {
+    font-size: var(--font-size-xl);
+  }
+
+  .imageReinvent {
+    margin-top: 8rem;
+    height: 45vh;
+  }
+
+  .feedbackContainer {
+    margin-top: 8rem;
+    padding-inline: 2rem;
+  }
+
+  .feedbackContent {
+    margin-left: 0;
+  }
+
+  .feedbackTitle {
+    font-size: var(--font-size-xl);
+    width: auto;
+  }
+
+  .contactContent {
+    margin-top: 8rem;
+    padding-block: 5rem;
+  }
+
+  .formContact {
+    width: 75%;
+  }
+
+  .blogContent {
+    margin-top: 8rem;
+    padding-inline: 3rem;
+  }
+
+  .footer {
+    margin-top: 6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    background-size: 120vw auto;
+    background-position: right -2rem top;
+  }
+
+  .centerContent {
+    width: 100%;
+    margin-top: 6rem;
+    margin-left: 0;
+    padding-inline: 1.5rem;
+  }
+
+  .title {
+    font-size: var(--font-size-xl);
+    line-height: 3.5rem;
+    text-align: center;
+  }
+
+  .description {
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
+    font-size: var(--font-size-md);
+    text-align: center;
+  }
+
+  .buttonReview {
+    margin: 2.5rem auto 0;
+    font-size: var(--font-size-md);
+  }
+
+  .carousel {
+    margin-top: 6rem;
+  }
+
+  .titleCarousel {
+    padding-inline: 1rem;
+  }
+
+  /* Carousel oculto, grid ativo */
+  .carouselDesktop {
+    display: none;
+  }
+
+  .gridMobile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-inline: 1rem;
+    margin-top: 1rem;
+  }
+
+  .containerCardTech {
+    min-width: unset;
+    width: 90vw;
+    padding-inline: 0.5rem;
+  }
+
+  .cardTechnologySecondary {
+    gap: 0.6rem;
+  }
+
+  .ourServices {
+    margin-top: 4rem;
+    padding-inline: 1.5rem;
+  }
+
+  .ourServicesContent {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .ourServicesTitle {
+    font-size: var(--font-size-lg);
+    max-width: 100%;
+    line-height: 3rem;
+  }
+
+  .numberData {
+    width: 100%;
+    max-width: 100%;
+    padding: 2rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .clientsNumber {
+    font-size: var(--font-size-md);
   }
 
   .clientsText {
     font-size: var(--font-size-xs);
   }
 
-  .businesses,
-  .feedbackContainer,
-  .contactContent {
+  .services {
     margin-top: 5rem;
+    padding-inline: 1rem;
   }
 
   .businesses {
-    padding-inline-start: 1rem;
+    margin-top: 5rem;
+    padding-inline: 1rem;
   }
 
-  .businessesContent,
-  .feedbackContent {
-    margin-left: 1rem;
+  .businessesContent {
+    margin-left: 0.5rem;
   }
 
   .businessesText {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .containerCardBusinesses {
-    max-width: 26rem;
-    min-height: 12.5rem;
+    width: 100%;
+    min-width: unset;
+    min-height: unset;
     margin-top: 2rem;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: 0;
   }
 
   .imageReinvent {
     margin-top: 5rem;
     height: 40vh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  }
+
+  .feedbackContainer {
+    margin-top: 5rem;
+    padding-inline: 1rem;
+  }
+
+  .feedbackContent {
+    margin-left: 0.5rem;
   }
 
   .feedbackTitle {
-    font-size: var(--font-size-lg-xl);
-    max-width: 15rem;
+    font-size: var(--font-size-lg);
+    width: auto;
+  }
+
+  .feedbackSlider {
+    margin-top: 3rem;
+  }
+
+  .contactContent {
+    margin-top: 5rem;
+    padding-block: 3rem;
   }
 
   .headerTitle {
+    font-size: var(--font-size-lg);
     margin-inline: 1rem;
     text-align: center;
   }
 
   .headerDescription {
     font-size: var(--font-size-sm);
-    margin: 1rem;
-    text-align: justify;
-  }
-
-  .businessesText {
-    font-size: var(--font-size-lg-xl);
-  }
-
-  .containerCardBusinesses {
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-    min-width: 20rem;
-    margin: 1rem auto;
-    padding-inline: 0;
+    margin: 1rem 1.5rem;
+    text-align: center;
   }
 
   .formContact {
-    display: flex;
+    width: 92%;
+    margin-top: 2rem;
+  }
+
+  .buttons {
     flex-direction: column;
-    width: 95%;
-    text-align: center;
-    margin-top: 1rem;
+    gap: 0;
+  }
+
+  .buttonsDivisor {
+    width: 100%;
+    display: flex;
+    gap: 0.8rem;
   }
 
   .buttonContact {
-    display: flex;
     justify-content: center;
-    align-items: center;
-    width: 100%;
     font-size: var(--font-size-xs);
     padding-inline: 0.5rem;
-    white-space: nowrap;
-  }
-  .contactContent {
-    padding-bottom: 2rem;
   }
 
   .labelComment {
     font-size: var(--font-size-xs);
+    text-align: left;
   }
 
   .checkboxContent {
     font-size: var(--font-size-sm);
+    margin-left: 0.5rem;
   }
+
+  .contactContent {
+    padding-bottom: 3rem;
+  }
+
   .blogContent {
     margin-top: 4rem;
+    padding-inline: 1.5rem;
   }
+
   .blogListTitle {
     font-size: var(--font-size-xl);
   }
@@ -672,20 +896,66 @@
 }
 
 @media (max-width: 500px) {
-  .description {
-    width: 20rem;
-    font-size: var(--font-size-sm);
+  .container {
+    background-size: 150vw auto;
+    background-position: right -3rem top;
   }
 
-  .containerCard {
-    width: 90vw;
+  .centerContent {
+    margin-top: 5rem;
+  }
+
+  .title {
+    font-size: var(--font-size-lg);
+    line-height: 3rem;
+  }
+
+  .description {
+    max-width: 20rem;
+    font-size: var(--font-size-sm);
   }
 
   .buttonReview {
     font-size: var(--font-size-sm);
   }
 
+  .gridMobile {
+    grid-template-columns: 1fr;
+  }
+
+  .containerCardTech {
+    min-width: unset;
+    width: 90vw;
+  }
+
   .ourServicesTitle {
     font-size: var(--font-size-md);
+    line-height: 2.5rem;
+  }
+
+  .numberData {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .formContact {
+    width: 96%;
+  }
+
+  .buttonsDivisor {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .buttonContact {
+    font-size: var(--font-size-sm);
+    padding-inline: 1rem;
+  }
+
+  .headerTitle {
+    font-size: var(--font-size-md);
+  }
+
+  .blogContent {
+    padding-inline: 1rem;
   }
 }

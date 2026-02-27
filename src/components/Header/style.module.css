@@ -48,7 +48,54 @@
   border-radius: 1.7rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.button:hover {
+  background-color: var(--color-rose-300);
+  color: #fff;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  outline: none;
+  margin-left: auto;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.buttonMobile {
+  display: none;
 }
 
 @media (max-width: 1440px) {
@@ -76,12 +123,12 @@
 
 @media (max-width: 1024px) {
   .containerHeader {
-    padding: 1.8rem 2rem 0 2rem;
+    padding: 1.6rem 2rem 0 2rem;
   }
 
   .containerImg {
-    margin-right: 0.8rem;
-    max-width: 30px;
+    width: 100px;
+    margin-right: 1.2rem;
   }
 
   .listLinks {
@@ -93,46 +140,70 @@
   }
 
   .button {
-    padding: 0.6rem 0.8rem;
-    font-size: 10px;
+    padding: 0.6rem 1.2rem;
+    font-size: 14px;
   }
 }
 
-@media (max-width: 500px) {
-  .containerImg {
-    max-width: 70px;
-    margin-right: 1rem;
+@media (max-width: 768px) {
+  .containerHeader {
+    padding: 1.4rem 1.5rem;
+    flex-wrap: wrap;
+    position: relative;
   }
 
   .containerListLinks {
-    position: absolute;
-    top: 70px;
-    left: 1rem;
-    width: 40%;
+    display: none;
+    order: 3;
+    width: 100%;
     background-color: var(--color-violet-200);
     border-radius: 10px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.8rem 0;
-    z-index: 10;
+    padding: 1rem 1.5rem;
+    margin-top: 0.8rem;
   }
 
   .containerListLinks.active {
-    display: flex;
+    display: block;
   }
 
   .listLinks {
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1rem;
+    white-space: normal;
   }
 
   .listItem {
     margin-right: 0;
-    font-size: 18px;
+    font-size: 16px;
+    padding: 0.3rem 0;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 2;
   }
 
   .rightContent {
-    display: flex;
+    display: none;
+  }
+
+  .buttonMobile {
+    display: inline-block;
+    margin-top: 0.8rem;
+    background-color: transparent;
+    color: var(--color-rose-300);
+    font-size: 15px;
+    border: 1px solid var(--color-rose-300);
+    padding: 0.7rem 1.8rem;
+    border-radius: 1.7rem;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  .buttonMobile:hover {
+    background-color: var(--color-rose-300);
+    color: #fff;
   }
 }
