@@ -1,8 +1,8 @@
 .container {
   background-image: url("/bg-image.png");
   background-repeat: no-repeat;
-  background-size: 43%;
-  background-position: right;
+  background-size: 70%;
+  background-position: right top;
   height: 100vh;
   width: 100%;
   color: white;
@@ -25,6 +25,9 @@
   font-size: var(--font-size-md);
   color: var(--color-green-100);
   width: 30rem;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 
 .buttonReview {
@@ -52,7 +55,7 @@
 }
 
 .carousel {
-  margin-top: 12.5rem;
+  margin-top: 10.5rem;
   margin-inline-start: 1rem;
 }
 
@@ -61,7 +64,8 @@
   color: var(--color-rose-300);
   font-size: var(--font-size-md);
   font-weight: 600;
-  margin-left: 2.8rem;
+  padding-inline-start: 4rem;
+  padding-inline-end: 2rem;
   margin-bottom: 0.8rem;
 }
 
@@ -69,21 +73,34 @@
   width: 100%;
   min-width: 50rem;
   min-height: 12.5rem;
-  padding-inline: 2.5rem;
+  padding-inline-start: 4rem;
+  padding-inline-end: 2rem;
 }
 
 .card {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   border-radius: 0.75rem;
 }
 
+.containerCardTech {
+  width: 100%;
+  min-width: 50rem;
+  min-height: 12.5rem;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+
+.carousel {
+  margin-inline-start: 0;
+}
+
 .cardTechnologySecondary {
   display: flex;
-  justify-content: space-between;
+  gap: 1rem;
 }
 
 .ourServices {
@@ -108,6 +125,9 @@
   font-weight: 700;
   max-width: 37rem;
   line-height: 5rem;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 
 .numberData {
@@ -182,16 +202,19 @@
   min-width: 32rem;
   min-height: 12.5rem;
   margin-top: 4rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 .imageReinvent {
   background-image: url("/reinvent-image.png");
   background-repeat: no-repeat;
-  background-position: right;
+  background-position: center;
   background-size: cover;
   margin-top: 17rem;
-  height: 85vh;
-  width: 100%;
+  height: 55vh;
+  width: auto;
 }
 
 .feedbackContainer {
@@ -431,7 +454,9 @@
   border-radius: 10rem;
   font-size: var(--font-size-lg);
   cursor: pointer;
-  transition: transform 0.3s ease, background 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
 }
 
 .buttonReadMoreBlogs:hover {
@@ -446,5 +471,221 @@
   .services {
     margin-inline-start: 1rem;
     padding-inline-end: 1rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .centerContent {
+    width: 100%;
+    margin-top: 6rem;
+    padding-inline: 1rem;
+    margin-left: 0;
+    background-size: 120vw auto;
+  }
+
+  .title {
+    display: flex;
+    justify-content: center;
+    font-size: var(--font-size-xl);
+    line-height: 3.5rem;
+  }
+
+  .description {
+    display: flex;
+    justify-content: center;
+    width: 25rem;
+    font-size: var(--font-size-md);
+  }
+
+  .buttonReview {
+    display: flex;
+    justify-content: center;
+    margin: 2.5rem auto 0;
+    font-size: var(--font-size-md);
+  }
+
+  .titleCarousel,
+  .containerCard,
+  .services,
+  .feedbackContainer,
+  .blogContent {
+    padding-inline: 1rem;
+  }
+
+  .ourServices {
+    margin-top: 2rem;
+    padding-inline: 1rem;
+  }
+
+  .ourServicesContent {
+    display: flex;
+    justify-content: space-between;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    gap: 2rem;
+  }
+
+  .ourServicesTitle {
+    flex: 1;
+    max-width: 18rem;
+    font-size: var(--font-size-lg);
+    line-height: 3rem;
+  }
+  .containerCard {
+    min-width: 25rem;
+  }
+
+  .containerCardTech {
+    min-width: 25rem;
+    display: flex;
+    gap: 2rem;
+  }
+
+  .numberData {
+    width: 100%;
+    max-width: 28rem;
+    padding: 3rem 0.8rem;
+    display: flex;
+    gap: 10px;
+  }
+  .clientsNumber {
+    font-size: var(--font-size-md);
+  }
+
+  .services {
+    margin-top: 5rem;
+  }
+
+  .clientsText {
+    font-size: var(--font-size-xs);
+  }
+
+  .businesses,
+  .feedbackContainer,
+  .contactContent {
+    margin-top: 5rem;
+  }
+
+  .businesses {
+    padding-inline-start: 1rem;
+  }
+
+  .businessesContent,
+  .feedbackContent {
+    margin-left: 1rem;
+  }
+
+  .businessesText {
+    font-size: var(--font-size-xl);
+  }
+
+  .containerCardBusinesses {
+    max-width: 26rem;
+    min-height: 12.5rem;
+    margin-top: 2rem;
+  }
+
+  .imageReinvent {
+    margin-top: 5rem;
+    height: 40vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .feedbackTitle {
+    font-size: var(--font-size-lg-xl);
+    max-width: 15rem;
+  }
+
+  .headerTitle {
+    margin-inline: 1rem;
+    text-align: center;
+  }
+
+  .headerDescription {
+    font-size: var(--font-size-sm);
+    margin: 1rem;
+    text-align: justify;
+  }
+
+  .businessesText {
+    font-size: var(--font-size-lg-xl);
+  }
+
+  .containerCardBusinesses {
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-width: 20rem;
+    margin: 1rem auto;
+    padding-inline: 0;
+  }
+
+  .formContact {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .buttonContact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: var(--font-size-xs);
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+  .contactContent {
+    padding-bottom: 2rem;
+  }
+
+  .labelComment {
+    font-size: var(--font-size-xs);
+  }
+
+  .checkboxContent {
+    font-size: var(--font-size-sm);
+  }
+  .blogContent {
+    margin-top: 4rem;
+  }
+  .blogListTitle {
+    font-size: var(--font-size-xl);
+  }
+
+  .blogList {
+    margin-top: 2rem;
+  }
+
+  .buttonReadMoreBlogs {
+    font-size: var(--font-size-md);
+  }
+
+  .footer {
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .description {
+    width: 20rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .containerCard {
+    width: 90vw;
+  }
+
+  .buttonReview {
+    font-size: var(--font-size-sm);
+  }
+
+  .ourServicesTitle {
+    font-size: var(--font-size-md);
   }
 }

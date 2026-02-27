@@ -1,15 +1,16 @@
 .container {
-  padding-bottom: 4rem;
-  padding-inline: 2rem;
+  padding-bottom: 2rem;
+  padding-inline: 1rem;
   width: 30rem;
   background-color: var(--color-violet-600);
   color: var(--color-gray-100);
   border-radius: 0.5rem;
+  margin-left: 0;
 }
 
 .content {
   width: 24rem;
-  padding-top: 11rem;
+  padding-top: 8rem;
   font-size: var(--font-size-md);
   font-weight: 400;
 }
@@ -34,4 +35,17 @@
 .button:hover {
   background-color: var(--color-gray-300);
   color: var(--color-white);
+}
+
+@media (max-width: 800px) {
+  .container {
+    width: 18rem;
+    margin: 2rem auto;
+  }
+
+  .content {
+    width: 100%;
+    padding-top: 4rem;
+    font-size: var(--font-size-sm);
+  }
 }
