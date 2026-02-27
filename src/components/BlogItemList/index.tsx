@@ -1,6 +1,7 @@
 import Image, { StaticImageData } from "next/image";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "react-feather";
 
 interface IBlogItemListProps {
   image: StaticImageData;
@@ -17,24 +18,25 @@ export function BlogItemList({
 
   return (
     <article className={styles.container}>
-      <Image
-        className={styles.imageBanner}
-        width={450}
-        height={300}
-        src={image}
-        alt="Blog Banner"
-      />
+      <div className={styles.imageWrapper}>
+        <Image
+          className={styles.imageBanner}
+          width={450}
+          height={300}
+          src={image}
+          alt="Blog Banner"
+        />
+      </div>
       <div className={styles.content}>
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.description}>{description}</p>
-        <div className={styles.buttonContainer}>
-          <button
-            className={styles.button}
-            onClick={() => router.push("/articles")}
-          >
-            Read More
-          </button>
-        </div>
+        <button
+          className={styles.button}
+          onClick={() => router.push("/articles")}
+        >
+          <span>Read More</span>
+          <ArrowRight size={15} />
+        </button>
       </div>
     </article>
   );

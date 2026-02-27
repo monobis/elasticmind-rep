@@ -529,10 +529,11 @@
 }
 
 .blogList {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  align-items: start;
 }
 
 .buttonReadMoreBlogs {
@@ -554,6 +555,9 @@
   transition:
     transform 0.3s ease,
     background 0.3s ease;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 1rem;
 }
 
 .buttonReadMoreBlogs:hover {
@@ -1002,6 +1006,8 @@
   }
 
   .blogList {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
     margin-top: 2rem;
   }
 
