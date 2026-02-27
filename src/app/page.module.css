@@ -85,6 +85,10 @@
   display: none;
 }
 
+.stackTechMobile {
+  display: none;
+}
+
 .containerCard {
   width: 100%;
   min-width: 38rem;
@@ -260,44 +264,77 @@
   align-items: center;
 }
 
+/* ── Contact Section ─────────────────────────────────────── */
+
 .contactContent {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-violet-600);
+  background: linear-gradient(
+    160deg,
+    var(--color-violet-600) 0%,
+    color-mix(in srgb, var(--color-violet-600) 70%, #000) 40%,
+    color-mix(in srgb, var(--color-rose-300) 30%, var(--color-violet-600)) 100%
+  );
   margin-top: 16rem;
   padding-block: 8rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contactContent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 80% 20%,
+    color-mix(in srgb, var(--color-rose-300) 12%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 .headerContact {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 1;
 }
 
 .headerContactContainer {
   display: flex;
   align-items: center;
+  gap: 1.5rem;
 }
 
 .headerDetailContact {
   width: 3.5rem;
-  height: 0.5rem;
-  background-color: var(--color-rose-300);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-rose-300));
+  border-radius: 2px;
+}
+
+.headerDetailContact:last-child {
+  background: linear-gradient(90deg, var(--color-rose-300), transparent);
 }
 
 .headerTitle {
   color: var(--color-white);
   font-size: var(--font-size-2xl);
   text-transform: uppercase;
-  margin-inline: 3.5rem;
+  letter-spacing: 0.08em;
+  margin: 0;
 }
 
 .headerDescription {
-  color: var(--color-gray-100);
+  color: color-mix(in srgb, var(--color-gray-100) 70%, transparent);
   font-size: var(--font-size-md);
   font-weight: 300;
+  text-align: center;
+  max-width: 38rem;
 }
 
 .formContact {
@@ -305,103 +342,133 @@
   flex-direction: column;
   width: 52%;
   max-width: 70rem;
-  margin-top: 6rem;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 1;
 }
 
 .buttons {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
 }
 
 .buttonsDivisor {
-  width: 48.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .buttonContact {
   display: flex;
   align-items: center;
+  justify-content: center;
   width: 100%;
   background-color: transparent;
-  border: 2px solid var(--color-white);
-  color: var(--color-white);
+  border: 1px solid color-mix(in srgb, var(--color-white) 35%, transparent);
+  color: color-mix(in srgb, var(--color-white) 80%, transparent);
   font-size: var(--font-size-md);
-  padding: 1rem;
-  padding-inline: 2rem;
+  padding: 0.9rem 1.5rem;
   border-radius: 1.7rem;
-  margin-top: 2.5rem;
+  margin-top: 1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+  white-space: nowrap;
 }
 
 .buttonContact:hover {
-  background-color: var(--color-rose-200);
+  border-color: var(--color-rose-300);
+  color: var(--color-white);
+  background-color: color-mix(in srgb, var(--color-rose-300) 12%, transparent);
 }
 
 .buttonSelected {
   background-color: var(--color-rose-300);
+  border-color: var(--color-rose-300);
+  color: var(--color-white);
+  font-weight: 600;
 }
 
 .errorMessage {
-  color: var(--color-red-600);
+  color: #ff6b8a;
   font-size: var(--font-size-sm);
-  margin-left: 2rem;
+  margin-left: 0.5rem;
   margin-top: 1rem;
 }
 
 .labelComment {
   font-size: var(--font-size-sm);
-  color: var(--color-white);
-  margin: 2rem 0 1rem 1rem;
+  color: color-mix(in srgb, var(--color-gray-100) 65%, transparent);
+  margin: 2rem 0 0.6rem 0.4rem;
+  letter-spacing: 0.03em;
 }
 
 .comment {
-  border: 2px solid var(--color-white);
-  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-white) 5%, transparent);
   border-radius: 1rem;
-  min-height: 13rem;
+  min-height: 12rem;
   max-height: 30rem;
   color: var(--color-white);
-  padding: 1rem;
+  padding: 1rem 1.2rem;
   resize: vertical;
-  outline-color: var(--color-rose-300);
+  outline: none;
   font-size: var(--font-size-sm);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.comment:focus {
+  border-color: var(--color-rose-300);
+  background-color: color-mix(in srgb, var(--color-rose-300) 6%, transparent);
 }
 
 .comment::placeholder {
-  color: var(--color-white);
+  color: color-mix(in srgb, var(--color-white) 35%, transparent);
 }
 
 .checkboxContent {
   display: flex;
   align-items: center;
-  margin-left: 2rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
   font-size: var(--font-size-md);
+  gap: 0.8rem;
 }
 
 .checkbox {
-  width: 1.7rem;
-  height: 1.7rem;
-  margin-right: 1rem;
+  width: 1.4rem;
+  height: 1.4rem;
   background-color: transparent;
-  border-radius: 0.1rem;
-  border: 1px solid var(--color-gray-100);
+  border-radius: 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--color-gray-100) 45%, transparent);
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.checkbox:hover {
+  border-color: var(--color-rose-300);
 }
 
 .checkbox:checked {
   background-color: var(--color-rose-300);
+  border-color: var(--color-rose-300);
 }
 
 .checkbox:checked::before {
   content: "✔";
   color: var(--color-white);
-  font-size: 1.2rem;
+  font-size: 0.85rem;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -410,6 +477,9 @@
 
 .checkboxLabel {
   cursor: pointer;
+  color: color-mix(in srgb, var(--color-gray-100) 75%, transparent);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
 }
 
 .checkboxLabel:hover {
@@ -420,22 +490,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-rose-300);
+  background: linear-gradient(
+    90deg,
+    var(--color-rose-300) 0%,
+    color-mix(in srgb, var(--color-rose-300) 70%, var(--color-violet-600)) 100%
+  );
   color: var(--color-white);
   font-size: var(--font-size-md);
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
   padding: 1rem;
   border-radius: 1.7rem;
   border: none;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .buttonSubmit:hover {
-  background-color: var(--color-rose-200);
+  opacity: 0.88;
+  transform: translateY(-2px);
 }
+
+/* ── Blog ────────────────────────────────────────────────── */
 
 .blogContent {
   margin-top: 16rem;
@@ -483,6 +563,8 @@
 .footer {
   margin-top: 10rem;
 }
+
+/* ── Breakpoints ─────────────────────────────────────────── */
 
 @media (max-width: 1440px) {
   .centerContent {
@@ -714,7 +796,6 @@
     padding-inline: 1rem;
   }
 
-  /* Carousel oculto, grid ativo */
   .carouselDesktop {
     display: none;
   }
@@ -725,6 +806,25 @@
     gap: 1rem;
     padding-inline: 1rem;
     margin-top: 1rem;
+  }
+
+  .stackTechMobile {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-inline: 1rem;
+    margin-top: 1rem;
+  }
+
+  .stackTechGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .stackTechRow {
+    display: flex;
+    gap: 0.8rem;
   }
 
   .containerCardTech {
@@ -822,55 +922,74 @@
 
   .contactContent {
     margin-top: 5rem;
-    padding-block: 3rem;
+    padding-block: 3rem 2.5rem;
+    padding-inline: 1.2rem;
   }
 
   .headerTitle {
     font-size: var(--font-size-lg);
-    margin-inline: 1rem;
+    margin-inline: 0;
     text-align: center;
+    letter-spacing: 0.04em;
   }
 
   .headerDescription {
     font-size: var(--font-size-sm);
-    margin: 1rem 1.5rem;
+    margin-inline: 1rem;
     text-align: center;
   }
 
   .formContact {
-    width: 92%;
+    width: 100%;
+    max-width: 100%;
     margin-top: 2rem;
+    padding-inline: 0.2rem;
+    box-sizing: border-box;
   }
 
   .buttons {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     gap: 0;
   }
 
   .buttonsDivisor {
-    width: 100%;
-    display: flex;
-    gap: 0.8rem;
+    flex-direction: row;
+    gap: 0.6rem;
   }
 
   .buttonContact {
-    justify-content: center;
-    font-size: var(--font-size-xs);
-    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+    padding-inline: 0.6rem;
+    padding-block: 0.65rem;
+    margin-top: 0.7rem;
+    border-radius: 1.2rem;
   }
 
   .labelComment {
     font-size: var(--font-size-xs);
-    text-align: left;
+    margin-top: 1.2rem;
+  }
+
+  .comment {
+    min-height: 8rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
   }
 
   .checkboxContent {
-    font-size: var(--font-size-sm);
-    margin-left: 0.5rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.8rem;
   }
 
-  .contactContent {
-    padding-bottom: 3rem;
+  .checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .buttonSubmit {
+    font-size: 0.88rem;
+    padding: 0.8rem;
+    margin-top: 1.2rem;
   }
 
   .blogContent {
@@ -923,6 +1042,10 @@
     grid-template-columns: 1fr;
   }
 
+  .stackTechRow {
+    flex-direction: column;
+  }
+
   .containerCardTech {
     min-width: unset;
     width: 90vw;
@@ -943,16 +1066,21 @@
 
   .buttonsDivisor {
     flex-direction: column;
-    gap: 0;
+    gap: 0.5rem;
   }
 
   .buttonContact {
     font-size: var(--font-size-sm);
     padding-inline: 1rem;
+    margin-top: 0;
   }
 
   .headerTitle {
     font-size: var(--font-size-md);
+  }
+
+  .headerDetailContact {
+    width: 2rem;
   }
 
   .blogContent {

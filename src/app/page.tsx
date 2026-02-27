@@ -80,7 +80,6 @@ export default function Home() {
           <div className={styles.carouselCardWrapper}>
             <h2 className={styles.titleCarousel}>Priorities</h2>
 
-            {/* Carousel — desktop */}
             <div className={styles.carouselDesktop}>
               <Carousel key="carousel-priorities">
                 {priorities.map((priority) => (
@@ -100,7 +99,6 @@ export default function Home() {
               </Carousel>
             </div>
 
-            {/* Grid — mobile */}
             <div className={styles.gridMobile}>
               {priorities.map((priority) => (
                 <CardPriority
@@ -116,52 +114,92 @@ export default function Home() {
 
         <div id="technology" className={styles.carousel}>
           <h2 className={styles.titleCarousel}>Technology</h2>
-          <Carousel key="carousel-technologies">
-            <motion.div className={styles.containerCardTech}>
-              <div className={styles.cardTech}>
-                <CardTechnologyPrimary />
-              </div>
-            </motion.div>
 
-            <motion.div className={styles.containerCardTech}>
-              <div className={styles.cardTech}>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
+          <div className={styles.carouselDesktop}>
+            <Carousel key="carousel-technologies">
+              <motion.div className={styles.containerCardTech}>
+                <div className={styles.cardTech}>
+                  <CardTechnologyPrimary />
                 </div>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
-                </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            <motion.div className={styles.containerCardTech}>
-              <div className={styles.cardTech}>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
+              <motion.div className={styles.containerCardTech}>
+                <div className={styles.cardTech}>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
                 </div>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
-                </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            <motion.div className={styles.containerCardTech}>
-              <div className={styles.cardTech}>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
+              <motion.div className={styles.containerCardTech}>
+                <div className={styles.cardTech}>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
                 </div>
-                <div className={styles.cardTechnologySecondary}>
-                  <CardTechnologySecondary />
-                  <CardTechnologySecondary />
+              </motion.div>
+
+              <motion.div className={styles.containerCardTech}>
+                <div className={styles.cardTech}>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
+                  <div className={styles.cardTechnologySecondary}>
+                    <CardTechnologySecondary />
+                    <CardTechnologySecondary />
+                  </div>
                 </div>
+              </motion.div>
+            </Carousel>
+          </div>
+
+          <div className={styles.stackTechMobile}>
+            <CardTechnologyPrimary />
+
+            <div className={styles.stackTechGroup}>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
               </div>
-            </motion.div>
-          </Carousel>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
+              </div>
+            </div>
+
+            <div className={styles.stackTechGroup}>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
+              </div>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
+              </div>
+            </div>
+
+            <div className={styles.stackTechGroup}>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
+              </div>
+              <div className={styles.stackTechRow}>
+                <CardTechnologySecondary />
+                <CardTechnologySecondary />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="services" className={styles.ourServices}>
