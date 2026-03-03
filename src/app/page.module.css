@@ -345,28 +345,67 @@
 
 .feedbackContainer {
   margin-top: 14rem;
-  padding-inline-start: 4rem;
-  padding-inline-end: 2rem;
+  padding-inline: 4rem;
 }
 
-.feedbackContent {
-  margin-left: 2.8rem;
+.feedbackHeader {
+  margin-bottom: 4rem;
+  padding-inline: 1rem;
+}
+
+.feedbackLabel {
+  display: block;
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  margin-bottom: 1rem;
 }
 
 .feedbackTitle {
-  color: var(--color-gray-100);
   font-size: var(--font-size-2xl);
-  width: 26rem;
+  color: var(--color-gray-100);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .feedbackSlider {
-  margin-top: 6rem;
+  margin-top: 0;
 }
 
 .slide {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding-block: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .feedbackContainer {
+    margin-top: 8rem;
+    padding-inline: 2rem;
+  }
+  .feedbackTitle {
+    font-size: var(--font-size-xl);
+    white-space: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .feedbackContainer {
+    margin-top: 5rem;
+    padding-inline: 1rem;
+  }
+  .feedbackHeader {
+    margin-bottom: 3rem;
+    padding-inline: 0;
+  }
+  .feedbackTitle {
+    font-size: var(--font-size-lg);
+    white-space: normal;
+  }
 }
 
 .contactContent {
