@@ -43,12 +43,10 @@ export default function Home() {
 
   function handleSubmit(e: FormEvent, service: string, comment: string) {
     e.preventDefault();
-
     if (service === "") {
       setErrorMessage("Please select a service.");
       return;
     }
-
     setErrorMessage("");
     console.log({ service: service, comment: comment });
   }
@@ -71,7 +69,7 @@ export default function Home() {
             className={styles.buttonReview}
             onClick={() => handleScrollToSection("tech")}
           >
-            <span className={styles.textButton}>Review our tech stack</span>{" "}
+            <span className={styles.textButton}>Review our tech stack</span>
             <ArrowDown size={20} />
           </button>
         </div>
@@ -79,7 +77,6 @@ export default function Home() {
         <div id="clients" className={styles.carousel}>
           <div className={styles.carouselCardWrapper}>
             <h2 className={styles.titleCarousel}>Priorities</h2>
-
             <div className={styles.carouselDesktop}>
               <Carousel key="carousel-priorities">
                 {priorities.map((priority) => (
@@ -98,7 +95,6 @@ export default function Home() {
                 ))}
               </Carousel>
             </div>
-
             <div className={styles.gridMobile}>
               {priorities.map((priority) => (
                 <CardPriority
@@ -114,7 +110,6 @@ export default function Home() {
 
         <div id="technology" className={styles.carousel}>
           <h2 className={styles.titleCarousel}>Technology</h2>
-
           <div className={styles.carouselDesktop}>
             <Carousel key="carousel-technologies">
               <motion.div className={styles.containerCardTech}>
@@ -122,7 +117,6 @@ export default function Home() {
                   <CardTechnologyPrimary />
                 </div>
               </motion.div>
-
               <motion.div className={styles.containerCardTech}>
                 <div className={styles.cardTech}>
                   <div className={styles.cardTechnologySecondary}>
@@ -135,7 +129,6 @@ export default function Home() {
                   </div>
                 </div>
               </motion.div>
-
               <motion.div className={styles.containerCardTech}>
                 <div className={styles.cardTech}>
                   <div className={styles.cardTechnologySecondary}>
@@ -148,7 +141,6 @@ export default function Home() {
                   </div>
                 </div>
               </motion.div>
-
               <motion.div className={styles.containerCardTech}>
                 <div className={styles.cardTech}>
                   <div className={styles.cardTechnologySecondary}>
@@ -163,10 +155,8 @@ export default function Home() {
               </motion.div>
             </Carousel>
           </div>
-
           <div className={styles.stackTechMobile}>
             <CardTechnologyPrimary />
-
             <div className={styles.stackTechGroup}>
               <div className={styles.stackTechRow}>
                 <CardTechnologySecondary />
@@ -177,7 +167,6 @@ export default function Home() {
                 <CardTechnologySecondary />
               </div>
             </div>
-
             <div className={styles.stackTechGroup}>
               <div className={styles.stackTechRow}>
                 <CardTechnologySecondary />
@@ -188,7 +177,6 @@ export default function Home() {
                 <CardTechnologySecondary />
               </div>
             </div>
-
             <div className={styles.stackTechGroup}>
               <div className={styles.stackTechRow}>
                 <CardTechnologySecondary />
@@ -202,44 +190,58 @@ export default function Home() {
           </div>
         </div>
 
-        <div id="services" className={styles.ourServices}>
-          <h2 className={styles.titleCarousel}>Priorities</h2>
-          <div className={styles.ourServicesContent}>
-            <h1 className={styles.ourServicesTitle}>
-              Delivering Future Digital Services
-            </h1>
-            <div className={styles.numberData}>
-              <div className={styles.numberDataContent}>
-                <span className={styles.clientsNumber}>
-                  1,000<span>+</span>
-                </span>
-                <span className={styles.clientsText}>
-                  Satisfied Clients Worldwide
-                </span>
-              </div>
+        <section id="services" className={styles.servicesSection}>
+          <div className={styles.servicesHeader}>
+            <span className={styles.servicesLabel}>Our Services</span>
+            <h2 className={styles.servicesHeading}>
+              Delivering Future
+              <br />
+              <span className={styles.servicesHeadingAccent}>
+                Digital Services
+              </span>
+            </h2>
+            <p className={styles.servicesSubtitle}>
+              We bring together technology and creativity to build products that
+              scale, perform, and delight.
+            </p>
+          </div>
 
-              <div className={styles.numberDataContent}>
-                <span className={styles.clientsNumber}>
-                  1,000<span>+</span>
-                </span>
-                <span className={styles.clientsText}>
-                  Satisfied Clients Worldwide
-                </span>
-              </div>
+          <div className={styles.statsRow}>
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>
+                1,000<span className={styles.statPlus}>+</span>
+              </span>
+              <span className={styles.statLabel}>
+                Satisfied Clients Worldwide
+              </span>
+            </div>
+            <div className={styles.statDivider} />
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>
+                150<span className={styles.statPlus}>+</span>
+              </span>
+              <span className={styles.statLabel}>Projects Delivered</span>
+            </div>
+            <div className={styles.statDivider} />
+            <div className={styles.statItem}>
+              <span className={styles.statNumber}>
+                8<span className={styles.statPlus}>+</span>
+              </span>
+              <span className={styles.statLabel}>Years of Innovation</span>
             </div>
           </div>
-        </div>
 
-        <div id="tech" className={styles.services}>
-          {services.map((service) => (
-            <CardService
-              key={service.id}
-              title={service.title}
-              description={service.description}
-              Icon={service.Icon}
-            />
-          ))}
-        </div>
+          <div id="tech" className={styles.servicesGrid}>
+            {services.map((service) => (
+              <CardService
+                key={service.id}
+                title={service.title}
+                description={service.description}
+                Icon={service.Icon}
+              />
+            ))}
+          </div>
+        </section>
 
         <div id="portfolio" className={styles.businesses}>
           <h2 className={styles.titleCarousel}>Businesses</h2>
@@ -279,7 +281,6 @@ export default function Home() {
           <div className={styles.feedbackContent}>
             <h1 className={styles.feedbackTitle}>Feedbacks from Our Clients</h1>
           </div>
-
           <div className={styles.feedbackSlider}>
             <Slider>
               {feedbacks.map((feedback) => (
@@ -319,18 +320,14 @@ export default function Home() {
               <div className={styles.buttonsDivisor}>
                 <button
                   onClick={() => handleChangeService("Services")}
-                  className={`${styles.buttonContact} ${
-                    service === "Services" && styles.buttonSelected
-                  }`}
+                  className={`${styles.buttonContact} ${service === "Services" && styles.buttonSelected}`}
                   type="button"
                 >
                   Services
                 </button>
                 <button
                   onClick={() => handleChangeService("Careers")}
-                  className={`${styles.buttonContact} ${
-                    service === "Careers" && styles.buttonSelected
-                  }`}
+                  className={`${styles.buttonContact} ${service === "Careers" && styles.buttonSelected}`}
                   type="button"
                 >
                   Careers
@@ -339,18 +336,14 @@ export default function Home() {
               <div className={styles.buttonsDivisor}>
                 <button
                   onClick={() => handleChangeService("Partnerships & Sales")}
-                  className={`${styles.buttonContact} ${
-                    service === "Partnerships & Sales" && styles.buttonSelected
-                  }`}
+                  className={`${styles.buttonContact} ${service === "Partnerships & Sales" && styles.buttonSelected}`}
                   type="button"
                 >
                   Partnerships & Sales
                 </button>
                 <button
                   onClick={() => handleChangeService("Other")}
-                  className={`${styles.buttonContact} ${
-                    service === "Other" && styles.buttonSelected
-                  }`}
+                  className={`${styles.buttonContact} ${service === "Other" && styles.buttonSelected}`}
                   type="button"
                 >
                   Other
@@ -417,7 +410,6 @@ export default function Home() {
                   description={post.description}
                 />
               ))}
-
             <button
               onClick={() => setShowAllBlogs(!showAllBlogs)}
               className={styles.buttonReadMoreBlogs}

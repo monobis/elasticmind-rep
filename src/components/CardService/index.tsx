@@ -12,22 +12,26 @@ interface ICardServiceProps {
 export function CardService({ title, description, Icon }: ICardServiceProps) {
   return (
     <article className={styles.container}>
-      <div className={styles.header}>
-        <h3>{title}</h3>
-        <div className={styles.icon}>
-          <Icon size={36} />
-        </div>
+      <div className={styles.iconWrapper}>
+        <Icon size={28} />
       </div>
 
-      <p className={styles.description}>{description}</p>
+      <div className={styles.body}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
+      </div>
 
       <button
         className={styles.button}
         onClick={() => handleScrollToSection("contact")}
       >
         <span className={styles.buttonText}>Get Started</span>
-        <ArrowRight />
+        <div className={styles.arrowWrapper}>
+          <ArrowRight size={16} />
+        </div>
       </button>
+
+      <div className={styles.glowAccent} />
     </article>
   );
 }

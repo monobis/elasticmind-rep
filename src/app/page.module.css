@@ -126,76 +126,115 @@
   width: 100%;
 }
 
-.ourServices {
+.servicesSection {
   margin-top: 16rem;
-  padding-inline-start: 4rem;
-  padding-inline-end: 2rem;
+  margin-inline: auto;
+  padding-inline: 4rem;
   max-width: 140rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.ourServicesContent {
+.servicesHeader {
   display: flex;
-  justify-content: space-between;
-  padding-inline: 3rem;
-}
-
-.ourServicesTitle {
-  display: flex;
-  text-align: start;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.servicesLabel {
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.2rem;
+}
+
+.servicesHeading {
   font-size: var(--font-size-3xl);
   color: var(--color-gray-100);
   font-weight: 700;
-  max-width: 37rem;
-  line-height: 5rem;
-  word-break: normal;
-  overflow-wrap: normal;
-  hyphens: none;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
 }
 
-.numberData {
-  display: flex;
-  justify-content: space-between;
-  text-align: center;
-  width: 46rem;
-  padding-inline: 1rem;
-  padding-block: 5rem;
-  background: var(--color-violet-600);
+.servicesHeadingAccent {
   background: linear-gradient(
-    47deg,
-    var(--color-violet-600) 0%,
-    var(--color-rose-300) 100%
+    90deg,
+    var(--color-rose-300),
+    var(--color-violet-200)
   );
-  color: var(--color-white);
-  font-size: var(--font-size-xl);
-  font-weight: bold;
-  border-radius: 0.7rem;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.numberDataContent {
+.servicesSubtitle {
+  font-size: var(--font-size-md);
+  color: rgba(243, 244, 246, 0.6);
+  max-width: 38rem;
+  line-height: 1.7;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2.8rem 4rem;
+  margin-bottom: 5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(109, 40, 217, 0.35),
+    rgba(109, 40, 217, 0.2)
+  );
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 1.4rem;
+}
+
+.statItem {
   display: flex;
   flex-direction: column;
-  width: 50%;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.clientsNumber {
+.statNumber {
   font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--color-white);
+  line-height: 1;
 }
 
-.clientsText {
-  font-size: var(--font-size-md);
-  font-weight: 400;
-  color: var(--color-gray-100);
+.statPlus {
+  color: var(--color-rose-300);
 }
 
-.services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  padding-inline: 4rem;
-  margin-top: 16rem;
-  max-width: 140rem;
+.statLabel {
+  font-size: var(--font-size-sm);
+  color: rgba(243, 244, 246, 0.65);
+  text-align: center;
+  max-width: 10rem;
+  line-height: 1.4;
+}
+
+.statDivider {
+  width: 1px;
+  height: 3.5rem;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(167, 139, 250, 0.5),
+    transparent
+  );
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
 
 .businesses {
@@ -263,8 +302,6 @@
   justify-content: center;
   align-items: center;
 }
-
-/* ── Contact Section ─────────────────────────────────────── */
 
 .contactContent {
   display: flex;
@@ -515,8 +552,6 @@
   transform: translateY(-2px);
 }
 
-/* ── Blog ────────────────────────────────────────────────── */
-
 .blogContent {
   margin-top: 16rem;
   padding-inline: 6rem;
@@ -568,8 +603,6 @@
   margin-top: 10rem;
 }
 
-/* ── Breakpoints ─────────────────────────────────────────── */
-
 @media (max-width: 1440px) {
   .centerContent {
     width: 34rem;
@@ -585,15 +618,8 @@
     width: 26rem;
   }
 
-  .numberData {
-    width: 38rem;
-    padding-block: 4rem;
-  }
-
-  .ourServicesTitle {
+  .servicesHeading {
     font-size: var(--font-size-2xl);
-    max-width: 28rem;
-    line-height: 4rem;
   }
 }
 
@@ -617,26 +643,16 @@
     margin-left: 2rem;
   }
 
-  .ourServicesContent {
-    flex-direction: column;
-    gap: 2rem;
-    padding-inline: 1rem;
-  }
-
-  .ourServicesTitle {
-    font-size: var(--font-size-xl);
-    max-width: 100%;
-    line-height: 3.5rem;
-  }
-
-  .numberData {
-    width: 100%;
-    max-width: 40rem;
-    padding-block: 3rem;
-  }
-
   .formContact {
     width: 65%;
+  }
+
+  .servicesHeading {
+    font-size: var(--font-size-xl);
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -673,40 +689,23 @@
     min-width: 40rem;
   }
 
-  .ourServices {
+  .servicesSection {
     margin-top: 10rem;
     padding-inline: 2rem;
   }
 
-  .ourServicesContent {
-    flex-direction: column;
-    gap: 2rem;
-    padding-inline: 0;
-  }
-
-  .ourServicesTitle {
-    max-width: 100%;
-    font-size: var(--font-size-lg);
-    line-height: 3rem;
-  }
-
-  .numberData {
-    width: 100%;
-    max-width: 100%;
-    padding-block: 2.5rem;
-  }
-
-  .clientsNumber {
+  .servicesHeading {
     font-size: var(--font-size-xl);
   }
 
-  .clientsText {
-    font-size: var(--font-size-sm);
+  .statsRow {
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    margin-bottom: 3.5rem;
   }
 
-  .services {
-    margin-top: 8rem;
-    padding-inline: 2rem;
+  .statNumber {
+    font-size: var(--font-size-xl);
   }
 
   .businesses {
@@ -841,41 +840,48 @@
     gap: 0.6rem;
   }
 
-  .ourServices {
-    margin-top: 4rem;
+  .servicesSection {
+    margin-top: 5rem;
     padding-inline: 1.5rem;
   }
 
-  .ourServicesContent {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 0;
+  .servicesHeader {
+    margin-bottom: 3rem;
   }
 
-  .ourServicesTitle {
+  .servicesHeading {
     font-size: var(--font-size-lg);
-    max-width: 100%;
-    line-height: 3rem;
+    line-height: 1.3;
   }
 
-  .numberData {
-    width: 100%;
-    max-width: 100%;
-    padding: 2rem 1rem;
-    gap: 0.5rem;
-  }
-
-  .clientsNumber {
-    font-size: var(--font-size-md);
-  }
-
-  .clientsText {
+  .servicesLabel {
     font-size: var(--font-size-xs);
   }
 
-  .services {
-    margin-top: 5rem;
-    padding-inline: 1rem;
+  .statsRow {
+    gap: 1.5rem 1rem;
+    padding: 1.8rem 1.2rem;
+    border-radius: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-bottom: 3rem;
+  }
+
+  .statDivider {
+    display: none;
+  }
+
+  .statItem {
+    flex: 1 1 40%;
+  }
+
+  .statNumber {
+    font-size: var(--font-size-lg);
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .businesses {
@@ -1057,13 +1063,8 @@
     width: 90vw;
   }
 
-  .ourServicesTitle {
-    font-size: var(--font-size-md);
-    line-height: 2.5rem;
-  }
-
-  .numberData {
-    padding: 1.5rem 0.8rem;
+  .statItem {
+    flex: 1 1 100%;
   }
 
   .formContact {
