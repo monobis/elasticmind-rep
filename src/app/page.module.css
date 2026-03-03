@@ -39,6 +39,7 @@
 .buttonReview {
   display: flex;
   align-items: center;
+  align-self: flex-start;
   border: 0;
   background-color: var(--color-rose-300);
   color: var(--color-white);
@@ -47,7 +48,6 @@
   padding-inline: 2rem;
   border-radius: 1.7rem;
   margin-top: 2.5rem;
-  margin-left: 4rem;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
@@ -605,6 +605,7 @@
 
 .blogContent {
   margin-top: 16rem;
+  margin-bottom: 8rem;
   padding-inline: 0;
 }
 
@@ -648,10 +649,6 @@
 
 .buttonReadMoreBlogs:hover {
   transform: scale(1.1);
-}
-
-.footer {
-  margin-top: 10rem;
 }
 
 /* ── Breakpoints ─────────────────────────────────── */
@@ -699,10 +696,6 @@
     width: 24rem;
   }
 
-  .buttonReview {
-    margin-left: 2rem;
-  }
-
   .formContact {
     width: 65%;
   }
@@ -748,7 +741,6 @@
   }
 
   .buttonReview {
-    margin-left: 1rem;
     font-size: var(--font-size-sm);
   }
 
@@ -808,10 +800,6 @@
   .blogContent {
     margin-top: 8rem;
   }
-
-  .footer {
-    margin-top: 6rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -854,6 +842,7 @@
   .buttonReview {
     margin: 2.5rem auto 0;
     font-size: var(--font-size-md);
+    align-self: center;
   }
 
   .carousel {
@@ -1071,10 +1060,6 @@
 
   .buttonReadMoreBlogs {
     font-size: var(--font-size-md);
-  }
-
-  .footer {
-    margin-top: 4rem;
   }
 }
 

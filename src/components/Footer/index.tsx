@@ -15,6 +15,7 @@ export function Footer() {
 
       <div className={styles.innerFooter}>
         <section className={styles.contentFooter}>
+          {/* Esquerda — brand */}
           <div className={styles.brandBlock}>
             <div
               className={styles.containerImg}
@@ -65,67 +66,70 @@ export function Footer() {
             </div>
           </div>
 
-          <div className={styles.containerListLinks}>
-            <h4 className={styles.colTitle}>Navegação</h4>
-            <ul className={styles.listLinks}>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("home")}
-              >
-                Início
-              </li>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("home")}
-              >
-                Sobre Nós
-              </li>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("services")}
-              >
-                Soluções
-              </li>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("portfolio")}
-              >
-                Segmentos
-              </li>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("blog")}
-              >
-                Blog
-              </li>
-              <li
-                className={styles.listItem}
-                onClick={() => handleScrollToSection("technology")}
-              >
-                Tecnologia
-              </li>
-            </ul>
-          </div>
+          {/* Direita — navegação + contato agrupados */}
+          <div className={styles.rightBlock}>
+            <div className={styles.containerListLinks}>
+              <h4 className={styles.colTitle}>Navegação</h4>
+              <ul className={styles.listLinks}>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("home")}
+                >
+                  Início
+                </li>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("home")}
+                >
+                  Sobre Nós
+                </li>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("services")}
+                >
+                  Soluções
+                </li>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("portfolio")}
+                >
+                  Segmentos
+                </li>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("blog")}
+                >
+                  Blog
+                </li>
+                <li
+                  className={styles.listItem}
+                  onClick={() => handleScrollToSection("technology")}
+                >
+                  Tecnologia
+                </li>
+              </ul>
+            </div>
 
-          <section className={styles.contactBlock}>
-            <h4 className={styles.colTitle}>Contato</h4>
-            <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>E-mail</h3>
-              <p className={`${styles.contactItem} ${styles.email}`}>
-                support@elasticmind.com
-              </p>
-            </div>
-            <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>Telefone</h3>
-              <p className={styles.contactItem}>+55 (11) 99045-6840</p>
-            </div>
-            <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>Endereço</h3>
-              <p className={styles.contactItem}>
-                Rua da Tecnologia, 123 — SP, Brasil
-              </p>
-            </div>
-          </section>
+            <section className={styles.contactBlock}>
+              <h4 className={styles.colTitle}>Contato</h4>
+              <div className={styles.containerContactItem}>
+                <h3 className={styles.titleContact}>E-mail</h3>
+                <p className={`${styles.contactItem} ${styles.email}`}>
+                  support@elasticmind.com
+                </p>
+              </div>
+              <div className={styles.containerContactItem}>
+                <h3 className={styles.titleContact}>Telefone</h3>
+                <p className={styles.contactItem}>+55 (11) 99045-6840</p>
+              </div>
+              <div className={styles.containerContactItem}>
+                <h3 className={styles.titleContact}>Endereço</h3>
+                <p className={styles.contactItem}>
+                  Rua da Tecnologia, 123 — SP, Brasil
+                </p>
+              </div>
+            </section>
+          </div>
         </section>
 
         <div className={styles.bottomBar}>

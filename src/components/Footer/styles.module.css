@@ -35,6 +35,7 @@
   width: 100%;
 }
 
+/* ── Esquerda ── */
 .brandBlock {
   display: flex;
   flex-direction: column;
@@ -80,6 +81,14 @@
   background-color: var(--color-rose-300);
   border-color: var(--color-rose-300);
   color: var(--color-white);
+}
+
+/* ── Direita: navegação + contato lado a lado ── */
+.rightBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 4rem;
+  flex-shrink: 0;
 }
 
 .colTitle {
@@ -141,6 +150,7 @@
   font-size: 0.95rem;
 }
 
+/* ── Bottom bar ── */
 .bottomBar {
   display: flex;
   align-items: center;
@@ -178,13 +188,18 @@
   font-size: 0.82rem;
 }
 
+/* ── Responsivo ── */
 @media (max-width: 1024px) {
   .innerFooter {
     padding: 3rem 3rem 2rem;
   }
 
   .contentFooter {
-    gap: 3rem;
+    gap: 2.5rem;
+  }
+
+  .rightBlock {
+    gap: 2.5rem;
   }
 
   .brandBlock {
@@ -213,23 +228,21 @@
     justify-content: center;
   }
 
-  .containerListLinks {
+  .rightBlock {
     width: 100%;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .containerListLinks {
     text-align: center;
   }
 
-  .listLinks {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem 1.5rem;
-  }
-
   .contactBlock {
-    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
   }
 
   .containerContactItem {
@@ -245,8 +258,10 @@
 }
 
 @media (max-width: 500px) {
-  .listLinks {
-    gap: 0.5rem 1rem;
+  .rightBlock {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
   }
 
   .listItem {

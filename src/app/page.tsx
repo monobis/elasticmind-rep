@@ -12,8 +12,6 @@ import {
   services,
 } from "@/database/data";
 import { CardPriority } from "@/components/CardPriority";
-import { CardTechnologyPrimary } from "@/components/CardTechnologyPrimary";
-import { CardTechnologySecondary } from "@/components/CardTechnologySecondary";
 import { CardService } from "@/components/CardService";
 import { CardBusinesses } from "@/components/CardBusinesses";
 import { CardFeedback } from "@/components/CardFeedback";
@@ -109,89 +107,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-
-        {/* Tecnologia
-        <div id="technology" className={styles.carousel}>
-          <h2 className={styles.titleCarousel}>Tecnologia</h2>
-          <div className={styles.carouselDesktop}>
-            <Carousel key="carousel-technologies">
-              <motion.div className={styles.containerCardTech}>
-                <div className={styles.cardTech}>
-                  <CardTechnologyPrimary />
-                </div>
-              </motion.div>
-              <motion.div className={styles.containerCardTech}>
-                <div className={styles.cardTech}>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div className={styles.containerCardTech}>
-                <div className={styles.cardTech}>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                </div>
-              </motion.div>
-              <motion.div className={styles.containerCardTech}>
-                <div className={styles.cardTech}>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                  <div className={styles.cardTechnologySecondary}>
-                    <CardTechnologySecondary />
-                    <CardTechnologySecondary />
-                  </div>
-                </div>
-              </motion.div>
-            </Carousel>
-          </div>
-          <div className={styles.stackTechMobile}>
-            <CardTechnologyPrimary />
-            <div className={styles.stackTechGroup}>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-            </div>
-            <div className={styles.stackTechGroup}>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-            </div>
-            <div className={styles.stackTechGroup}>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-              <div className={styles.stackTechRow}>
-                <CardTechnologySecondary />
-                <CardTechnologySecondary />
-              </div>
-            </div>
-          </div>
-        </div> */}
 
         {/* Serviços */}
         <section id="services" className={styles.servicesSection}>
@@ -425,11 +340,9 @@ export default function Home() {
             </button>
           </div>
         </div>
-
-        <div className={styles.footer}>
-          <Footer />
-        </div>
       </section>
+
+      <Footer />
     </main>
   );
 }
