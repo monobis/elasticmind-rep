@@ -10,12 +10,14 @@
 
 .content {
   width: 100%;
+  padding-inline: 8rem;
+  box-sizing: border-box;
 }
 
 .centerContent {
   width: 39.56rem;
   margin-top: 10rem;
-  margin-left: 8rem;
+  margin-left: 0;
 }
 
 .title {
@@ -68,7 +70,7 @@
   color: var(--color-rose-300);
   font-size: var(--font-size-md);
   font-weight: 600;
-  padding-inline-start: 4rem;
+  padding-inline-start: 0;
   padding-inline-end: 2rem;
   margin-bottom: 0.8rem;
 }
@@ -126,10 +128,12 @@
   width: 100%;
 }
 
+/* ── Services ────────────────────────────────────── */
+
 .servicesSection {
   margin-top: 16rem;
   margin-inline: auto;
-  padding-inline: 4rem;
+  padding-inline: 0;
   max-width: 140rem;
   width: 100%;
   box-sizing: border-box;
@@ -237,9 +241,11 @@
   gap: 1.5rem;
 }
 
+/* ── Businesses ──────────────────────────────────── */
+
 .businesses {
   margin-top: 16rem;
-  padding-inline: 4rem;
+  padding-inline: 0;
 }
 
 .businessesHeader {
@@ -273,31 +279,7 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1024px) {
-  .businesses {
-    margin-top: 8rem;
-    padding-inline: 2rem;
-  }
-
-  .businessesText {
-    font-size: var(--font-size-xl);
-  }
-}
-
-@media (max-width: 768px) {
-  .businesses {
-    margin-top: 5rem;
-    padding-inline: 1rem;
-  }
-
-  .businessesText {
-    font-size: var(--font-size-lg);
-  }
-
-  .containerCardBusinesses {
-    padding-inline: 0.5rem;
-  }
-}
+/* ── Image Reinvent ──────────────────────────────── */
 
 .imageReinvent {
   position: relative;
@@ -326,31 +308,15 @@
   );
 }
 
-@media (max-width: 1024px) {
-  .imageReinvent {
-    margin-top: 8rem;
-    height: 45vh;
-    border-radius: 1rem;
-    background-attachment: scroll;
-  }
-}
-
-@media (max-width: 768px) {
-  .imageReinvent {
-    margin-top: 5rem;
-    height: 35vh;
-    border-radius: 0.8rem;
-  }
-}
+/* ── Feedback ────────────────────────────────────── */
 
 .feedbackContainer {
   margin-top: 14rem;
-  padding-inline: 4rem;
+  padding-inline: 0;
 }
 
 .feedbackHeader {
   margin-bottom: 4rem;
-  padding-inline: 1rem;
 }
 
 .feedbackLabel {
@@ -368,7 +334,7 @@
   color: var(--color-gray-100);
   font-weight: 700;
   line-height: 1.2;
-  white-space: nowrap;
+  max-width: 28rem;
 }
 
 .feedbackSlider {
@@ -378,35 +344,11 @@
 .slide {
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding-block: 1.5rem;
+  align-items: stretch;
+  padding-block: 1rem;
 }
 
-@media (max-width: 1024px) {
-  .feedbackContainer {
-    margin-top: 8rem;
-    padding-inline: 2rem;
-  }
-  .feedbackTitle {
-    font-size: var(--font-size-xl);
-    white-space: normal;
-  }
-}
-
-@media (max-width: 768px) {
-  .feedbackContainer {
-    margin-top: 5rem;
-    padding-inline: 1rem;
-  }
-  .feedbackHeader {
-    margin-bottom: 3rem;
-    padding-inline: 0;
-  }
-  .feedbackTitle {
-    font-size: var(--font-size-lg);
-    white-space: normal;
-  }
-}
+/* ── Contact ─────────────────────────────────────── */
 
 .contactContent {
   display: flex;
@@ -420,7 +362,9 @@
     color-mix(in srgb, var(--color-rose-300) 30%, var(--color-violet-600)) 100%
   );
   margin-top: 16rem;
+  margin-inline: -8rem;
   padding-block: 8rem;
+  padding-inline: 8rem;
   position: relative;
   overflow: hidden;
 }
@@ -657,9 +601,11 @@
   transform: translateY(-2px);
 }
 
+/* ── Blog ────────────────────────────────────────── */
+
 .blogContent {
   margin-top: 16rem;
-  padding-inline: 6rem;
+  padding-inline: 0;
 }
 
 .blogListTitle {
@@ -708,10 +654,11 @@
   margin-top: 10rem;
 }
 
+/* ── Breakpoints ─────────────────────────────────── */
+
 @media (max-width: 1440px) {
   .centerContent {
     width: 34rem;
-    margin-left: 6rem;
   }
 
   .title {
@@ -729,9 +676,17 @@
 }
 
 @media (max-width: 1280px) {
+  .content {
+    padding-inline: 6rem;
+  }
+
+  .contactContent {
+    margin-inline: -6rem;
+    padding-inline: 6rem;
+  }
+
   .centerContent {
     width: 30rem;
-    margin-left: 4rem;
     margin-top: 8rem;
   }
 
@@ -766,9 +721,20 @@
     background-size: 90%;
   }
 
+  .content {
+    padding-inline: 4rem;
+  }
+
+  .contactContent {
+    margin-top: 8rem;
+    margin-inline: -4rem;
+    padding-inline: 4rem;
+    padding-block: 5rem;
+  }
+
   .centerContent {
     width: 26rem;
-    margin-left: 2rem;
+    margin-left: 0;
     margin-top: 7rem;
   }
 
@@ -796,7 +762,6 @@
 
   .servicesSection {
     margin-top: 10rem;
-    padding-inline: 2rem;
   }
 
   .servicesHeading {
@@ -815,11 +780,6 @@
 
   .businesses {
     margin-top: 8rem;
-    padding-inline: 2rem;
-  }
-
-  .businessesContent {
-    margin-left: 0;
   }
 
   .businessesText {
@@ -829,25 +789,16 @@
   .imageReinvent {
     margin-top: 8rem;
     height: 45vh;
+    border-radius: 1rem;
+    background-attachment: scroll;
   }
 
   .feedbackContainer {
     margin-top: 8rem;
-    padding-inline: 2rem;
-  }
-
-  .feedbackContent {
-    margin-left: 0;
   }
 
   .feedbackTitle {
     font-size: var(--font-size-xl);
-    width: auto;
-  }
-
-  .contactContent {
-    margin-top: 8rem;
-    padding-block: 5rem;
   }
 
   .formContact {
@@ -856,7 +807,6 @@
 
   .blogContent {
     margin-top: 8rem;
-    padding-inline: 3rem;
   }
 
   .footer {
@@ -870,11 +820,21 @@
     background-position: right -2rem top;
   }
 
+  .content {
+    padding-inline: 2rem;
+  }
+
+  .contactContent {
+    margin-top: 5rem;
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+    padding-block: 3rem 2.5rem;
+  }
+
   .centerContent {
     width: 100%;
     margin-top: 6rem;
     margin-left: 0;
-    padding-inline: 1.5rem;
   }
 
   .title {
@@ -901,7 +861,7 @@
   }
 
   .titleCarousel {
-    padding-inline: 1rem;
+    padding-inline: 0;
   }
 
   .carouselDesktop {
@@ -912,7 +872,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    padding-inline: 1rem;
+    padding-inline: 0;
     margin-top: 1rem;
   }
 
@@ -920,7 +880,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding-inline: 1rem;
+    padding-inline: 0;
     margin-top: 1rem;
   }
 
@@ -947,7 +907,6 @@
 
   .servicesSection {
     margin-top: 5rem;
-    padding-inline: 1.5rem;
   }
 
   .servicesHeader {
@@ -991,11 +950,6 @@
 
   .businesses {
     margin-top: 5rem;
-    padding-inline: 1rem;
-  }
-
-  .businessesContent {
-    margin-left: 0.5rem;
   }
 
   .businessesText {
@@ -1014,31 +968,25 @@
 
   .imageReinvent {
     margin-top: 5rem;
-    height: 40vh;
+    height: 35vh;
+    border-radius: 0.8rem;
   }
 
   .feedbackContainer {
     margin-top: 5rem;
-    padding-inline: 1rem;
   }
 
-  .feedbackContent {
-    margin-left: 0.5rem;
+  .feedbackHeader {
+    margin-bottom: 3rem;
   }
 
   .feedbackTitle {
     font-size: var(--font-size-lg);
-    width: auto;
+    max-width: 100%;
   }
 
   .feedbackSlider {
-    margin-top: 3rem;
-  }
-
-  .contactContent {
-    margin-top: 5rem;
-    padding-block: 3rem 2.5rem;
-    padding-inline: 1.2rem;
+    margin-top: 0;
   }
 
   .headerTitle {
@@ -1109,7 +1057,6 @@
 
   .blogContent {
     margin-top: 4rem;
-    padding-inline: 1.5rem;
   }
 
   .blogListTitle {
@@ -1135,6 +1082,15 @@
   .container {
     background-size: 150vw auto;
     background-position: right -3rem top;
+  }
+
+  .content {
+    padding-inline: 1.2rem;
+  }
+
+  .contactContent {
+    margin-inline: -1.2rem;
+    padding-inline: 1.2rem;
   }
 
   .centerContent {
@@ -1193,9 +1149,5 @@
 
   .headerDetailContact {
     width: 2rem;
-  }
-
-  .blogContent {
-    padding-inline: 1rem;
   }
 }
