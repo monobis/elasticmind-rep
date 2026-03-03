@@ -239,18 +239,29 @@
 
 .businesses {
   margin-top: 16rem;
-  padding-inline-start: 4rem;
-  padding-inline-end: 2rem;
+  padding-inline: 4rem;
 }
 
-.businessesContent {
-  margin-left: 2.8rem;
+.businessesHeader {
+  margin-bottom: 3rem;
+}
+
+.businessesLabel {
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  display: block;
+  margin-bottom: 1rem;
 }
 
 .businessesText {
   font-size: var(--font-size-2xl);
   color: var(--color-gray-100);
   font-weight: 300;
+  max-width: 52rem;
+  line-height: 1.4;
 }
 
 .businessesEmphasis {
@@ -258,13 +269,34 @@
 }
 
 .containerCardBusinesses {
-  width: 100%;
-  min-width: 32rem;
-  min-height: 12.5rem;
-  margin-top: 4rem;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
+  padding-inline: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .businesses {
+    margin-top: 8rem;
+    padding-inline: 2rem;
+  }
+
+  .businessesText {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .businesses {
+    margin-top: 5rem;
+    padding-inline: 1rem;
+  }
+
+  .businessesText {
+    font-size: var(--font-size-lg);
+  }
+
+  .containerCardBusinesses {
+    padding-inline: 0.5rem;
+  }
 }
 
 .imageReinvent {

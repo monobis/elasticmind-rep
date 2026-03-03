@@ -244,8 +244,8 @@ export default function Home() {
         </section>
 
         <div id="portfolio" className={styles.businesses}>
-          <h2 className={styles.titleCarousel}>Businesses</h2>
-          <div className={styles.businessesContent}>
+          <div className={styles.businessesHeader}>
+            <span className={styles.businessesLabel}>Businesses</span>
             <p className={styles.businessesText}>
               Depending on{" "}
               <span className={styles.businessesEmphasis}>business</span>{" "}
@@ -256,22 +256,21 @@ export default function Home() {
                 challenges companies face.
               </span>
             </p>
-            <Carousel key="carousel-businesses">
-              {businesses.map((business) => (
-                <motion.div
-                  key={business.id}
-                  className={styles.containerCardBusinesses}
-                >
-                  <div className={styles.card}>
-                    <CardBusinesses
-                      title={business.title}
-                      description={business.description}
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </Carousel>
           </div>
+
+          <Carousel key="carousel-businesses">
+            {businesses.map((business) => (
+              <motion.div
+                key={business.id}
+                className={styles.containerCardBusinesses}
+              >
+                <CardBusinesses
+                  title={business.title}
+                  description={business.description}
+                />
+              </motion.div>
+            ))}
+          </Carousel>
         </div>
 
         <div id="careers" className={styles.imageReinvent}></div>
