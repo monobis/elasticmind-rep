@@ -8,18 +8,19 @@ import { articles } from "@/database/data";
 import { useRouter } from "next/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+
 export default function Articles() {
   const router = useRouter();
 
-  const [selectedCategory, setSelectedCategory] = useState("ALL ARTICLE");
+  const [selectedCategory, setSelectedCategory] = useState("TODOS");
 
   const categories = [
-    "ALL ARTICLE",
-    "POPULAR ARTICLE",
-    "LATEST ARTICLE",
+    "TODOS",
+    "POPULARES",
+    "RECENTES",
     "ELASTICMIND",
-    "NEWS",
-    "WORLD",
+    "NOTÍCIAS",
+    "MUNDO",
   ];
 
   const principalArticle = articles.find(
@@ -27,7 +28,7 @@ export default function Articles() {
   );
 
   const filteredArticles =
-    selectedCategory === "ALL ARTICLE"
+    selectedCategory === "TODOS"
       ? articles.filter((article) => !article.principal)
       : articles.filter(
           (article) =>
@@ -58,7 +59,7 @@ export default function Articles() {
               router.push(`/articles/${principalArticle.id}`)
             }
           >
-            Read more
+            Ler mais
           </button>
         </div>
 
@@ -83,11 +84,11 @@ export default function Articles() {
           <header className={styles.articlesHeader}>
             <h1 className={styles.titleArticlesList}>
               <span className={styles.titleArticlesEmphasis}>ELASTICMIND</span>{" "}
-              article in 2024
+              artigos em 2024
             </h1>
             <p className={styles.descriptionArticlesHeader}>
-              “Neque porro quisquam est qui dolorem ipsum quia dolor sit amet,
-              consectetur, adipisci velit…”
+              Tecnologia aplicada ao negócio — conteúdo sobre venda, operação e
+              recebimento para empresas que querem crescer com inteligência.
             </p>
           </header>
 
@@ -110,7 +111,6 @@ export default function Articles() {
       </section>
 
       <div className={styles.footer}>
-        {" "}
         <Footer />
       </div>
     </main>

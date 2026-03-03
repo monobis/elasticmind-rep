@@ -34,7 +34,7 @@ export function BlogItemList({
           className={styles.button}
           onClick={() => router.push("/articles")}
         >
-          <span>Read More</span>
+          <span>Ver mais</span>
           <ArrowRight size={15} />
         </button>
       </div>
