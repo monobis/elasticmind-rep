@@ -11,7 +11,7 @@ export function CardBusinesses({ title, description }: ICardBusinessesProps) {
       <div className={styles.numberBadge} aria-hidden="true" />
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{description}</p>
-      <button className={styles.button}>Learn more</button>
+      <button className={styles.button}>Saiba mais</button>
       <div className={styles.glowAccent} />
     </article>
   );

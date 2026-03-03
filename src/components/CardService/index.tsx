@@ -25,7 +25,7 @@ export function CardService({ title, description, Icon }: ICardServiceProps) {
         className={styles.button}
         onClick={() => handleScrollToSection("contact")}
       >
-        <span className={styles.buttonText}>Get Started</span>
+        <span className={styles.buttonText}>Comece Já</span>
         <div className={styles.arrowWrapper}>
           <ArrowRight size={16} />
         </div>

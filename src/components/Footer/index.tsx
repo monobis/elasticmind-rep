@@ -23,7 +23,7 @@ export function Footer() {
               <Image src={LogoHeaderWhite} alt="Logo" priority width={130} />
             </div>
             <p className={styles.tagline}>
-              Thought leaders in Front End digital transformation.
+              Soluções digitais para vender, operar e receber melhor.
             </p>
             <div className={styles.socialLinks}>
               <a
@@ -66,31 +66,31 @@ export function Footer() {
           </div>
 
           <div className={styles.containerListLinks}>
-            <h4 className={styles.colTitle}>Navigation</h4>
+            <h4 className={styles.colTitle}>Navegação</h4>
             <ul className={styles.listLinks}>
               <li
                 className={styles.listItem}
                 onClick={() => handleScrollToSection("home")}
               >
-                Home
+                Início
               </li>
               <li
                 className={styles.listItem}
                 onClick={() => handleScrollToSection("home")}
               >
-                About Us
+                Sobre Nós
               </li>
               <li
                 className={styles.listItem}
                 onClick={() => handleScrollToSection("services")}
               >
-                Services
+                Soluções
               </li>
               <li
                 className={styles.listItem}
                 onClick={() => handleScrollToSection("portfolio")}
               >
-                Features
+                Segmentos
               </li>
               <li
                 className={styles.listItem}
@@ -102,38 +102,41 @@ export function Footer() {
                 className={styles.listItem}
                 onClick={() => handleScrollToSection("technology")}
               >
-                Community
+                Tecnologia
               </li>
             </ul>
           </div>
 
           <section className={styles.contactBlock}>
-            <h4 className={styles.colTitle}>Contact</h4>
+            <h4 className={styles.colTitle}>Contato</h4>
             <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>Email</h3>
+              <h3 className={styles.titleContact}>E-mail</h3>
               <p className={`${styles.contactItem} ${styles.email}`}>
                 support@elasticmind.com
               </p>
             </div>
             <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>Phone</h3>
-              <p className={styles.contactItem}>+55 (11) 99045684</p>
+              <h3 className={styles.titleContact}>Telefone</h3>
+              <p className={styles.contactItem}>+55 (11) 99045-6840</p>
             </div>
             <div className={styles.containerContactItem}>
-              <h3 className={styles.titleContact}>Address</h3>
-              <p className={styles.contactItem}>123 Tech Street, SP, Brazil</p>
+              <h3 className={styles.titleContact}>Endereço</h3>
+              <p className={styles.contactItem}>
+                Rua da Tecnologia, 123 — SP, Brasil
+              </p>
             </div>
           </section>
         </section>
 
         <div className={styles.bottomBar}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} Elasticmind. All rights reserved.
+            © {new Date().getFullYear()} Elasticmind. Todos os direitos
+            reservados.
           </p>
           <div className={styles.bottomLinks}>
-            <span className={styles.bottomLink}>Privacy Policy</span>
+            <span className={styles.bottomLink}>Política de Privacidade</span>
             <span className={styles.bottomDot}>·</span>
-            <span className={styles.bottomLink}>Terms of Service</span>
+            <span className={styles.bottomLink}>Termos de Uso</span>
           </div>
         </div>
       </div>
