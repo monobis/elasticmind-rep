@@ -110,7 +110,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Tecnologia */}
+        {/* Tecnologia
         <div id="technology" className={styles.carousel}>
           <h2 className={styles.titleCarousel}>Tecnologia</h2>
           <div className={styles.carouselDesktop}>
@@ -191,7 +191,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Serviços */}
         <section id="services" className={styles.servicesSection}>
