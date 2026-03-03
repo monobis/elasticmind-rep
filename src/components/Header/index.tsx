@@ -38,10 +38,10 @@ export function Header() {
         >
           <ul className={styles.listLinks}>
             {[
-              { label: "For Clients", section: "clients" },
-              { label: "Services", section: "services" },
-              { label: "Portfolio", section: "portfolio" },
-              { label: "Careers", section: "careers" },
+              { label: "Para Clientes", section: "clients" },
+              { label: "Soluções", section: "services" },
+              { label: "Portfólio", section: "portfolio" },
+              { label: "Carreiras", section: "careers" },
               { label: "Blog", section: "blog" },
             ].map(({ label, section }) => (
               <li
@@ -58,7 +58,7 @@ export function Header() {
             className={styles.buttonMobile}
             onClick={() => handleItemClick("contact")}
           >
-            Get in touch
+            Fale conosco
           </button>
         </nav>
       </section>
@@ -66,7 +66,7 @@ export function Header() {
       <button
         className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`}
         onClick={toggleMenu}
-        aria-label="Toggle menu"
+        aria-label="Alternar menu"
         aria-expanded={menuOpen}
       >
         <span />
@@ -79,7 +79,7 @@ export function Header() {
           className={styles.button}
           onClick={() => handleItemClick("contact")}
         >
-          Get in touch
+          Fale conosco
         </button>
       </section>
     </header>

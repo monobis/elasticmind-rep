@@ -44,7 +44,7 @@ export default function Home() {
   function handleSubmit(e: FormEvent, service: string, comment: string) {
     e.preventDefault();
     if (service === "") {
-      setErrorMessage("Please select a service.");
+      setErrorMessage("Por favor, selecione um assunto.");
       return;
     }
     setErrorMessage("");
@@ -55,28 +55,30 @@ export default function Home() {
     <main className={styles.container}>
       <Header />
       <section id="home" className={styles.content}>
+        {/* Hero */}
         <div className={styles.centerContent}>
           <h1 className={styles.title}>
-            Thought leaders In Front End digital Transformation
+            Soluções digitais para vender, operar e receber melhor.
           </h1>
           <p className={styles.description}>
-            Elasticmind is more than just a software development company. We're
-            a team of people driven by innovation who pull off the impossible
-            with the blend of the brightest technological minds and edge
-            technologies.
+            A Elasticmind desenvolve tecnologia aplicada ao negócio — com foco
+            em conversão, operação e recebimento. Produtos prontos, projetos sob
+            medida e automações inteligentes que conectam software, processo e
+            receita.
           </p>
           <button
             className={styles.buttonReview}
             onClick={() => handleScrollToSection("tech")}
           >
-            <span className={styles.textButton}>Review our tech stack</span>
+            <span className={styles.textButton}>Conheça nossas soluções</span>
             <ArrowDown size={20} />
           </button>
         </div>
 
+        {/* Prioridades */}
         <div id="clients" className={styles.carousel}>
           <div className={styles.carouselCardWrapper}>
-            <h2 className={styles.titleCarousel}>Priorities</h2>
+            <h2 className={styles.titleCarousel}>Prioridades</h2>
             <div className={styles.carouselDesktop}>
               <Carousel key="carousel-priorities">
                 {priorities.map((priority) => (
@@ -108,8 +110,9 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Tecnologia */}
         <div id="technology" className={styles.carousel}>
-          <h2 className={styles.titleCarousel}>Technology</h2>
+          <h2 className={styles.titleCarousel}>Tecnologia</h2>
           <div className={styles.carouselDesktop}>
             <Carousel key="carousel-technologies">
               <motion.div className={styles.containerCardTech}>
@@ -190,44 +193,43 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Serviços */}
         <section id="services" className={styles.servicesSection}>
           <div className={styles.servicesHeader}>
-            <span className={styles.servicesLabel}>Our Services</span>
+            <span className={styles.servicesLabel}>Nossas Soluções</span>
             <h2 className={styles.servicesHeading}>
-              Delivering Future
+              Tecnologia aplicada
               <br />
               <span className={styles.servicesHeadingAccent}>
-                Digital Services
+                ao seu negócio
               </span>
             </h2>
             <p className={styles.servicesSubtitle}>
-              We bring together technology and creativity to build products that
-              scale, perform, and delight.
+              Unimos software, operação e pagamento para entregar resultados
+              reais em venda, atendimento e cobrança.
             </p>
           </div>
 
           <div className={styles.statsRow}>
             <div className={styles.statItem}>
               <span className={styles.statNumber}>
-                1,000<span className={styles.statPlus}>+</span>
+                1.000<span className={styles.statPlus}>+</span>
               </span>
-              <span className={styles.statLabel}>
-                Satisfied Clients Worldwide
-              </span>
+              <span className={styles.statLabel}>Clientes Atendidos</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.statItem}>
               <span className={styles.statNumber}>
                 150<span className={styles.statPlus}>+</span>
               </span>
-              <span className={styles.statLabel}>Projects Delivered</span>
+              <span className={styles.statLabel}>Projetos Entregues</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.statItem}>
               <span className={styles.statNumber}>
                 8<span className={styles.statPlus}>+</span>
               </span>
-              <span className={styles.statLabel}>Years of Innovation</span>
+              <span className={styles.statLabel}>Anos de Inovação</span>
             </div>
           </div>
 
@@ -243,17 +245,18 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Segmentos */}
         <div id="portfolio" className={styles.businesses}>
           <div className={styles.businessesHeader}>
-            <span className={styles.businessesLabel}>Businesses</span>
+            <span className={styles.businessesLabel}>Segmentos</span>
             <p className={styles.businessesText}>
-              Depending on{" "}
-              <span className={styles.businessesEmphasis}>business</span>{" "}
-              maturity, we try to{" "}
-              <span className={styles.businessesEmphasis}>anticipate</span> and
-              cover the most common{" "}
+              Dependendo da{" "}
+              <span className={styles.businessesEmphasis}>maturidade</span> do
+              negócio, buscamos{" "}
+              <span className={styles.businessesEmphasis}>antecipar</span> e
+              resolver os{" "}
               <span className={styles.businessesEmphasis}>
-                challenges companies face.
+                desafios mais comuns que empresas enfrentam.
               </span>
             </p>
           </div>
@@ -275,10 +278,13 @@ export default function Home() {
 
         <div id="careers" className={styles.imageReinvent}></div>
 
+        {/* Depoimentos */}
         <div className={styles.feedbackContainer}>
-          <h2 className={styles.titleCarousel}>Feedbacks</h2>
+          <h2 className={styles.titleCarousel}>Depoimentos</h2>
           <div className={styles.feedbackContent}>
-            <h1 className={styles.feedbackTitle}>Feedbacks from Our Clients</h1>
+            <h1 className={styles.feedbackTitle}>
+              O que nossos clientes dizem
+            </h1>
           </div>
           <div className={styles.feedbackSlider}>
             <Slider>
@@ -298,16 +304,17 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Contato */}
         <div id="contact" className={styles.contactContent}>
           <header className={styles.headerContact}>
             <div className={styles.headerContactContainer}>
               <div className={styles.headerDetailContact}></div>
-              <h1 className={styles.headerTitle}>HOW CAN WE HELP YOU?</h1>
+              <h1 className={styles.headerTitle}>COMO PODEMOS AJUDAR?</h1>
               <div className={styles.headerDetailContact}></div>
             </div>
             <span className={styles.headerDescription}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-              eiusmod tempor .
+              Selecione o assunto, deixe um comentário e entraremos em contato
+              para entender melhor a sua necessidade.
             </span>
           </header>
 
@@ -318,34 +325,34 @@ export default function Home() {
             <div className={styles.buttons}>
               <div className={styles.buttonsDivisor}>
                 <button
-                  onClick={() => handleChangeService("Services")}
-                  className={`${styles.buttonContact} ${service === "Services" && styles.buttonSelected}`}
+                  onClick={() => handleChangeService("Soluções")}
+                  className={`${styles.buttonContact} ${service === "Soluções" && styles.buttonSelected}`}
                   type="button"
                 >
-                  Services
+                  Soluções
                 </button>
                 <button
-                  onClick={() => handleChangeService("Careers")}
-                  className={`${styles.buttonContact} ${service === "Careers" && styles.buttonSelected}`}
+                  onClick={() => handleChangeService("Carreiras")}
+                  className={`${styles.buttonContact} ${service === "Carreiras" && styles.buttonSelected}`}
                   type="button"
                 >
-                  Careers
+                  Carreiras
                 </button>
               </div>
               <div className={styles.buttonsDivisor}>
                 <button
-                  onClick={() => handleChangeService("Partnerships & Sales")}
-                  className={`${styles.buttonContact} ${service === "Partnerships & Sales" && styles.buttonSelected}`}
+                  onClick={() => handleChangeService("Parcerias e Vendas")}
+                  className={`${styles.buttonContact} ${service === "Parcerias e Vendas" && styles.buttonSelected}`}
                   type="button"
                 >
-                  Partnerships & Sales
+                  Parcerias e Vendas
                 </button>
                 <button
-                  onClick={() => handleChangeService("Other")}
-                  className={`${styles.buttonContact} ${service === "Other" && styles.buttonSelected}`}
+                  onClick={() => handleChangeService("Outro")}
+                  className={`${styles.buttonContact} ${service === "Outro" && styles.buttonSelected}`}
                   type="button"
                 >
-                  Other
+                  Outro
                 </button>
               </div>
             </div>
@@ -355,13 +362,13 @@ export default function Home() {
             )}
 
             <label className={styles.labelComment} htmlFor="comment">
-              Comment ( optional )
+              Comentário (opcional)
             </label>
             <textarea
               className={styles.comment}
               name="comment"
               id="comment"
-              placeholder="Your comment..."
+              placeholder="Seu comentário..."
               value={comment}
               onChange={(e) => setComment(e.target.value)}
             ></textarea>
@@ -374,7 +381,7 @@ export default function Home() {
                 name="checkbox"
               />
               <label className={styles.checkboxLabel} htmlFor="checkboxPrivacy">
-                I accept your Privacy policy.
+                Aceito a Política de Privacidade.
               </label>
             </div>
 
@@ -386,16 +393,17 @@ export default function Home() {
                 name="checkbox"
               />
               <label className={styles.checkboxLabel} htmlFor="checkboxContact">
-                I agree to be contacted by provided email.
+                Concordo em ser contatado pelo e-mail informado.
               </label>
             </div>
 
             <button type="submit" className={styles.buttonSubmit}>
-              Submit
+              Enviar
             </button>
           </form>
         </div>
 
+        {/* Blog */}
         <div id="blog" className={styles.blogContent}>
           <h1 className={styles.blogListTitle}>Blog</h1>
           <div className={styles.blogList}>
@@ -413,7 +421,7 @@ export default function Home() {
               onClick={() => setShowAllBlogs(!showAllBlogs)}
               className={styles.buttonReadMoreBlogs}
             >
-              {showAllBlogs ? "Read Recent Blogs" : "Read More Blogs"}
+              {showAllBlogs ? "Ver posts recentes" : "Ver mais posts"}
             </button>
           </div>
         </div>
