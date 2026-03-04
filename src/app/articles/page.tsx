@@ -11,7 +11,6 @@ import "swiper/css";
 
 export default function Articles() {
   const router = useRouter();
-
   const [selectedCategory, setSelectedCategory] = useState("TODOS");
 
   const categories = [
@@ -37,77 +36,112 @@ export default function Articles() {
         );
 
   return (
-    <main>
+    <main className={styles.main}>
       <Header />
 
-      <section className={styles.container}>
-        <div className={styles.coreContent}>
-          <h1 className={styles.coreTitle}>
+      <section className={styles.hero}>
+        <div className={styles.heroNoise} />
+        <div className={styles.heroGlow} />
+
+        <div className={styles.heroBadge}>
+          <span className={styles.heroBadgeDot} />
+          Destaque
+        </div>
+
+        <div className={styles.heroContent}>
+          <p className={styles.heroLabel}>Artigo principal</p>
+          <h1 className={styles.heroTitle}>
             {principalArticle && principalArticle.title}
           </h1>
 
-          <div className={styles.coreDescriptionContainer}>
-            <p className={styles.coreDescription}>
-              {principalArticle && principalArticle.description}
-            </p>
-          </div>
+          <p className={styles.heroDescription}>
+            {principalArticle && principalArticle.description}
+          </p>
 
           <button
-            className={styles.buttonReadMore}
+            className={styles.heroButton}
             onClick={() =>
               principalArticle &&
               router.push(`/articles/${principalArticle.id}`)
             }
           >
-            Ler mais
+            <span>Ler artigo</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M3 8H13M13 8L9 4M13 8L9 12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </div>
 
-        <section className={styles.categoriesContainer}>
-          <Swiper spaceBetween={10} slidesPerView={"auto"} grabCursor={true}>
-            {categories.map((category, index) => (
-              <SwiperSlide key={index} style={{ width: "auto" }}>
-                <h2
-                  className={`${styles.articleCategory} ${
-                    selectedCategory === category ? styles.articleSelected : ""
-                  }`}
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
-                </h2>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </section>
+        <div className={styles.heroMeta}>
+          {principalArticle && (
+            <>
+              <span className={styles.heroCategory}>
+                {principalArticle.category}
+              </span>
+              <span className={styles.heroDivider}>·</span>
+              <span className={styles.heroAuthor}>
+                {principalArticle.author}
+              </span>
+            </>
+          )}
+        </div>
+      </section>
 
-        <section className={styles.articlesContainer} id="articles">
-          <header className={styles.articlesHeader}>
-            <h1 className={styles.titleArticlesList}>
-              <span className={styles.titleArticlesEmphasis}>ELASTICMIND</span>{" "}
-              artigos em 2024
-            </h1>
-            <p className={styles.descriptionArticlesHeader}>
-              Tecnologia aplicada ao negócio — conteúdo sobre venda, operação e
-              recebimento para empresas que querem crescer com inteligência.
-            </p>
-          </header>
+      <section className={styles.categoriesWrapper}>
+        <Swiper spaceBetween={8} slidesPerView="auto" grabCursor={true}>
+          {categories.map((category, index) => (
+            <SwiperSlide key={index} style={{ width: "auto" }}>
+              <button
+                className={`${styles.categoryChip} ${
+                  selectedCategory === category ? styles.categoryChipActive : ""
+                }`}
+                onClick={() => setSelectedCategory(category)}
+              >
+                {category}
+              </button>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </section>
 
-          <section className={styles.articles}>
-            {filteredArticles.map((article) => (
-              <CardArticle
-                key={article.id}
-                id={article.id}
-                image={article.image}
-                sector={article.sector}
-                title={article.title}
-                description={article.description}
-                author={article.author}
-                authorPosition={article.authorPosition}
-                category={article.category}
-              />
-            ))}
-          </section>
-        </section>
+      <section className={styles.articlesSection} id="articles">
+        <header className={styles.sectionHeader}>
+          <div className={styles.sectionEyebrow}>
+            <span className={styles.eyebrowLine} />
+            <span>ELASTICMIND — 2024</span>
+          </div>
+          <h2 className={styles.sectionTitle}>
+            Tecnologia aplicada
+            <br />
+            ao negócio
+          </h2>
+          <p className={styles.sectionDescription}>
+            Conteúdo sobre venda, operação e recebimento para empresas que
+            querem crescer com inteligência.
+          </p>
+        </header>
+
+        <div className={styles.articlesGrid}>
+          {filteredArticles.map((article) => (
+            <CardArticle
+              key={article.id}
+              id={article.id}
+              image={article.image}
+              sector={article.sector}
+              title={article.title}
+              description={article.description}
+              author={article.author}
+              authorPosition={article.authorPosition}
+              category={article.category}
+            />
+          ))}
+        </div>
       </section>
 
       <div className={styles.footer}>
