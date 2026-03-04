@@ -106,12 +106,6 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 768px) {
-  .prioritiesGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .card {
   display: flex;
   align-items: center;
@@ -294,6 +288,7 @@
 
 .businesses :global(.swiper) {
   overflow: visible;
+  clip-path: inset(-30px 0px);
 }
 
 /* ── Image Reinvent ──────────────────────────────── */
@@ -962,14 +957,9 @@
     font-size: var(--font-size-lg);
   }
 
-  .containerCardBusinesses {
-    width: 100%;
-    min-width: unset;
-    min-height: unset;
-    margin-top: 2rem;
-    flex-direction: column;
-    justify-content: center;
-    padding-inline: 0;
+  .businesses :global(.swiper) {
+    overflow: hidden;
+    clip-path: none;
   }
 
   .imageReinvent {
@@ -1077,6 +1067,10 @@
 
   .buttonReadMoreBlogs {
     font-size: var(--font-size-md);
+  }
+
+  .prioritiesGrid {
+    grid-template-columns: 1fr;
   }
 }
 
