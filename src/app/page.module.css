@@ -99,6 +99,19 @@
   padding-inline-end: 2rem;
 }
 
+.prioritiesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .prioritiesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .card {
   display: flex;
   align-items: center;

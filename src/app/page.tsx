@@ -77,25 +77,7 @@ export default function Home() {
         <div id="clients" className={styles.carousel}>
           <div className={styles.carouselCardWrapper}>
             <h2 className={styles.titleCarousel}>Prioridades</h2>
-            <div className={styles.carouselDesktop}>
-              <Carousel key="carousel-priorities">
-                {priorities.map((priority) => (
-                  <motion.div
-                    key={priority.id}
-                    className={styles.containerCard}
-                  >
-                    <div className={styles.card}>
-                      <CardPriority
-                        category={priority.category}
-                        title={priority.title}
-                        listDescription={priority.listDescription}
-                      />
-                    </div>
-                  </motion.div>
-                ))}
-              </Carousel>
-            </div>
-            <div className={styles.gridMobile}>
+            <div className={styles.prioritiesGrid}>
               {priorities.map((priority) => (
                 <CardPriority
                   key={priority.id}
