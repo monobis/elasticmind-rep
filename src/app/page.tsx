@@ -1,7 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
 import { Header } from "@/components/Header";
-import { Carousel } from "@/components/Carousel";
 import styles from "./page.module.css";
 import { ArrowDown } from "react-feather";
 import {
@@ -53,7 +51,6 @@ export default function Home() {
     <main className={styles.container}>
       <Header />
       <section id="home" className={styles.content}>
-        {/* Hero */}
         <div className={styles.centerContent}>
           <h1 className={styles.title}>
             Soluções digitais para vender, operar e receber melhor.
@@ -73,7 +70,6 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Prioridades */}
         <div id="clients" className={styles.carousel}>
           <div className={styles.carouselCardWrapper}>
             <h2 className={styles.titleCarousel}>Prioridades</h2>
@@ -90,7 +86,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Serviços */}
         <section id="services" className={styles.servicesSection}>
           <div className={styles.servicesHeader}>
             <span className={styles.servicesLabel}>Nossas Soluções</span>
@@ -142,7 +137,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Segmentos */}
         <div id="portfolio" className={styles.businesses}>
           <div className={styles.businessesHeader}>
             <span className={styles.businessesLabel}>Segmentos</span>
@@ -158,24 +152,27 @@ export default function Home() {
             </p>
           </div>
 
-          <Carousel key="carousel-businesses">
+          <Slider
+            slidesPerView={1.2}
+            spaceBetween={12}
+            breakpoints={{
+              640: { slidesPerView: 2, spaceBetween: 12 },
+              1024: { slidesPerView: 3, spaceBetween: 16 },
+            }}
+          >
             {businesses.map((business) => (
-              <motion.div
-                key={business.id}
-                className={styles.containerCardBusinesses}
-              >
+              <SwiperSlide key={business.id}>
                 <CardBusinesses
                   title={business.title}
                   description={business.description}
                 />
-              </motion.div>
+              </SwiperSlide>
             ))}
-          </Carousel>
+          </Slider>
         </div>
 
         <div id="careers" className={styles.imageReinvent}></div>
 
-        {/* Depoimentos */}
         <div className={styles.feedbackContainer}>
           <h2 className={styles.titleCarousel}>Depoimentos</h2>
           <div className={styles.feedbackContent}>
@@ -184,7 +181,7 @@ export default function Home() {
             </h1>
           </div>
           <div className={styles.feedbackSlider}>
-            <Slider>
+            <Slider slidesPerView={1} spaceBetween={24}>
               {feedbacks.map((feedback) => (
                 <SwiperSlide key={feedback.id}>
                   <div className={styles.slide}>
@@ -201,7 +198,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Contato */}
         <div id="contact" className={styles.contactContent}>
           <header className={styles.headerContact}>
             <div className={styles.headerContactContainer}>
@@ -300,7 +296,6 @@ export default function Home() {
           </form>
         </div>
 
-        {/* Blog */}
         <div id="blog" className={styles.blogContent}>
           <h1 className={styles.blogListTitle}>Blog</h1>
           <div className={styles.blogList}>

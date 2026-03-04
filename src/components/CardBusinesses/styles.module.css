@@ -2,9 +2,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 26rem;
-  min-height: 20rem;
-  padding: 2.4rem 2rem 2rem;
+  width: 100%;
+  min-height: 18rem;
+  padding: 2rem 1.6rem 1.6rem;
   background: linear-gradient(
     145deg,
     rgba(109, 40, 217, 0.22) 0%,
@@ -79,7 +79,7 @@
     rgba(167, 139, 250, 0.5)
   );
   border-radius: 2px;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.2rem;
   flex-shrink: 0;
 }
 
@@ -87,7 +87,7 @@
   font-size: var(--font-size-lg, 1.25rem);
   font-weight: 700;
   color: var(--color-gray-100, #f3f4f6);
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.8rem 0;
   line-height: 1.4;
 }
 
@@ -96,7 +96,7 @@
   color: rgba(243, 244, 246, 0.58);
   line-height: 1.75;
   flex: 1;
-  margin: 0 0 2rem 0;
+  margin: 0 0 1.4rem 0;
 }
 
 .button {
@@ -127,17 +127,10 @@
   transform: translateX(3px);
 }
 
-@media (max-width: 1024px) {
-  .container {
-    width: 22rem;
-  }
-}
-
 @media (max-width: 768px) {
   .container {
-    width: 18rem;
-    min-height: 16rem;
-    padding: 1.8rem 1.4rem 1.6rem;
+    min-height: 14rem;
+    padding: 1.4rem 1.2rem 1.2rem;
   }
 
   .title {

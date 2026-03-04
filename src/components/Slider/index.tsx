@@ -1,52 +1,36 @@
 "use client";
-
-import styles from "./styles.module.css";
 import { Swiper } from "swiper/react";
+import { FreeMode } from "swiper/modules";
+import { ReactNode } from "react";
 import "swiper/css";
-import "swiper/css/pagination";
-import { register } from "swiper/element/bundle";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/scrollbar";
-import { useEffect, useState } from "react";
+import "swiper/css/free-mode";
 
-register();
-
-interface ISwiperProps {
-  children: React.ReactNode;
+interface ISliderProps {
+  children: ReactNode;
+  slidesPerView?: number | "auto";
+  spaceBetween?: number;
+  breakpoints?: Record<
+    number,
+    { slidesPerView?: number; spaceBetween?: number }
+  >;
 }
 
-export function Slider({ children }: ISwiperProps) {
-  const [slidePerView, setSlidePerView] = useState(2);
-
-  useEffect(() => {
-    function handleResize() {
-      if (window.innerWidth < 1600) {
-        setSlidePerView(1);
-      } else {
-        setSlidePerView(2);
-      }
-    }
-
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
+export function Slider({
+  children,
+  slidesPerView = 1,
+  spaceBetween = 16,
+  breakpoints,
+}: ISliderProps) {
   return (
-    <main className={styles.container}>
-      <Swiper
-        className={styles.swiper}
-        slidesPerView={slidePerView}
-        pagination={{ clickable: true }}
-        navigation
-        spaceBetween={50}
-      >
-        {children}
-      </Swiper>
-    </main>
+    <Swiper
+      modules={[FreeMode]}
+      slidesPerView={slidesPerView}
+      spaceBetween={spaceBetween}
+      breakpoints={breakpoints}
+      freeMode={true}
+      grabCursor={true}
+    >
+      {children}
+    </Swiper>
   );
 }

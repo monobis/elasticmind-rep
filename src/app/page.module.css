@@ -292,6 +292,10 @@
   flex-shrink: 0;
 }
 
+.businesses :global(.swiper) {
+  overflow: visible;
+}
+
 /* ── Image Reinvent ──────────────────────────────── */
 
 .imageReinvent {
