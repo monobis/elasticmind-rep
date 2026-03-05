@@ -1,11 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
-import { ArrowLeft, Mail, Trash2, Clock } from "react-feather";
+import { ArrowLeft, Mail, Trash2, Clock, Send, X } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, useDelete } from "@/hooks/use-api";
+import { useGet, useDelete, usePost } from "@/hooks/use-api";
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface Message {
   id: number;
@@ -28,8 +29,9 @@ interface MessageData {
 
 export default function Messages() {
   const router = useRouter();
-
   const [page, setPage] = useState(1);
+  const [replyingId, setReplyingId] = useState<number | null>(null);
+  const [replyText, setReplyText] = useState("");
 
   const {
     data: messagesData,
@@ -42,8 +44,38 @@ export default function Messages() {
 
   const { mutate: deleteMessage } = useDelete<void>();
 
+  const { mutate: sendReply, isPending: isSending } = usePost(
+    "/api/backoffice/messages/reply",
+    {
+      onSuccess: () => {
+        toast.success("Resposta enviada com sucesso!");
+        setReplyingId(null);
+        setReplyText("");
+      },
+      onError: () => toast.error("Erro ao enviar resposta."),
+    },
+  );
+
   function handleDelete(id: number) {
     deleteMessage({ url: `/api/backoffice/messages/${id}` });
+  }
+
+  function handleReply(id: number) {
+    if (replyingId === id) {
+      setReplyingId(null);
+      setReplyText("");
+      return;
+    }
+    setReplyingId(id);
+    setReplyText("");
+  }
+
+  function handleSendReply(messageId: number) {
+    if (!replyText.trim()) {
+      toast.error("A resposta não pode estar vazia.");
+      return;
+    }
+    sendReply({ messageId, body: replyText });
   }
 
   function formatDate(dateString: string) {
@@ -87,8 +119,9 @@ export default function Messages() {
           <span className={styles.eyebrow}>Painel Administrativo</span>
           <h1 className={styles.title}>Mensagens</h1>
           <p className={styles.subtitle}>
-            {messages?.length ?? 0} mensagem{messages?.length !== 1 ? "s" : ""}{" "}
-            recebida{messages?.length !== 1 ? "s" : ""}
+            {pagination?.total ?? 0} mensagem
+            {(pagination?.total ?? 0) !== 1 ? "s" : ""} recebida
+            {(pagination?.total ?? 0) !== 1 ? "s" : ""}
           </p>
         </section>
 
@@ -100,7 +133,7 @@ export default function Messages() {
             </div>
           )}
 
-          {!isLoading && messages?.length === 0 && (
+          {!isLoading && messages.length === 0 && (
             <div className={styles.emptyState}>
               <Mail size={40} className={styles.emptyIcon} />
               <p className={styles.emptyText}>
@@ -109,7 +142,7 @@ export default function Messages() {
             </div>
           )}
 
-          {!isLoading && messages && messages.length > 0 && (
+          {!isLoading && messages.length > 0 && (
             <ul className={styles.list}>
               {messages.map((msg) => (
                 <li key={msg.id} className={styles.card}>
@@ -127,7 +160,53 @@ export default function Messages() {
                     )}
                   </p>
 
+                  {replyingId === msg.id && (
+                    <div className={styles.replyForm}>
+                      <textarea
+                        className={styles.replyTextarea}
+                        placeholder="Escreva sua resposta..."
+                        value={replyText}
+                        onChange={(e) => setReplyText(e.target.value)}
+                        rows={4}
+                        autoFocus
+                      />
+                      <div className={styles.replyActions}>
+                        <button
+                          className={styles.cancelReplyButton}
+                          onClick={() => {
+                            setReplyingId(null);
+                            setReplyText("");
+                          }}
+                        >
+                          <X size={14} />
+                          <span>Cancelar</span>
+                        </button>
+                        <button
+                          className={`${styles.sendButton} ${isSending ? styles.sendButtonLoading : ""}`}
+                          onClick={() => handleSendReply(msg.id)}
+                          disabled={isSending}
+                        >
+                          {isSending ? (
+                            <span className={styles.spinnerSmall} />
+                          ) : (
+                            <>
+                              <Send size={14} />
+                              <span>Enviar resposta</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className={styles.cardFooter}>
+                    <button
+                      className={`${styles.replyButton} ${replyingId === msg.id ? styles.replyButtonActive : ""}`}
+                      onClick={() => handleReply(msg.id)}
+                    >
+                      <Mail size={14} />
+                      <span>Responder</span>
+                    </button>
                     <button
                       className={styles.deleteButton}
                       onClick={() => handleDelete(msg.id)}
