@@ -5,7 +5,7 @@ import { ArrowLeft, Mail, Trash2, Clock } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
 import { useGet, useDelete } from "@/hooks/use-api";
-import { toast } from "sonner";
+import { useState } from "react";
 
 interface Message {
   id: number;
@@ -14,14 +14,31 @@ interface Message {
   createdAt: string;
 }
 
+interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+interface MessageData {
+  messages: Message[];
+  pagination: Pagination;
+}
+
 export default function Messages() {
   const router = useRouter();
 
+  const [page, setPage] = useState(1);
+
   const {
-    data: messages,
+    data: messagesData,
     isLoading,
     refetch,
-  } = useGet<Message[]>("/api/backoffice/messages");
+  } = useGet<MessageData>(`/api/backoffice/messages?page=${page}`);
+
+  const messages = messagesData?.messages ?? [];
+  const pagination = messagesData?.pagination;
 
   const { mutate: deleteMessage } = useDelete<void>();
 
@@ -122,6 +139,28 @@ export default function Messages() {
                 </li>
               ))}
             </ul>
+          )}
+
+          {pagination && pagination.totalPages > 1 && (
+            <div className={styles.pagination}>
+              <button
+                className={styles.pageButton}
+                onClick={() => setPage((p) => p - 1)}
+                disabled={page === 1}
+              >
+                Anterior
+              </button>
+              <span className={styles.pageInfo}>
+                {page} / {pagination.totalPages}
+              </span>
+              <button
+                className={styles.pageButton}
+                onClick={() => setPage((p) => p + 1)}
+                disabled={page === pagination.totalPages}
+              >
+                Próxima
+              </button>
+            </div>
           )}
         </div>
       </div>

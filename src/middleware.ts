@@ -68,7 +68,7 @@ export async function middleware(req: NextRequest) {
   // ===============================
   if (isAdminApiRoute) {
     if (!token) {
-      return NextResponse.json({ message: "Token ausente" }, { status: 401 });
+      return NextResponse.json({ message: "Não autorizado" }, { status: 401 });
     }
 
     try {
@@ -100,5 +100,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/lpanel", "/lpanel/:path*", "/api/admin/:path*"],
+  matcher: ["/lpanel", "/lpanel/:path*", "/api/backoffice/:path*"],
 };
