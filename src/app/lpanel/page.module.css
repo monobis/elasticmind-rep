@@ -367,6 +367,10 @@
   color: color-mix(in srgb, var(--color-rose-300) 75%, var(--color-white));
 }
 
+.inputError {
+  border-color: #ff6b8a;
+}
+
 /* ── Responsive ──────────────────────────────────── */
 
 @media (max-width: 480px) {

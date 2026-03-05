@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { loginSchema } from "./loginSchema";
 import { prisma } from "@/lib/prisma";
 import argon2 from "argon2";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { loginSchema } from "@/schemas/loginSchema";
 
 export async function POST(req: Request) {
   const body = await req.json();

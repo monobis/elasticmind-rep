@@ -1,22 +1,40 @@
 "use client";
-import { useState, FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import styles from "./page.module.css";
+import { usePost } from "@/hooks/use-api";
+import { loginSchema } from "@/schemas/loginSchema";
+
+type LoginFormData = z.infer<typeof loginSchema>;
+
+interface LoginResponse {
+  token: string;
+}
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!email || !password) {
-      setError("Preencha todos os campos.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    setTimeout(() => setLoading(false), 1500);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const { mutate, isPending, isError } = usePost<LoginResponse>(
+    "/api/admin/login",
+    {
+      onSuccess: () => {
+        router.push("/admin/dashboard");
+      },
+    },
+  );
+
+  function onSubmit(data: LoginFormData) {
+    mutate(data);
   }
 
   return (
@@ -42,23 +60,25 @@ export default function Login() {
             <p className={styles.subtitle}>Acesse o painel administrativo</p>
           </div>
 
-          <form className={styles.form} onSubmit={handleSubmit}>
+          <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
             <div className={styles.field}>
               <label className={styles.label} htmlFor="email">
                 E-mail
               </label>
               <div className={styles.inputWrapper}>
                 <input
-                  className={styles.input}
+                  className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
                   id="email"
                   type="email"
                   placeholder="seu@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
+                  {...register("email")}
                 />
                 <div className={styles.inputGlow} />
               </div>
+              {errors.email && (
+                <p className={styles.error}>{errors.email.message}</p>
+              )}
             </div>
 
             <div className={styles.field}>
@@ -67,26 +87,32 @@ export default function Login() {
               </label>
               <div className={styles.inputWrapper}>
                 <input
-                  className={styles.input}
+                  className={`${styles.input} ${errors.password ? styles.inputError : ""}`}
                   id="password"
                   type="password"
                   placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
+                  {...register("password")}
                 />
                 <div className={styles.inputGlow} />
               </div>
+              {errors.password && (
+                <p className={styles.error}>{errors.password.message}</p>
+              )}
             </div>
 
-            {error && <p className={styles.error}>{error}</p>}
+            {isError && (
+              <p className={styles.error}>
+                E-mail ou senha inválidos. Tente novamente.
+              </p>
+            )}
 
             <button
               type="submit"
-              className={`${styles.button} ${loading ? styles.buttonLoading : ""}`}
-              disabled={loading}
+              className={`${styles.button} ${isPending ? styles.buttonLoading : ""}`}
+              disabled={isPending}
             >
-              {loading ? <span className={styles.spinner} /> : "Entrar"}
+              {isPending ? <span className={styles.spinner} /> : "Entrar"}
             </button>
           </form>
 
