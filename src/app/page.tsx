@@ -180,21 +180,16 @@ export default function Home() {
               O que nossos clientes dizem
             </h1>
           </div>
-          <div className={styles.feedbackSlider}>
-            <Slider slidesPerView={1} spaceBetween={24}>
-              {feedbacks.map((feedback) => (
-                <SwiperSlide key={feedback.id}>
-                  <div className={styles.slide}>
-                    <CardFeedback
-                      image={feedback.image}
-                      description={feedback.description}
-                      author={feedback.author}
-                      stars={feedback.stars}
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Slider>
+          <div className={styles.feedbackGrid}>
+            {feedbacks.map((feedback) => (
+              <CardFeedback
+                key={feedback.id}
+                image={feedback.image}
+                description={feedback.description}
+                author={feedback.author}
+                stars={feedback.stars}
+              />
+            ))}
           </div>
         </div>
 

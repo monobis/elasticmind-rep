@@ -240,22 +240,6 @@ export const feedbacks: IFeedback[] = [
     author: "Rodrigo T. — CEO de Startup",
     stars: 5,
   },
-  {
-    id: "f47ac10b-58cc-4372-a567-0e02b2c3d488",
-    image: PeapleImage,
-    description:
-      "O Mini CRM resolveu nossa bagunça de cobrança. Hoje sabemos exatamente quem deve, quanto e desde quando. Simples e direto ao ponto.",
-    author: "Fernanda S. — Prestadora de Serviços",
-    stars: 4,
-  },
-  {
-    id: "f47ac10b-58cc-4372-a567-0e02b2c3d489",
-    image: PeapleImage,
-    description:
-      "A loja virtual ficou exatamente como precisávamos. Profissional, rápida e com checkout integrado. Nossa conversão melhorou muito desde o lançamento.",
-    author: "Marcos V. — Lojista",
-    stars: 5,
-  },
 ];
 
 export const blogPosts: IBlogPost[] = [

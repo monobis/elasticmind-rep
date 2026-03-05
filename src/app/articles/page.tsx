@@ -114,7 +114,7 @@ export default function Articles() {
         <header className={styles.sectionHeader}>
           <div className={styles.sectionEyebrow}>
             <span className={styles.eyebrowLine} />
-            <span>ELASTICMIND — 2024</span>
+            <span>ELASTICMIND — {new Date().getFullYear()}</span>
           </div>
           <h2 className={styles.sectionTitle}>
             Tecnologia aplicada

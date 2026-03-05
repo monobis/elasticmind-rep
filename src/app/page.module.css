@@ -349,17 +349,19 @@
   max-width: 28rem;
 }
 
-.feedbackSlider {
-  margin-top: 0;
+.feedbackGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 2.5rem;
 }
 
-.slide {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  padding-block: 1rem;
+@media (max-width: 768px) {
+  .feedbackGrid {
+    grid-template-columns: 1fr;
+  }
 }
-
 /* ── Contact ─────────────────────────────────────── */
 
 .contactContent {
