@@ -1,7 +1,7 @@
 .container {
   background-image: url("/bg-image.png");
   background-repeat: no-repeat;
-  background-size: 70%;
+  background-size: 65%;
   background-position: right top;
   min-height: 100vh;
   width: 100%;
@@ -14,26 +14,54 @@
   box-sizing: border-box;
 }
 
+/* ── Hero ────────────────────────────────────────── */
+
 .centerContent {
-  width: 39.56rem;
-  margin-top: 10rem;
+  width: 46rem;
+  margin-top: 12rem;
   margin-left: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.4rem;
+}
+
+.heroEyebrowDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--color-rose-300);
+  display: inline-block;
 }
 
 .title {
   font-size: var(--font-size-3xl);
   color: var(--color-gray-100);
-  line-height: 5rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .description {
-  margin-top: 2.8rem;
+  margin-top: 2rem;
   font-size: var(--font-size-md);
   color: var(--color-green-100);
-  width: 30rem;
+  width: 32rem;
   word-break: normal;
   overflow-wrap: normal;
   hyphens: none;
+  line-height: 1.8;
+  opacity: 0.85;
 }
 
 .buttonReview {
@@ -44,35 +72,44 @@
   background-color: var(--color-rose-300);
   color: var(--color-white);
   font-size: var(--font-size-md);
-  padding: 1rem;
-  padding-inline: 2rem;
+  font-weight: 600;
+  padding: 1rem 2.2rem;
   border-radius: 1.7rem;
-  margin-top: 2.5rem;
+  margin-top: 2.8rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  gap: 0.6rem;
+  box-shadow: 0 4px 20px
+    color-mix(in srgb, var(--color-rose-300) 35%, transparent);
 }
 
 .buttonReview:hover {
   background-color: var(--color-rose-200);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px
+    color-mix(in srgb, var(--color-rose-300) 40%, transparent);
 }
 
 .textButton {
-  margin-right: 0.5rem;
+  margin-right: 0;
 }
 
+/* ── Priorities ──────────────────────────────────── */
+
 .carousel {
-  margin-top: 10.5rem;
-  margin-inline-start: 0;
+  margin-top: 7rem;
 }
 
 .titleCarousel {
   text-transform: uppercase;
   color: var(--color-rose-300);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: 600;
-  padding-inline-start: 0;
-  padding-inline-end: 2rem;
-  margin-bottom: 0.8rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
 }
 
 .carouselCardWrapper {
@@ -95,14 +132,13 @@
   width: 100%;
   min-width: 38rem;
   min-height: unset;
-  padding-inline-start: 2rem;
-  padding-inline-end: 2rem;
+  padding-inline: 2rem;
 }
 
 .prioritiesGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.2rem;
   margin-top: 1rem;
 }
 
@@ -138,9 +174,7 @@
 /* ── Services ────────────────────────────────────── */
 
 .servicesSection {
-  margin-top: 16rem;
-  margin-inline: auto;
-  padding-inline: 0;
+  margin-top: 10rem;
   max-width: 140rem;
   width: 100%;
   box-sizing: border-box;
@@ -151,24 +185,24 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 5rem;
+  margin-bottom: 3.5rem;
 }
 
 .servicesLabel {
   text-transform: uppercase;
   color: var(--color-rose-300);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   letter-spacing: 0.18em;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.9rem;
 }
 
 .servicesHeading {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
   color: var(--color-gray-100);
   font-weight: 700;
   line-height: 1.2;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.9rem;
 }
 
 .servicesHeadingAccent {
@@ -183,9 +217,9 @@
 }
 
 .servicesSubtitle {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   color: rgba(243, 244, 246, 0.6);
-  max-width: 38rem;
+  max-width: 36rem;
   line-height: 1.7;
 }
 
@@ -193,27 +227,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
-  padding: 2.8rem 4rem;
-  margin-bottom: 5rem;
+  gap: 2.5rem;
+  padding: 2rem 3.5rem;
+  margin-bottom: 3.5rem;
   background: linear-gradient(
     90deg,
     rgba(109, 40, 217, 0.35),
     rgba(109, 40, 217, 0.2)
   );
   border: 1px solid rgba(167, 139, 250, 0.25);
-  border-radius: 1.4rem;
+  border-radius: 1.2rem;
 }
 
 .statItem {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.3rem;
 }
 
 .statNumber {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   font-weight: 800;
   color: var(--color-white);
   line-height: 1;
@@ -224,7 +258,7 @@
 }
 
 .statLabel {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: rgba(243, 244, 246, 0.65);
   text-align: center;
   max-width: 10rem;
@@ -233,7 +267,7 @@
 
 .statDivider {
   width: 1px;
-  height: 3.5rem;
+  height: 2.8rem;
   background: linear-gradient(
     180deg,
     transparent,
@@ -245,35 +279,34 @@
 .servicesGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.2rem;
 }
 
 /* ── Businesses ──────────────────────────────────── */
 
 .businesses {
-  margin-top: 16rem;
-  padding-inline: 0;
+  margin-top: 10rem;
 }
 
 .businessesHeader {
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .businessesLabel {
   text-transform: uppercase;
   color: var(--color-rose-300);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   display: block;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .businessesText {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   color: var(--color-gray-100);
   font-weight: 300;
-  max-width: 52rem;
+  max-width: 48rem;
   line-height: 1.4;
 }
 
@@ -300,10 +333,10 @@
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
-  margin-top: 16rem;
-  height: 60vh;
+  margin-top: 10rem;
+  height: 50vh;
   width: 100%;
-  border-radius: 1.5rem;
+  border-radius: 1.2rem;
   overflow: hidden;
 }
 
@@ -323,38 +356,35 @@
 /* ── Feedback ────────────────────────────────────── */
 
 .feedbackContainer {
-  margin-top: 14rem;
-  padding-inline: 0;
+  margin-top: 10rem;
 }
 
-.feedbackHeader {
-  margin-bottom: 4rem;
-}
-
-.feedbackLabel {
-  display: block;
-  text-transform: uppercase;
-  color: var(--color-rose-300);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  margin-bottom: 1rem;
+.feedbackContent {
+  margin-bottom: 0;
 }
 
 .feedbackTitle {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   color: var(--color-gray-100);
   font-weight: 700;
   line-height: 1.2;
   max-width: 28rem;
+  margin-top: 0.5rem;
 }
 
 .feedbackGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.2rem;
   width: 100%;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .feedbackGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -362,6 +392,7 @@
     grid-template-columns: 1fr;
   }
 }
+
 /* ── Contact ─────────────────────────────────────── */
 
 .contactContent {
@@ -375,9 +406,9 @@
     color-mix(in srgb, var(--color-violet-600) 70%, #000) 40%,
     color-mix(in srgb, var(--color-rose-300) 30%, var(--color-violet-600)) 100%
   );
-  margin-top: 16rem;
+  margin-top: 10rem;
   margin-inline: -8rem;
-  padding-block: 8rem;
+  padding-block: 5rem;
   padding-inline: 8rem;
   position: relative;
   overflow: hidden;
@@ -399,7 +430,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.2rem;
+  gap: 0.9rem;
   position: relative;
   z-index: 1;
 }
@@ -407,11 +438,11 @@
 .headerContactContainer {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.2rem;
 }
 
 .headerDetailContact {
-  width: 3.5rem;
+  width: 3rem;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--color-rose-300));
   border-radius: 2px;
@@ -423,7 +454,7 @@
 
 .headerTitle {
   color: var(--color-white);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin: 0;
@@ -431,32 +462,76 @@
 
 .headerDescription {
   color: color-mix(in srgb, var(--color-gray-100) 70%, transparent);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: 300;
   text-align: center;
-  max-width: 38rem;
+  max-width: 36rem;
+  line-height: 1.6;
 }
 
 .formContact {
   display: flex;
   flex-direction: column;
-  width: 52%;
-  max-width: 70rem;
-  margin-top: 4rem;
+  width: 46%;
+  max-width: 64rem;
+  margin-top: 3rem;
   position: relative;
   z-index: 1;
+}
+
+.leadFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.leadField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.leadInput {
+  background-color: color-mix(in srgb, var(--color-white) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
+  border-radius: 0.9rem;
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  padding: 0.75rem 1.1rem;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.leadInput:focus {
+  border-color: var(--color-rose-300);
+  background-color: color-mix(in srgb, var(--color-rose-300) 6%, transparent);
+}
+
+.leadInput::placeholder {
+  color: color-mix(in srgb, var(--color-white) 35%, transparent);
+}
+
+.leadInputError {
+  border-color: #ff6b8a;
+}
+
+.checkboxError {
+  border-color: #ff6b8a !important;
 }
 
 .buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 1rem;
+  gap: 0 0.8rem;
 }
 
 .buttonsDivisor {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .buttonContact {
@@ -467,10 +542,10 @@
   background-color: transparent;
   border: 1px solid color-mix(in srgb, var(--color-white) 35%, transparent);
   color: color-mix(in srgb, var(--color-white) 80%, transparent);
-  font-size: var(--font-size-md);
-  padding: 0.9rem 1.5rem;
-  border-radius: 1.7rem;
-  margin-top: 1rem;
+  font-size: var(--font-size-sm);
+  padding: 0.75rem 1.2rem;
+  border-radius: 1.5rem;
+  margin-top: 0.7rem;
   cursor: pointer;
   transition:
     border-color 0.25s ease,
@@ -494,33 +569,34 @@
 
 .errorMessage {
   color: #ff6b8a;
-  font-size: var(--font-size-sm);
-  margin-left: 0.5rem;
-  margin-top: 1rem;
+  font-size: var(--font-size-xs);
+  margin-left: 0.4rem;
+  margin-top: 0.5rem;
 }
 
 .labelComment {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: color-mix(in srgb, var(--color-gray-100) 65%, transparent);
-  margin: 2rem 0 0.6rem 0.4rem;
+  margin: 1.5rem 0 0.5rem 0.4rem;
   letter-spacing: 0.03em;
 }
 
 .comment {
   border: 1px solid color-mix(in srgb, var(--color-white) 25%, transparent);
   background-color: color-mix(in srgb, var(--color-white) 5%, transparent);
-  border-radius: 1rem;
-  min-height: 12rem;
-  max-height: 30rem;
+  border-radius: 0.9rem;
+  min-height: 9rem;
+  max-height: 22rem;
   color: var(--color-white);
-  padding: 1rem 1.2rem;
+  padding: 0.85rem 1.1rem;
   resize: vertical;
   outline: none;
   font-size: var(--font-size-sm);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   transition:
     border-color 0.25s ease,
     background-color 0.25s ease;
+  font-family: inherit;
 }
 
 .comment:focus {
@@ -535,16 +611,15 @@
 .checkboxContent {
   display: flex;
   align-items: center;
-  margin-bottom: 1.2rem;
-  font-size: var(--font-size-md);
-  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  gap: 0.7rem;
 }
 
 .checkbox {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1.2rem;
+  height: 1.2rem;
   background-color: transparent;
-  border-radius: 0.3rem;
+  border-radius: 0.25rem;
   border: 1px solid color-mix(in srgb, var(--color-gray-100) 45%, transparent);
   appearance: none;
   -webkit-appearance: none;
@@ -568,7 +643,7 @@
 .checkbox:checked::before {
   content: "✔";
   color: var(--color-white);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -578,7 +653,8 @@
 .checkboxLabel {
   cursor: pointer;
   color: color-mix(in srgb, var(--color-gray-100) 75%, transparent);
-  font-size: 0.9rem;
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
   transition: color 0.2s ease;
 }
 
@@ -596,35 +672,39 @@
     color-mix(in srgb, var(--color-rose-300) 70%, var(--color-violet-600)) 100%
   );
   color: var(--color-white);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 1rem;
-  border-radius: 1.7rem;
+  padding: 0.9rem;
+  border-radius: 1.5rem;
   border: none;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   cursor: pointer;
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;
 }
 
-.buttonSubmit:hover {
+.buttonSubmit:hover:not(:disabled) {
   opacity: 0.88;
   transform: translateY(-2px);
+}
+
+.buttonSubmit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* ── Blog ────────────────────────────────────────── */
 
 .blogContent {
-  margin-top: 16rem;
-  margin-bottom: 8rem;
-  padding-inline: 0;
+  margin-top: 10rem;
+  margin-bottom: 6rem;
 }
 
 .blogListTitle {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-xl);
   color: var(--color-rose-300);
   font-weight: bold;
 }
@@ -632,8 +712,8 @@
 .blogList {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
   align-items: start;
 }
 
@@ -648,41 +728,39 @@
   color: var(--color-white);
   font-weight: bold;
   border: none;
-  padding: 1.5rem;
-  padding-inline: 2rem;
+  padding: 1.1rem 2rem;
   border-radius: 10rem;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease;
+  transition: transform 0.3s ease;
   grid-column: 1 / -1;
   justify-self: center;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .buttonReadMoreBlogs:hover {
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
 /* ── Breakpoints ─────────────────────────────────── */
 
 @media (max-width: 1440px) {
   .centerContent {
-    width: 34rem;
+    width: 40rem;
+    margin-top: 10rem;
   }
 
   .title {
     font-size: var(--font-size-2xl);
-    line-height: 4rem;
+    line-height: 1.18;
   }
 
   .description {
-    width: 26rem;
+    width: 28rem;
   }
 
   .servicesHeading {
-    font-size: var(--font-size-2xl);
+    font-size: var(--font-size-xl);
   }
 }
 
@@ -697,21 +775,21 @@
   }
 
   .centerContent {
-    width: 30rem;
-    margin-top: 8rem;
+    width: 34rem;
+    margin-top: 9rem;
   }
 
   .title {
-    font-size: var(--font-size-xl);
-    line-height: 3.5rem;
+    font-size: var(--font-size-2xl);
+    line-height: 1.18;
   }
 
   .description {
-    width: 24rem;
+    width: 26rem;
   }
 
   .formContact {
-    width: 65%;
+    width: 58%;
   }
 
   .servicesHeading {
@@ -733,86 +811,72 @@
   }
 
   .contactContent {
-    margin-top: 8rem;
+    margin-top: 7rem;
     margin-inline: -4rem;
     padding-inline: 4rem;
-    padding-block: 5rem;
+    padding-block: 4rem;
   }
 
   .centerContent {
-    width: 26rem;
-    margin-left: 0;
-    margin-top: 7rem;
+    width: 28rem;
+    margin-top: 8rem;
   }
 
   .title {
     font-size: var(--font-size-xl);
-    line-height: 3rem;
+    line-height: 1.2;
   }
 
   .description {
     width: 22rem;
   }
 
-  .buttonReview {
-    font-size: var(--font-size-sm);
-  }
-
-  .carousel {
-    margin-top: 7rem;
-  }
-
-  .containerCardTech {
-    min-width: 40rem;
-  }
-
   .servicesSection {
-    margin-top: 10rem;
+    margin-top: 8rem;
   }
 
   .servicesHeading {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .statsRow {
-    gap: 2rem;
-    padding: 2rem 2.5rem;
-    margin-bottom: 3.5rem;
+    gap: 1.8rem;
+    padding: 1.8rem 2rem;
+    margin-bottom: 3rem;
   }
 
   .statNumber {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .businesses {
-    margin-top: 8rem;
+    margin-top: 7rem;
   }
 
   .businessesText {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .imageReinvent {
-    margin-top: 8rem;
-    height: 45vh;
-    border-radius: 1rem;
+    margin-top: 7rem;
+    height: 40vh;
     background-attachment: scroll;
   }
 
   .feedbackContainer {
-    margin-top: 8rem;
+    margin-top: 7rem;
   }
 
   .feedbackTitle {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .formContact {
-    width: 75%;
+    width: 70%;
   }
 
   .blogContent {
-    margin-top: 8rem;
+    margin-top: 7rem;
   }
 }
 
@@ -835,32 +899,31 @@
 
   .centerContent {
     width: 100%;
-    margin-top: 6rem;
-    margin-left: 0;
+    margin-top: 7rem;
   }
 
   .title {
     font-size: var(--font-size-xl);
-    line-height: 3.5rem;
+    line-height: 1.25;
     text-align: center;
   }
 
   .description {
     width: 100%;
-    max-width: 25rem;
+    max-width: 26rem;
     margin-inline: auto;
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sm);
     text-align: center;
   }
 
   .buttonReview {
-    margin: 2.5rem auto 0;
-    font-size: var(--font-size-md);
+    margin: 2.2rem auto 0;
+    font-size: var(--font-size-sm);
     align-self: center;
   }
 
   .carousel {
-    margin-top: 6rem;
+    margin-top: 5rem;
   }
 
   .titleCarousel {
@@ -875,37 +938,25 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    padding-inline: 0;
     margin-top: 1rem;
   }
 
   .stackTechMobile {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding-inline: 0;
+    gap: 1.2rem;
     margin-top: 1rem;
   }
 
   .stackTechGroup {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.7rem;
   }
 
   .stackTechRow {
     display: flex;
-    gap: 0.8rem;
-  }
-
-  .containerCardTech {
-    min-width: unset;
-    width: 90vw;
-    padding-inline: 0.5rem;
-  }
-
-  .cardTechnologySecondary {
-    gap: 0.6rem;
+    gap: 0.7rem;
   }
 
   .servicesSection {
@@ -913,7 +964,7 @@
   }
 
   .servicesHeader {
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
   }
 
   .servicesHeading {
@@ -921,17 +972,18 @@
     line-height: 1.3;
   }
 
-  .servicesLabel {
+  .servicesLabel,
+  .businessesLabel {
     font-size: var(--font-size-xs);
   }
 
   .statsRow {
-    gap: 1.5rem 1rem;
-    padding: 1.8rem 1.2rem;
-    border-radius: 1rem;
+    gap: 1.2rem 0.8rem;
+    padding: 1.5rem 1rem;
+    border-radius: 0.9rem;
     flex-wrap: wrap;
     justify-content: space-around;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
   }
 
   .statDivider {
@@ -943,12 +995,12 @@
   }
 
   .statNumber {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
   }
 
   .servicesGrid {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .businesses {
@@ -956,7 +1008,7 @@
   }
 
   .businessesText {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
   }
 
   .businesses :global(.swiper) {
@@ -966,7 +1018,7 @@
 
   .imageReinvent {
     margin-top: 5rem;
-    height: 35vh;
+    height: 32vh;
     border-radius: 0.8rem;
   }
 
@@ -974,29 +1026,19 @@
     margin-top: 5rem;
   }
 
-  .feedbackHeader {
-    margin-bottom: 3rem;
-  }
-
   .feedbackTitle {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
     max-width: 100%;
   }
 
-  .feedbackSlider {
-    margin-top: 0;
-  }
-
   .headerTitle {
-    font-size: var(--font-size-lg);
-    margin-inline: 0;
+    font-size: var(--font-size-md);
     text-align: center;
     letter-spacing: 0.04em;
   }
 
   .headerDescription {
-    font-size: var(--font-size-sm);
-    margin-inline: 1rem;
+    font-size: var(--font-size-xs);
     text-align: center;
   }
 
@@ -1004,7 +1046,6 @@
     width: 100%;
     max-width: 100%;
     margin-top: 2rem;
-    padding-inline: 0.2rem;
     box-sizing: border-box;
   }
 
@@ -1015,64 +1056,61 @@
 
   .buttonsDivisor {
     flex-direction: row;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
 
   .buttonContact {
-    font-size: 0.8rem;
+    font-size: var(--font-size-xs);
     padding-inline: 0.6rem;
-    padding-block: 0.65rem;
-    margin-top: 0.7rem;
-    border-radius: 1.2rem;
+    padding-block: 0.6rem;
+    margin-top: 0.6rem;
+    border-radius: 1rem;
   }
 
   .labelComment {
-    font-size: var(--font-size-xs);
     margin-top: 1.2rem;
   }
 
   .comment {
-    min-height: 8rem;
-    font-size: 0.85rem;
-    margin-bottom: 1.2rem;
+    min-height: 7rem;
+    font-size: var(--font-size-xs);
+    margin-bottom: 1rem;
   }
 
   .checkboxContent {
-    font-size: 0.82rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .checkbox {
-    width: 1.1rem;
-    height: 1.1rem;
+    font-size: var(--font-size-xs);
+    margin-bottom: 0.6rem;
   }
 
   .buttonSubmit {
-    font-size: 0.88rem;
-    padding: 0.8rem;
-    margin-top: 1.2rem;
+    font-size: var(--font-size-xs);
+    padding: 0.75rem;
+    margin-top: 1rem;
   }
 
   .blogContent {
-    margin-top: 4rem;
+    margin-top: 5rem;
+    margin-bottom: 3rem;
   }
 
   .blogListTitle {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .blogList {
     grid-template-columns: 1fr;
-    gap: 1.2rem;
-    margin-top: 2rem;
+    gap: 1rem;
+    margin-top: 1.5rem;
   }
 
   .buttonReadMoreBlogs {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sm);
+    padding: 0.9rem 1.6rem;
   }
 
   .prioritiesGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
@@ -1092,21 +1130,17 @@
   }
 
   .centerContent {
-    margin-top: 5rem;
+    margin-top: 4rem;
   }
 
   .title {
-    font-size: var(--font-size-lg);
-    line-height: 3rem;
+    font-size: var(--font-size-md);
+    line-height: 1.3;
   }
 
   .description {
-    max-width: 20rem;
-    font-size: var(--font-size-sm);
-  }
-
-  .buttonReview {
-    font-size: var(--font-size-sm);
+    max-width: 18rem;
+    font-size: var(--font-size-xs);
   }
 
   .gridMobile {
@@ -1117,32 +1151,27 @@
     flex-direction: column;
   }
 
-  .containerCardTech {
-    min-width: unset;
-    width: 90vw;
-  }
-
   .statItem {
     flex: 1 1 100%;
   }
 
   .formContact {
-    width: 96%;
+    width: 100%;
   }
 
   .buttonsDivisor {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .buttonContact {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
     padding-inline: 1rem;
     margin-top: 0;
   }
 
   .headerTitle {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sm);
   }
 
   .headerDetailContact {

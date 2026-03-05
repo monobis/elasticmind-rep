@@ -15,36 +15,78 @@ import { CardBusinesses } from "@/components/CardBusinesses";
 import { CardFeedback } from "@/components/CardFeedback";
 import { SwiperSlide } from "swiper/react";
 import { Slider } from "@/components/Slider";
-import { useState, useEffect, FormEvent } from "react";
+import { useState } from "react";
 import { BlogItemList } from "@/components/BlogItemList";
 import { Footer } from "@/components/Footer";
 import { handleScrollToSection } from "@/utils/scrollUtils";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { usePost } from "@/hooks/use-api";
+import { toast } from "sonner";
+
+const contactSchema = z.object({
+  name: z.string().min(2, "Nome é obrigatório."),
+  email: z
+    .string()
+    .min(1, "E-mail é obrigatório.")
+    .email("Informe um e-mail válido."),
+  phone: z.string().optional(),
+  comment: z.string().optional(),
+  acceptPrivacy: z.literal(true, {
+    message: "Você deve aceitar a Política de Privacidade.",
+  }),
+  acceptContact: z.literal(true, {
+    message: "Você deve concordar em ser contatado.",
+  }),
+});
+type ContactFormData = z.infer<typeof contactSchema>;
 
 export default function Home() {
   const [service, setService] = useState<string>("");
-  const [comment, setComment] = useState<string>("");
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [serviceError, setServiceError] = useState<string>("");
   const [showAllBlogs, setShowAllBlogs] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+  });
+
+  const { mutate: sendContact, isPending } = usePost("/api/contact", {
+    onSuccess: () => {
+      toast.success("Mensagem enviada! Entraremos em contato em breve.");
+      setService("");
+      reset();
+    },
+    onError: () => toast.error("Erro ao enviar mensagem. Tente novamente."),
+  });
 
   function handleChangeService(serviceSelected: string) {
     if (serviceSelected === service) {
       setService("");
     } else {
       setService(serviceSelected);
-      setErrorMessage("");
+      setServiceError("");
     }
   }
 
-  useEffect(() => {}, [service]);
-
-  function handleSubmit(e: FormEvent, service: string, comment: string) {
-    e.preventDefault();
-    if (service === "") {
-      setErrorMessage("Por favor, selecione um assunto.");
+  function onSubmit(data: ContactFormData) {
+    if (!service) {
+      setServiceError("Por favor, selecione um assunto.");
       return;
     }
-    setErrorMessage("");
-    console.log({ service: service, comment: comment });
+    setServiceError("");
+    sendContact({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+      service,
+      comment: data.comment ?? null,
+    });
   }
 
   return (
@@ -52,6 +94,10 @@ export default function Home() {
       <Header />
       <section id="home" className={styles.content}>
         <div className={styles.centerContent}>
+          <span className={styles.heroEyebrow}>
+            <span className={styles.heroEyebrowDot} />
+            Tecnologia para o seu negócio
+          </span>
           <h1 className={styles.title}>
             Soluções digitais para vender, operar e receber melhor.
           </h1>
@@ -66,7 +112,7 @@ export default function Home() {
             onClick={() => handleScrollToSection("tech")}
           >
             <span className={styles.textButton}>Conheça nossas soluções</span>
-            <ArrowDown size={20} />
+            <ArrowDown size={18} />
           </button>
         </div>
 
@@ -208,8 +254,42 @@ export default function Home() {
 
           <form
             className={styles.formContact}
-            onSubmit={(e: FormEvent) => handleSubmit(e, service, comment)}
+            onSubmit={handleSubmit(onSubmit)}
           >
+            <div className={styles.leadFields}>
+              <div className={styles.leadField}>
+                <input
+                  className={`${styles.leadInput} ${errors.name ? styles.leadInputError : ""}`}
+                  placeholder="Seu nome *"
+                  {...register("name")}
+                />
+                {errors.name && (
+                  <p className={styles.errorMessage}>{errors.name.message}</p>
+                )}
+              </div>
+
+              <div className={styles.leadField}>
+                <input
+                  className={`${styles.leadInput} ${errors.email ? styles.leadInputError : ""}`}
+                  placeholder="Seu e-mail *"
+                  type="email"
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p className={styles.errorMessage}>{errors.email.message}</p>
+                )}
+              </div>
+
+              <div className={styles.leadField}>
+                <input
+                  className={styles.leadInput}
+                  placeholder="Telefone / WhatsApp (opcional)"
+                  type="tel"
+                  {...register("phone")}
+                />
+              </div>
+            </div>
+
             <div className={styles.buttons}>
               <div className={styles.buttonsDivisor}>
                 <button
@@ -245,8 +325,8 @@ export default function Home() {
               </div>
             </div>
 
-            {errorMessage && (
-              <p className={styles.errorMessage}>{errorMessage}</p>
+            {serviceError && (
+              <p className={styles.errorMessage}>{serviceError}</p>
             )}
 
             <label className={styles.labelComment} htmlFor="comment">
@@ -254,39 +334,51 @@ export default function Home() {
             </label>
             <textarea
               className={styles.comment}
-              name="comment"
               id="comment"
               placeholder="Seu comentário..."
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-            ></textarea>
+              {...register("comment")}
+            />
 
             <div className={styles.checkboxContent}>
               <input
-                className={styles.checkbox}
+                className={`${styles.checkbox} ${errors.acceptPrivacy ? styles.checkboxError : ""}`}
                 type="checkbox"
                 id="checkboxPrivacy"
-                name="checkbox"
+                {...register("acceptPrivacy")}
               />
               <label className={styles.checkboxLabel} htmlFor="checkboxPrivacy">
                 Aceito a Política de Privacidade.
               </label>
             </div>
+            {errors.acceptPrivacy && (
+              <p className={styles.errorMessage}>
+                {errors.acceptPrivacy.message}
+              </p>
+            )}
 
             <div className={styles.checkboxContent}>
               <input
-                className={styles.checkbox}
+                className={`${styles.checkbox} ${errors.acceptContact ? styles.checkboxError : ""}`}
                 type="checkbox"
                 id="checkboxContact"
-                name="checkbox"
+                {...register("acceptContact")}
               />
               <label className={styles.checkboxLabel} htmlFor="checkboxContact">
                 Concordo em ser contatado pelo e-mail informado.
               </label>
             </div>
+            {errors.acceptContact && (
+              <p className={styles.errorMessage}>
+                {errors.acceptContact.message}
+              </p>
+            )}
 
-            <button type="submit" className={styles.buttonSubmit}>
-              Enviar
+            <button
+              type="submit"
+              className={styles.buttonSubmit}
+              disabled={isPending}
+            >
+              {isPending ? "Enviando..." : "Enviar"}
             </button>
           </form>
         </div>
