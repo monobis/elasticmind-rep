@@ -1,0 +1,385 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-gray-700);
+  overflow: hidden;
+}
+
+/* ── Background ──────────────────────────────────── */
+
+.background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bgOrb1 {
+  position: absolute;
+  top: -10rem;
+  right: -10rem;
+  width: 45rem;
+  height: 45rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-rose-300) 18%, transparent) 0%,
+    transparent 70%
+  );
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.bgOrb2 {
+  position: absolute;
+  bottom: -8rem;
+  left: -8rem;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-violet-600) 25%, transparent) 0%,
+    transparent 70%
+  );
+  animation: pulse 8s ease-in-out infinite reverse;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    black 20%,
+    transparent 100%
+  );
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ── Card ────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: 1.5rem;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-gray-700) 85%, var(--color-violet-600)) 0%,
+    color-mix(in srgb, var(--color-gray-700) 92%, var(--color-rose-300)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--color-rose-300) 18%, transparent);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-white) 4%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 80px color-mix(in srgb, var(--color-rose-300) 8%, transparent);
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cardInner {
+  padding: 2.8rem 2.4rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Logo ────────────────────────────────────────── */
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2.4rem;
+}
+
+.logoMark {
+  width: 2.2rem;
+  height: 2.2rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-rose-300),
+    var(--color-violet-600)
+  );
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoIcon {
+  color: var(--color-white);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  letter-spacing: 0.04em;
+}
+
+/* ── Header ──────────────────────────────────────── */
+
+.header {
+  margin-bottom: 2.2rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.7rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--color-gray-100) 55%, transparent);
+  margin: 0;
+}
+
+/* ── Form ────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-gray-100) 70%, transparent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  background: color-mix(in srgb, var(--color-white) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  border-radius: 0.75rem;
+  color: var(--color-gray-100);
+  font-size: 0.95rem;
+  padding: 0.85rem 1.1rem;
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-white) 28%, transparent);
+}
+
+.input:focus {
+  border-color: var(--color-rose-300);
+  background-color: color-mix(in srgb, var(--color-rose-300) 6%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-rose-300) 15%, transparent);
+}
+
+.input:focus + .inputGlow {
+  opacity: 1;
+}
+
+.inputGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 100%,
+    color-mix(in srgb, var(--color-rose-300) 12%, transparent),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.error {
+  color: #ff6b8a;
+  font-size: 0.82rem;
+  margin: 0;
+  padding-left: 0.3rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-rose-300) 0%,
+    color-mix(in srgb, var(--color-rose-300) 65%, var(--color-violet-600)) 100%
+  );
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 1rem;
+  border: none;
+  border-radius: 1.7rem;
+  margin-top: 0.6rem;
+  cursor: pointer;
+  min-height: 3.1rem;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px
+    color-mix(in srgb, var(--color-rose-300) 30%, transparent);
+}
+
+.button:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px
+    color-mix(in srgb, var(--color-rose-300) 40%, transparent);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.buttonLoading {
+  opacity: 0.7;
+}
+
+.spinner {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid color-mix(in srgb, var(--color-white) 35%, transparent);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Divider ─────────────────────────────────────── */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+
+.dividerText {
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--color-white) 30%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+
+.footer {
+  margin-top: 1.4rem;
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--color-gray-100) 45%, transparent);
+  text-align: center;
+}
+
+.link {
+  color: var(--color-rose-300);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: color-mix(in srgb, var(--color-rose-300) 75%, var(--color-white));
+}
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .card {
+    margin-inline: 1rem;
+    border-radius: 1.2rem;
+  }
+
+  .cardInner {
+    padding: 2.2rem 1.8rem 2rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+}
