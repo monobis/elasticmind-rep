@@ -28,8 +28,19 @@ model Message {
   service   String
   comment   String?
   createdAt DateTime @default(now())
+  replies   Reply[]
 
    @@map("messages")
+}
+
+model Reply {
+  id        String   @id @default(uuid())
+  body      String
+  messageId String
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@map("replies")
 }
 
 model Article {
