@@ -4,6 +4,7 @@ import argon2 from "argon2";
 const prisma = new PrismaClient();
 
 async function cleanTables() {
+  await prisma.reply.deleteMany({});
   await prisma.article.deleteMany({});
   await prisma.message.deleteMany({});
   await prisma.admin.deleteMany({});
@@ -74,30 +75,48 @@ async function main() {
   await prisma.message.createMany({
     data: [
       {
+        name: "Carlos Mendes",
+        email: "carlos.mendes@gmail.com",
+        phone: "(11) 98765-4321",
         service: "Soluções",
         comment:
           "Olá, tenho um restaurante e gostaria de entender como posso criar um canal de pedidos próprio. Atualmente pago muita taxa no iFood.",
       },
       {
+        name: "Agência Pulse Digital",
+        email: "contato@pulsedigital.com.br",
+        phone: "(21) 3042-8800",
         service: "Parcerias e Vendas",
         comment:
           "Somos uma agência de marketing digital e gostaríamos de entender possibilidades de parceria para oferecer as soluções da Elasticmind aos nossos clientes.",
       },
       {
+        name: "Dra. Ana Lima",
+        email: "ana.lima@clinicafisio.com.br",
+        phone: "(31) 99812-3344",
         service: "Soluções",
         comment:
           "Preciso de um sistema de agendamento para minha clínica de fisioterapia. Tenho muita falta de pacientes e quero automatizar as confirmações.",
       },
       {
+        name: "Rodrigo Tavares",
+        email: "rodrigo.tavares@dev.io",
+        phone: null,
         service: "Carreiras",
         comment:
           "Tenho experiência com desenvolvimento Next.js e Node.js e gostaria de saber se há oportunidades em aberto na empresa.",
       },
       {
+        name: "Fernanda Costa",
+        email: "fernanda.costa@hotmail.com",
+        phone: "(47) 98001-5577",
         service: "Outro",
         comment: null,
       },
       {
+        name: "Instituto Lingua Viva",
+        email: "admin@linguaviva.com.br",
+        phone: "(51) 3322-9900",
         service: "Soluções",
         comment:
           "Tenho uma escola de idiomas e preciso de um sistema para gestão de matrículas, cobranças recorrentes e controle de presença. Gostaria de agendar uma conversa.",
