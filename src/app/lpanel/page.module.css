@@ -125,36 +125,8 @@
 
 .logoArea {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 2.4rem;
-}
-
-.logoMark {
-  width: 2.2rem;
-  height: 2.2rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-rose-300),
-    var(--color-violet-600)
-  );
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
   justify-content: center;
-}
-
-.logoIcon {
-  color: var(--color-white);
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.logoText {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-gray-100);
-  letter-spacing: 0.04em;
+  margin-bottom: 2.4rem;
 }
 
 /* ── Header ──────────────────────────────────────── */

@@ -6,6 +6,9 @@ import { z } from "zod";
 import styles from "./page.module.css";
 import { usePost } from "@/hooks/use-api";
 import { loginSchema } from "@/schemas/loginSchema";
+import { toast } from "sonner";
+import Image from "next/image";
+import LogoHeaderWhite from "@/../public/logo-header-white.svg";
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -28,6 +31,7 @@ export default function Login() {
     "/api/auth/login",
     {
       onSuccess: () => {
+        toast.success("Autenticado com Sucesso");
         router.push("/lpanel/dashboard");
       },
     },
@@ -48,10 +52,12 @@ export default function Login() {
       <div className={styles.card}>
         <div className={styles.cardInner}>
           <div className={styles.logoArea}>
-            <div className={styles.logoMark}>
-              <span className={styles.logoIcon}>⟡</span>
-            </div>
-            <span className={styles.logoText}>elasticmind</span>
+            <Image
+              src={LogoHeaderWhite}
+              alt="Elasticmind"
+              className={styles.logo}
+              priority
+            />
           </div>
 
           <div className={styles.header}>
@@ -115,19 +121,6 @@ export default function Login() {
               {isPending ? <span className={styles.spinner} /> : "Entrar"}
             </button>
           </form>
-
-          <div className={styles.divider}>
-            <span className={styles.dividerLine} />
-            <span className={styles.dividerText}>acesso seguro</span>
-            <span className={styles.dividerLine} />
-          </div>
-
-          <p className={styles.footer}>
-            Problemas para acessar?{" "}
-            <a href="mailto:suporte@elasticmind.com.br" className={styles.link}>
-              Fale com o suporte
-            </a>
-          </p>
         </div>
       </div>
     </main>

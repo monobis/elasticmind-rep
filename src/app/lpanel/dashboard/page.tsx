@@ -2,6 +2,9 @@
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 import { MessageSquare, FileText, LogOut, ArrowRight } from "react-feather";
+import { usePost } from "@/hooks/use-api";
+import Image from "next/image";
+import LogoHeaderWhite from "@/../public/logo-header-white.svg";
 
 const menuItems = [
   {
@@ -23,9 +26,17 @@ const menuItems = [
 export default function Dashboard() {
   const router = useRouter();
 
-  async function handleLogout() {
-    await fetch("/api/admin/logout", { method: "POST" });
-    router.push("/lpanel");
+  const { mutate: logout, isPending: isLoggingOut } = usePost(
+    "/api/auth/logout",
+    {
+      onSuccess: () => {
+        router.push("/lpanel");
+      },
+    },
+  );
+
+  function handleLogout() {
+    logout({});
   }
 
   return (
@@ -39,15 +50,21 @@ export default function Dashboard() {
       <div className={styles.wrapper}>
         <header className={styles.header}>
           <div className={styles.logoArea}>
-            <div className={styles.logoMark}>
-              <span className={styles.logoIcon}>⟡</span>
-            </div>
-            <span className={styles.logoText}>elasticmind</span>
+            <Image
+              src={LogoHeaderWhite}
+              alt="Elasticmind"
+              className={styles.logo}
+              priority
+            />
           </div>
 
-          <button className={styles.logoutButton} onClick={handleLogout}>
+          <button
+            className={styles.logoutButton}
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+          >
             <LogOut size={16} />
-            <span>Sair</span>
+            <span>{isLoggingOut ? "Saindo..." : "Sair"}</span>
           </button>
         </header>
 
