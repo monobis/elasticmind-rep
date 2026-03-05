@@ -515,3 +515,66 @@
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--color-gray-100) 40%, transparent);
 }
+
+/* ── Confirm Delete ──────────────────────────────── */
+
+.confirmBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, #ff6b8a 30%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, #ff6b8a 6%, transparent);
+  margin-bottom: 1rem;
+  animation: fadeUp 0.2s ease both;
+}
+
+.confirmIcon {
+  color: #ff6b8a;
+  flex-shrink: 0;
+}
+
+.confirmText {
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--color-gray-100) 70%, transparent);
+  margin: 0;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.confirmDeleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #ff6b8a;
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+  min-width: 9rem;
+  min-height: 2rem;
+  transition: opacity 0.25s ease;
+}
+
+.confirmDeleteButton:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.confirmDeleteButton:disabled {
+  cursor: not-allowed;
+}
+
+.deleteButtonActive {
+  border-color: #ff6b8a !important;
+  color: #ff6b8a !important;
+  background-color: color-mix(in srgb, #ff6b8a 10%, transparent) !important;
+}

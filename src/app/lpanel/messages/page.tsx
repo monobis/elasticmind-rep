@@ -1,7 +1,15 @@
 "use client";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
-import { ArrowLeft, Mail, Trash2, Clock, Send, X } from "react-feather";
+import {
+  ArrowLeft,
+  Mail,
+  Trash2,
+  Clock,
+  Send,
+  X,
+  AlertTriangle,
+} from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
 import { useGet, useDelete, usePost } from "@/hooks/use-api";
@@ -9,7 +17,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 interface Message {
-  id: number;
+  id: string;
   service: string;
   comment: string | null;
   createdAt: string;
@@ -30,8 +38,9 @@ interface MessageData {
 export default function Messages() {
   const router = useRouter();
   const [page, setPage] = useState(1);
-  const [replyingId, setReplyingId] = useState<number | null>(null);
+  const [replyingId, setReplyingId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const {
     data: messagesData,
@@ -42,7 +51,7 @@ export default function Messages() {
   const messages = messagesData?.messages ?? [];
   const pagination = messagesData?.pagination;
 
-  const { mutate: deleteMessage } = useDelete<void>();
+  const { mutate: deleteMessage, isPending: isDeleting } = useDelete<void>();
 
   const { mutate: sendReply, isPending: isSending } = usePost(
     "/api/backoffice/messages/reply",
@@ -56,11 +65,11 @@ export default function Messages() {
     },
   );
 
-  function handleDelete(id: number) {
+  function handleDeleteConfirm(id: string) {
     deleteMessage({ url: `/api/backoffice/messages/${id}` });
   }
 
-  function handleReply(id: number) {
+  function handleReply(id: string) {
     if (replyingId === id) {
       setReplyingId(null);
       setReplyText("");
@@ -70,7 +79,7 @@ export default function Messages() {
     setReplyText("");
   }
 
-  function handleSendReply(messageId: number) {
+  function handleSendReply(messageId: string) {
     if (!replyText.trim()) {
       toast.error("A resposta não pode estar vazia.");
       return;
@@ -199,6 +208,38 @@ export default function Messages() {
                     </div>
                   )}
 
+                  {confirmDeleteId === msg.id && (
+                    <div className={styles.confirmBox}>
+                      <AlertTriangle size={15} className={styles.confirmIcon} />
+                      <p className={styles.confirmText}>
+                        Tem certeza que deseja excluir esta mensagem?
+                      </p>
+                      <div className={styles.confirmActions}>
+                        <button
+                          className={styles.cancelReplyButton}
+                          onClick={() => setConfirmDeleteId(null)}
+                        >
+                          <X size={14} />
+                          <span>Cancelar</span>
+                        </button>
+                        <button
+                          className={`${styles.confirmDeleteButton} ${isDeleting ? styles.sendButtonLoading : ""}`}
+                          onClick={() => handleDeleteConfirm(msg.id)}
+                          disabled={isDeleting}
+                        >
+                          {isDeleting ? (
+                            <span className={styles.spinnerSmall} />
+                          ) : (
+                            <>
+                              <Trash2 size={14} />
+                              <span>Confirmar exclusão</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className={styles.cardFooter}>
                     <button
                       className={`${styles.replyButton} ${replyingId === msg.id ? styles.replyButtonActive : ""}`}
@@ -208,8 +249,12 @@ export default function Messages() {
                       <span>Responder</span>
                     </button>
                     <button
-                      className={styles.deleteButton}
-                      onClick={() => handleDelete(msg.id)}
+                      className={`${styles.deleteButton} ${confirmDeleteId === msg.id ? styles.deleteButtonActive : ""}`}
+                      onClick={() =>
+                        confirmDeleteId === msg.id
+                          ? setConfirmDeleteId(null)
+                          : setConfirmDeleteId(msg.id)
+                      }
                     >
                       <Trash2 size={15} />
                       <span>Excluir</span>
