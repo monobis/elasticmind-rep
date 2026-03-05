@@ -2624,6 +2624,7 @@ snapshots:
       argon2: 0.44.0
       axios: 1.13.6
       framer-motion: 11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      jose: 6.2.0
       jsonwebtoken: 9.0.3
       next: 14.2.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1

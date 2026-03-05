@@ -13,7 +13,7 @@ const LOGIN_PATH = "/lpanel";
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const token = req.cookies.get(COOKIE_NAME)?.value;
-  const isAdminApiRoute = pathname.startsWith("/api/admin");
+  const isAdminApiRoute = pathname.startsWith("/api/backoffice");
 
   const secret = new TextEncoder().encode(jwtSecret);
 
@@ -100,5 +100,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/lpanel/:path*", "/api/auth/:path*"],
+  matcher: ["/lpanel", "/lpanel/:path*", "/api/admin/:path*"],
 };
