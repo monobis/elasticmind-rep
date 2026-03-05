@@ -1,0 +1,315 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: var(--color-gray-700);
+  overflow: hidden;
+}
+
+/* ── Background ──────────────────────────────────── */
+
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bgOrb1 {
+  position: absolute;
+  top: -12rem;
+  right: -10rem;
+  width: 50rem;
+  height: 50rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-rose-300) 14%, transparent) 0%,
+    transparent 70%
+  );
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.bgOrb2 {
+  position: absolute;
+  bottom: -10rem;
+  left: -8rem;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-violet-600) 20%, transparent) 0%,
+    transparent 70%
+  );
+  animation: pulse 8s ease-in-out infinite reverse;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-white) 3%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(
+    ellipse 80% 80% at 50% 50%,
+    black 20%,
+    transparent 100%
+  );
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ── Wrapper ─────────────────────────────────────── */
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 56rem;
+  padding: 3rem 2rem 6rem;
+  box-sizing: border-box;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Header ──────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5rem;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logoMark {
+  width: 2.2rem;
+  height: 2.2rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-rose-300),
+    var(--color-violet-600)
+  );
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoIcon {
+  color: var(--color-white);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  letter-spacing: 0.04em;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  border-radius: 2rem;
+  color: color-mix(in srgb, var(--color-gray-100) 55%, transparent);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.logoutButton:hover {
+  border-color: var(--color-rose-300);
+  color: var(--color-rose-300);
+}
+
+/* ── Hero ────────────────────────────────────────── */
+
+.hero {
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  color: var(--color-rose-300);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.8rem;
+}
+
+.title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  line-height: 1.15;
+  margin: 0 0 0.7rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--color-gray-100) 50%, transparent);
+  margin: 0;
+}
+
+/* ── Grid ────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+/* ── Card ────────────────────────────────────────── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 2rem;
+  border-radius: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-gray-700) 80%, var(--color-violet-600)) 0%,
+    color-mix(in srgb, var(--color-gray-700) 92%, transparent) 100%
+  );
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card_rose:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-rose-300) 40%, transparent);
+  box-shadow: 0 16px 40px
+    color-mix(in srgb, var(--color-rose-300) 12%, transparent);
+}
+
+.card_violet:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-violet-600) 60%, transparent);
+  box-shadow: 0 16px 40px
+    color-mix(in srgb, var(--color-violet-600) 18%, transparent);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.iconWrap {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon_rose {
+  background: color-mix(in srgb, var(--color-rose-300) 15%, transparent);
+  color: var(--color-rose-300);
+}
+
+.icon_violet {
+  background: color-mix(in srgb, var(--color-violet-600) 25%, transparent);
+  color: color-mix(in srgb, var(--color-violet-200) 90%, var(--color-white));
+}
+
+.arrow {
+  color: color-mix(in srgb, var(--color-white) 25%, transparent);
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.card:hover .arrow {
+  transform: translateX(4px);
+  color: color-mix(in srgb, var(--color-white) 60%, transparent);
+}
+
+.cardTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-gray-100);
+  margin: 0 0 0.5rem;
+}
+
+.cardDescription {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--color-gray-100) 50%, transparent);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  .header {
+    margin-bottom: 3.5rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

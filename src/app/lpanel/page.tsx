@@ -25,10 +25,10 @@ export default function Login() {
   });
 
   const { mutate, isPending, isError } = usePost<LoginResponse>(
-    "/api/admin/login",
+    "/api/auth/login",
     {
       onSuccess: () => {
-        router.push("/admin/dashboard");
+        router.push("/lpanel/dashboard");
       },
     },
   );

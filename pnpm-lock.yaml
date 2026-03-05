@@ -29,6 +29,9 @@ importers:
       framer-motion:
         specifier: ^11.9.0
         version: 11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      jose:
+        specifier: ^6.2.0
+        version: 6.2.0
       jsonwebtoken:
         specifier: ^9.0.3
         version: 9.0.3
@@ -1321,6 +1324,9 @@ packages:
     resolution: {integrity: sha512-N3yCS/NegsOBokc8GAdM8UcmfsKiSS8cipheD/nivzr700H+nsMOxJjQnvwOcRYVuFkdH0wGUvW2WbXGmrZGbQ==}
     engines: {node: '>=14'}
 
+  jose@6.2.0:
+    resolution: {integrity: sha512-xsfE1TcSCbUdo6U07tR0mvhg0flGxU8tPLbF03mirl2ukGQENhUg4ubGYQnhVH0b5stLlPM+WOqDkEl1R1y5sQ==}
+
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -2612,6 +2618,7 @@ snapshots:
 
   elasticmind@file:(prisma@5.22.0):
     dependencies:
+      '@hookform/resolvers': 5.2.2(react-hook-form@7.71.2(react@18.3.1))
       '@prisma/client': 5.22.0(prisma@5.22.0)
       '@tanstack/react-query': 5.90.21(react@18.3.1)
       argon2: 0.44.0
@@ -2622,6 +2629,7 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       react-feather: 2.0.10(react@18.3.1)
+      react-hook-form: 7.71.2(react@18.3.1)
       sonner: 2.0.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       swiper: 11.2.10
       uuid: 11.1.0
@@ -3291,6 +3299,8 @@ snapshots:
       '@isaacs/cliui': 8.0.2
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
+
+  jose@6.2.0: {}
 
   js-tokens@4.0.0: {}
 
