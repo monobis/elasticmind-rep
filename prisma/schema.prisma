@@ -19,13 +19,17 @@ model Admin {
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("admins")
 }
 
-model Contact {
+model Message {
   id        String      @id @default(uuid())
   service   String
   comment   String?
   createdAt DateTime @default(now())
+
+   @@map("messages")
 }
 
 model Article {
@@ -38,4 +42,6 @@ model Article {
   published   Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@map("articles")
 }
