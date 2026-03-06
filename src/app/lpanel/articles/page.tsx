@@ -15,7 +15,7 @@ import {
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, usePost, usePatch } from "@/hooks/use-api";
+import { useGet, usePost, usePatch, useDelete } from "@/hooks/use-api";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -273,13 +273,7 @@ export default function Articles() {
     onError: () => toast.error("Erro ao atualizar status."),
   });
 
-  const { mutate: deleteArticle } = usePost("", {
-    onSuccess: () => {
-      toast.success("Artigo excluído com sucesso!");
-      refetch();
-    },
-    onError: () => toast.error("Erro ao excluir artigo."),
-  });
+  const { mutate: deleteArticle } = useDelete();
 
   const {
     register,
