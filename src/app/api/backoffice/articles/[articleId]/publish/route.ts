@@ -22,11 +22,13 @@ export async function PATCH(
 
   if (existing.published) {
     await articleRepository.unpublish(existing.id);
-    logger.warn("Artigo foi arquivado por admin", { messageId: existing.id });
+    logger.warn("Artigo foi despublicado por admin", {
+      articleId: existing.id,
+    });
+  } else {
+    await articleRepository.publish(existing.id);
+    logger.warn("Artigo foi publicado por admin", { articleId: existing.id });
   }
 
-  await articleRepository.publish(existing.id);
-  logger.warn("Artigo foi publicado por admin", { messageId: existing.id });
-
-  return NextResponse.json({}, { status: 204 });
+  return NextResponse.json({ updated: true }, { status: 200 });
 }

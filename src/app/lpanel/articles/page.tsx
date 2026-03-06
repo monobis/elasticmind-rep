@@ -37,6 +37,7 @@ import {
   RotateCcw,
   RotateCw,
 } from "react-feather";
+import axios from "axios";
 
 interface Article {
   id: string;
@@ -155,11 +156,15 @@ function EditorToolbar({ editor }: { editor: Editor | null }) {
 }
 
 function ImageDropzone({
-  value,
+  imageUrl,
+  isUploading,
   onChange,
+  onRemove,
 }: {
-  value: File | null;
-  onChange: (file: File | null) => void;
+  imageUrl: string | null;
+  isUploading: boolean;
+  onChange: (file: File) => void;
+  onRemove: () => void;
 }) {
   const onDrop = useCallback(
     (accepted: File[]) => {
@@ -167,6 +172,7 @@ function ImageDropzone({
     },
     [onChange],
   );
+
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { "image/*": [] },
@@ -176,23 +182,30 @@ function ImageDropzone({
       toast.error("Arquivo inválido. Máximo 5MB, somente imagens."),
   });
 
-  if (value) {
+  if (isUploading) {
+    return (
+      <div className={styles.dropzone}>
+        <div className={styles.spinnerSmall} />
+        <p className={styles.dropzoneText}>Enviando imagem...</p>
+      </div>
+    );
+  }
+
+  if (imageUrl) {
     return (
       <div className={styles.imagePreview}>
-        <img
-          src={URL.createObjectURL(value)}
-          alt="Preview"
-          className={styles.previewImg}
-        />
-        <button
-          type="button"
-          className={styles.removeImage}
-          onClick={() => onChange(null)}
-        >
-          <X size={14} />
-          <span>Remover</span>
-        </button>
-        <span className={styles.imageName}>{value.name}</span>
+        <img src={imageUrl} alt="Preview" className={styles.previewImg} />
+        <div className={styles.imagePreviewInfo}>
+          <span className={styles.imageName}>Imagem enviada com sucesso</span>
+          <button
+            type="button"
+            className={styles.removeImage}
+            onClick={onRemove}
+          >
+            <X size={14} />
+            <span>Remover</span>
+          </button>
+        </div>
       </div>
     );
   }
@@ -223,7 +236,8 @@ export default function Articles() {
   const router = useRouter();
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [page, setPage] = useState(1);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
@@ -239,7 +253,7 @@ export default function Articles() {
       onSuccess: () => {
         toast.success("Artigo criado com sucesso!");
         setShowForm(false);
-        setImageFile(null);
+        setImageUrl(null);
         reset();
         editor?.commands.clearContent();
         refetch();
@@ -279,6 +293,26 @@ export default function Articles() {
     editorProps: { attributes: { class: styles.editorArea } },
   });
 
+  async function handleImageSelect(file: File) {
+    setIsUploadingImage(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const { data } = await axios.post<{ url: string }>(
+        "/api/image/upload",
+        formData,
+      );
+
+      setImageUrl(data.url);
+      toast.success("Imagem enviada!");
+    } catch {
+      toast.error("Erro ao enviar imagem. Tente novamente.");
+    } finally {
+      setIsUploadingImage(false);
+    }
+  }
+
   function handleTitleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setValue("title", e.target.value);
   }
@@ -303,19 +337,20 @@ export default function Articles() {
       toast.error("O conteúdo do artigo não pode estar vazio.");
       return;
     }
-    const formData = new FormData();
-    formData.append("title", data.title);
-    formData.append("description", data.description);
-    formData.append("published", String(data.published));
-    formData.append("content", content);
-    if (imageFile) formData.append("image", imageFile);
-    createArticle(formData);
+
+    createArticle({
+      title: data.title,
+      description: data.description,
+      published: data.published,
+      content,
+      image: imageUrl ?? undefined,
+    });
   }
 
   function handleCancel() {
     setShowForm(false);
     setEditingId(null);
-    setImageFile(null);
+    setImageUrl(null);
     reset();
     editor?.commands.clearContent();
   }
@@ -384,20 +419,19 @@ export default function Articles() {
               {editingId ? "Editar artigo" : "Novo artigo"}
             </h2>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
-              <div className={styles.formGrid}>
-                <div className={`${styles.field} ${styles.fullWidth}`}>
-                  <label className={styles.label}>Título</label>
-                  <input
-                    className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
-                    placeholder="Título do artigo"
-                    {...register("title")}
-                    onChange={handleTitleChange}
-                  />
-                  {errors.title && (
-                    <p className={styles.error}>{errors.title.message}</p>
-                  )}
-                </div>
+              <div className={styles.field}>
+                <label className={styles.label}>Título</label>
+                <input
+                  className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
+                  placeholder="Título do artigo"
+                  {...register("title")}
+                  onChange={handleTitleChange}
+                />
+                {errors.title && (
+                  <p className={styles.error}>{errors.title.message}</p>
+                )}
               </div>
+
               <div className={styles.field}>
                 <label className={styles.label}>Descrição</label>
                 <textarea
@@ -410,10 +444,17 @@ export default function Articles() {
                   <p className={styles.error}>{errors.description.message}</p>
                 )}
               </div>
+
               <div className={styles.field}>
                 <label className={styles.label}>Imagem de capa</label>
-                <ImageDropzone value={imageFile} onChange={setImageFile} />
+                <ImageDropzone
+                  imageUrl={imageUrl}
+                  isUploading={isUploadingImage}
+                  onChange={handleImageSelect}
+                  onRemove={() => setImageUrl(null)}
+                />
               </div>
+
               <div className={styles.field}>
                 <label className={styles.label}>Conteúdo</label>
                 <div className={styles.editorWrapper}>
@@ -426,6 +467,7 @@ export default function Articles() {
                   )}
                 </div>
               </div>
+
               <div className={styles.publishRow}>
                 <label className={styles.toggleLabel}>
                   <input
@@ -441,6 +483,7 @@ export default function Articles() {
                   </span>
                 </label>
               </div>
+
               <div className={styles.formActions}>
                 <button
                   type="button"
@@ -452,7 +495,7 @@ export default function Articles() {
                 <button
                   type="submit"
                   className={`${styles.submitButton} ${isCreating ? styles.submitLoading : ""}`}
-                  disabled={isCreating}
+                  disabled={isCreating || isUploadingImage}
                 >
                   {isCreating ? (
                     <span className={styles.spinner} />
@@ -490,7 +533,6 @@ export default function Articles() {
                         <img src={article.image} alt={article.title} />
                       </div>
                     )}
-
                     <div className={styles.cardBody}>
                       <div className={styles.cardHeader}>
                         <span

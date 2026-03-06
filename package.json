@@ -22,6 +22,7 @@
     "@tiptap/starter-kit": "^3.20.0",
     "argon2": "^0.44.0",
     "axios": "^1.13.6",
+    "cloudinary": "^2.9.0",
     "elasticmind": "file:",
     "framer-motion": "^11.9.0",
     "jose": "^6.2.0",
