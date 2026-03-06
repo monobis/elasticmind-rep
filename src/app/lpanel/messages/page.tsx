@@ -16,7 +16,7 @@ import {
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, usePost } from "@/hooks/use-api";
+import { useDelete, useGet, usePost } from "@/hooks/use-api";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -68,17 +68,7 @@ export default function Messages() {
   const messages = messagesData?.messages ?? [];
   const pagination = messagesData?.pagination;
 
-  const { mutate: deleteMessage, isPending: isDeleting } = usePost(
-    `/api/backoffice/messages/${confirmDeleteId}/delete`,
-    {
-      onSuccess: () => {
-        toast.success("Mensagem excluída com sucesso!");
-        setConfirmDeleteId(null);
-        refetch();
-      },
-      onError: () => toast.error("Erro ao excluir mensagem."),
-    },
-  );
+  const { mutate: deleteMessage, isPending: isDeleting } = useDelete();
 
   const { mutate: sendReply, isPending: isSending } = usePost(
     `/api/backoffice/messages/${replyingId}/reply`,
@@ -94,7 +84,19 @@ export default function Messages() {
   );
 
   function handleDeleteConfirm() {
-    deleteMessage({});
+    deleteMessage(
+      {
+        url: `/api/backoffice/messages/${confirmDeleteId}/delete`,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Mensagem excluída com sucesso!");
+          setConfirmDeleteId(null);
+          refetch();
+        },
+        onError: () => toast.error("Erro ao excluir mensagem."),
+      },
+    );
   }
 
   function handleReply(id: string) {

@@ -23,5 +23,5 @@ export async function DELETE(
   await articleRepository.delete(existing.id);
   logger.warn("Artigo excluído por admin", { messageId: existing.id });
 
-  return NextResponse.json({}, { status: 204 });
+  return NextResponse.json({ message: "success" }, { status: 200 });
 }

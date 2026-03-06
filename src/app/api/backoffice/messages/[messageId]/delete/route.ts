@@ -23,5 +23,5 @@ export async function DELETE(
   await messageRepository.delete(existing.id);
   logger.warn("Mensagem excluída por admin", { messageId: existing.id });
 
-  return NextResponse.json({}, { status: 204 });
+  return NextResponse.json({ message: "success" }, { status: 200 });
 }
