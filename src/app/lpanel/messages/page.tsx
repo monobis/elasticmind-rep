@@ -9,18 +9,27 @@ import {
   Send,
   X,
   AlertTriangle,
+  MessageSquare,
+  ChevronDown,
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, useDelete, usePost } from "@/hooks/use-api";
+import { useGet, usePost } from "@/hooks/use-api";
 import { useState } from "react";
 import { toast } from "sonner";
+
+interface Reply {
+  id: string;
+  body: string;
+  createdAt: string;
+}
 
 interface Message {
   id: string;
   service: string;
   comment: string | null;
   createdAt: string;
+  replies?: Reply[];
 }
 
 interface Pagination {
@@ -41,6 +50,9 @@ export default function Messages() {
   const [replyingId, setReplyingId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState("");
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [expandedRepliesId, setExpandedRepliesId] = useState<string | null>(
+    null,
+  );
 
   const {
     data: messagesData,
@@ -64,12 +76,13 @@ export default function Messages() {
   );
 
   const { mutate: sendReply, isPending: isSending } = usePost(
-    "/api/backoffice/messages/reply",
+    `/api/backoffice/messages/${replyingId}/reply`,
     {
       onSuccess: () => {
         toast.success("Resposta enviada com sucesso!");
         setReplyingId(null);
         setReplyText("");
+        refetch();
       },
       onError: () => toast.error("Erro ao enviar resposta."),
     },
@@ -89,12 +102,16 @@ export default function Messages() {
     setReplyText("");
   }
 
-  function handleSendReply(messageId: string) {
+  function handleSendReply() {
     if (!replyText.trim()) {
       toast.error("A resposta não pode estar vazia.");
       return;
     }
-    sendReply({ messageId, body: replyText });
+    sendReply({ body: replyText });
+  }
+
+  function toggleReplies(id: string) {
+    setExpandedRepliesId(expandedRepliesId === id ? null : id);
   }
 
   function formatDate(dateString: string) {
@@ -179,6 +196,39 @@ export default function Messages() {
                     )}
                   </p>
 
+                  {(msg.replies?.length ?? 0) > 0 && (
+                    <div className={styles.repliesSection}>
+                      <button
+                        className={styles.repliesToggle}
+                        onClick={() => toggleReplies(msg.id)}
+                      >
+                        <MessageSquare size={13} />
+                        <span>
+                          {msg.replies?.length} resposta
+                          {msg.replies?.length !== 1 ? "s" : ""}
+                        </span>
+                        <ChevronDown
+                          size={13}
+                          className={`${styles.chevron} ${expandedRepliesId === msg.id ? styles.chevronOpen : ""}`}
+                        />
+                      </button>
+
+                      {expandedRepliesId === msg.id && (
+                        <ul className={styles.repliesList}>
+                          {msg.replies?.map((reply) => (
+                            <li key={reply.id} className={styles.replyItem}>
+                              <div className={styles.replyMeta}>
+                                <Clock size={11} />
+                                <span>{formatDate(reply.createdAt)}</span>
+                              </div>
+                              <p className={styles.replyBody}>{reply.body}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+
                   {replyingId === msg.id && (
                     <div className={styles.replyForm}>
                       <textarea
@@ -202,7 +252,7 @@ export default function Messages() {
                         </button>
                         <button
                           className={`${styles.sendButton} ${isSending ? styles.sendButtonLoading : ""}`}
-                          onClick={() => handleSendReply(msg.id)}
+                          onClick={handleSendReply}
                           disabled={isSending}
                         >
                           {isSending ? (

@@ -13,6 +13,7 @@ export const messageRepository = {
         skip,
         take: limit,
         orderBy: { createdAt: "desc" },
+        include: { replies: { orderBy: { createdAt: "asc" } } },
       }),
       prisma.message.count(),
     ]);
