@@ -2,7 +2,7 @@
 import styles from "./styles.module.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { useRouter } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useGet } from "@/hooks/use-api";
 import { ArrowLeft, Clock } from "react-feather";
@@ -33,9 +33,9 @@ export default function ArticleDetails({ params }: ArticleDetailsProps) {
 
   useEffect(() => {
     if (!isLoading && !article) {
-      router.push("/articles");
+      notFound();
     }
-  }, [article, isLoading, router]);
+  }, [article, isLoading]);
 
   function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString("pt-BR", {
