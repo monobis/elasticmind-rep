@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { loginSchema } from "@/schemas/loginSchema";
 import { adminRepository } from "@/repositories/admin.repository";
+import { logger } from "@/utils/logger";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
   const existing = await adminRepository.findByEmail(email);
 
   if (!existing) {
+    logger.warn("Tentativa de login com e-mail não cadastrado", { email });
     return NextResponse.json(
       {
         message: "Credenciais inválidas",
@@ -35,6 +37,10 @@ export async function POST(req: Request) {
   const passwordMatches = await argon2.verify(existing.password, password);
 
   if (!passwordMatches) {
+    logger.warn("Tentativa de login com senha incorreta", {
+      adminId: existing.id,
+      email,
+    });
     return NextResponse.json(
       {
         message: "Credenciais inválidas",
@@ -65,6 +71,8 @@ export async function POST(req: Request) {
     path: "/",
     maxAge: 60 * 60 * 24 * 7, // 7 dias
   });
+
+  logger.info("Login realizado com sucesso", { adminId: existing.id, email });
 
   return NextResponse.json(
     {
