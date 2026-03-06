@@ -12,6 +12,7 @@ import {
   Upload,
   X,
   ExternalLink,
+  AlertTriangle,
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
@@ -44,6 +45,7 @@ interface Article {
   slug: string;
   published: boolean;
   createdAt: string;
+  image?: string;
 }
 
 interface Pagination {
@@ -183,7 +185,6 @@ function ImageDropzone({
     },
     [onChange],
   );
-
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: { "image/*": [] },
@@ -242,11 +243,11 @@ export default function Articles() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [page, setPage] = useState(1);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const { data, isLoading, refetch } = useGet<ArticleData>(
     `/api/backoffice/articles?page=${page}`,
   );
-
   const articles = data?.articles ?? [];
   const pagination = data?.pagination;
 
@@ -273,7 +274,7 @@ export default function Articles() {
     onError: () => toast.error("Erro ao atualizar status."),
   });
 
-  const { mutate: deleteArticle } = useDelete();
+  const { mutate: deleteArticle, isPending: isDeleting } = useDelete();
 
   const {
     register,
@@ -293,14 +294,26 @@ export default function Articles() {
       Placeholder.configure({ placeholder: "Escreva o conteúdo do artigo..." }),
       CharacterCount,
     ],
-    editorProps: {
-      attributes: { class: styles.editorArea },
-    },
+    editorProps: { attributes: { class: styles.editorArea } },
   });
 
   function handleTitleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setValue("title", e.target.value);
     setValue("slug", slugify(e.target.value));
+  }
+
+  function handleDeleteConfirm() {
+    deleteArticle(
+      { url: `/api/backoffice/articles/${confirmDeleteId}/delete` },
+      {
+        onSuccess: () => {
+          toast.success("Artigo excluído com sucesso!");
+          setConfirmDeleteId(null);
+          refetch();
+        },
+        onError: () => toast.error("Erro ao excluir artigo."),
+      },
+    );
   }
 
   function onSubmit(data: ArticleFormData) {
@@ -309,7 +322,6 @@ export default function Articles() {
       toast.error("O conteúdo do artigo não pode estar vazio.");
       return;
     }
-
     const formData = new FormData();
     formData.append("title", data.title);
     formData.append("description", data.description);
@@ -317,7 +329,6 @@ export default function Articles() {
     formData.append("published", String(data.published));
     formData.append("content", content);
     if (imageFile) formData.append("image", imageFile);
-
     createArticle(formData);
   }
 
@@ -392,7 +403,6 @@ export default function Articles() {
             <h2 className={styles.formTitle}>
               {editingId ? "Editar artigo" : "Novo artigo"}
             </h2>
-
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
               <div className={styles.formGrid}>
                 <div className={styles.field}>
@@ -407,7 +417,6 @@ export default function Articles() {
                     <p className={styles.error}>{errors.title.message}</p>
                   )}
                 </div>
-
                 <div className={styles.field}>
                   <label className={styles.label}>Slug</label>
                   <input
@@ -420,7 +429,6 @@ export default function Articles() {
                   )}
                 </div>
               </div>
-
               <div className={styles.field}>
                 <label className={styles.label}>Descrição</label>
                 <textarea
@@ -433,12 +441,10 @@ export default function Articles() {
                   <p className={styles.error}>{errors.description.message}</p>
                 )}
               </div>
-
               <div className={styles.field}>
                 <label className={styles.label}>Imagem de capa</label>
                 <ImageDropzone value={imageFile} onChange={setImageFile} />
               </div>
-
               <div className={styles.field}>
                 <label className={styles.label}>Conteúdo</label>
                 <div className={styles.editorWrapper}>
@@ -451,7 +457,6 @@ export default function Articles() {
                   )}
                 </div>
               </div>
-
               <div className={styles.publishRow}>
                 <label className={styles.toggleLabel}>
                   <input
@@ -467,7 +472,6 @@ export default function Articles() {
                   </span>
                 </label>
               </div>
-
               <div className={styles.formActions}>
                 <button
                   type="button"
@@ -511,32 +515,70 @@ export default function Articles() {
             <ul className={styles.list}>
               {articles.map((article) => (
                 <li key={article.id} className={styles.card}>
-                  <div className={styles.cardHeader}>
-                    <span
-                      className={`${styles.statusBadge} ${article.published ? styles.statusPublished : styles.statusDraft}`}
-                    >
-                      {article.published ? "Publicado" : "Rascunho"}
-                    </span>
-                    <span className={styles.cardDate}>
-                      {formatDate(article.createdAt)}
-                    </span>
+                  <div className={styles.cardMain}>
+                    {article.image && (
+                      <div className={styles.cardThumb}>
+                        <img src={article.image} alt={article.title} />
+                      </div>
+                    )}
+
+                    <div className={styles.cardBody}>
+                      <div className={styles.cardHeader}>
+                        <span
+                          className={`${styles.statusBadge} ${article.published ? styles.statusPublished : styles.statusDraft}`}
+                        >
+                          {article.published ? "Publicado" : "Rascunho"}
+                        </span>
+                        <span className={styles.cardDate}>
+                          {formatDate(article.createdAt)}
+                        </span>
+                      </div>
+                      <h3 className={styles.cardTitle}>{article.title}</h3>
+                      <p className={styles.cardDescription}>
+                        {article.description}
+                      </p>
+                      <p className={styles.cardSlug}>/{article.slug}</p>
+                    </div>
                   </div>
 
-                  <h3 className={styles.cardTitle}>{article.title}</h3>
-                  <p className={styles.cardDescription}>
-                    {article.description}
-                  </p>
-                  <p className={styles.cardSlug}>/{article.slug}</p>
+                  {confirmDeleteId === article.id && (
+                    <div className={styles.confirmBox}>
+                      <AlertTriangle size={15} className={styles.confirmIcon} />
+                      <p className={styles.confirmText}>
+                        Tem certeza que deseja excluir este artigo?
+                      </p>
+                      <div className={styles.confirmActions}>
+                        <button
+                          className={styles.cancelReplyButton}
+                          onClick={() => setConfirmDeleteId(null)}
+                        >
+                          <X size={14} /> <span>Cancelar</span>
+                        </button>
+                        <button
+                          className={`${styles.confirmDeleteButton} ${isDeleting ? styles.sendButtonLoading : ""}`}
+                          onClick={handleDeleteConfirm}
+                          disabled={isDeleting}
+                        >
+                          {isDeleting ? (
+                            <span className={styles.spinnerSmall} />
+                          ) : (
+                            <>
+                              <Trash2 size={14} />
+                              <span>Confirmar</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   <div className={styles.cardFooter}>
                     <button
                       className={styles.viewButton}
                       onClick={() => router.push(`/articles/${article.slug}`)}
                     >
-                      <ExternalLink size={14} />
-                      <span>Ver artigo</span>
+                      <ExternalLink size={14} /> <span>Ver artigo</span>
                     </button>
-
                     <div className={styles.cardFooterRight}>
                       <button
                         className={styles.actionButton}
@@ -556,17 +598,11 @@ export default function Articles() {
                           {article.published ? "Despublicar" : "Publicar"}
                         </span>
                       </button>
-
                       <button
                         className={styles.deleteButton}
-                        onClick={() =>
-                          deleteArticle({
-                            url: `/api/backoffice/articles/${article.id}/delete`,
-                          })
-                        }
+                        onClick={() => setConfirmDeleteId(article.id)}
                       >
-                        <Trash2 size={14} />
-                        <span>Excluir</span>
+                        <Trash2 size={14} /> <span>Excluir</span>
                       </button>
                     </div>
                   </div>
