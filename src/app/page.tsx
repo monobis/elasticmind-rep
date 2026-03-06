@@ -40,6 +40,7 @@ const contactSchema = z.object({
     message: "Você deve concordar em ser contatado.",
   }),
 });
+
 type ContactFormData = z.infer<typeof contactSchema>;
 
 export default function Home() {
