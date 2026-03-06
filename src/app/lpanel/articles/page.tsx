@@ -11,6 +11,7 @@ import {
   EyeOff,
   Upload,
   X,
+  ExternalLink,
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
@@ -535,35 +536,45 @@ export default function Articles() {
 
                   <div className={styles.cardFooter}>
                     <button
-                      className={styles.actionButton}
-                      onClick={() =>
-                        togglePublish({
-                          url: `/api/backoffice/articles/${article.id}/publish`,
-                          data: { published: !article.published },
-                        })
-                      }
+                      className={styles.viewButton}
+                      onClick={() => router.push(`/articles/${article.slug}`)}
                     >
-                      {article.published ? (
-                        <EyeOff size={14} />
-                      ) : (
-                        <Eye size={14} />
-                      )}
-                      <span>
-                        {article.published ? "Despublicar" : "Publicar"}
-                      </span>
+                      <ExternalLink size={14} />
+                      <span>Ver artigo</span>
                     </button>
 
-                    <button
-                      className={styles.deleteButton}
-                      onClick={() =>
-                        deleteArticle({
-                          url: `/api/backoffice/articles/${article.id}/delete`,
-                        })
-                      }
-                    >
-                      <Trash2 size={14} />
-                      <span>Excluir</span>
-                    </button>
+                    <div className={styles.cardFooterRight}>
+                      <button
+                        className={styles.actionButton}
+                        onClick={() =>
+                          togglePublish({
+                            url: `/api/backoffice/articles/${article.id}/publish`,
+                            data: { published: !article.published },
+                          })
+                        }
+                      >
+                        {article.published ? (
+                          <EyeOff size={14} />
+                        ) : (
+                          <Eye size={14} />
+                        )}
+                        <span>
+                          {article.published ? "Despublicar" : "Publicar"}
+                        </span>
+                      </button>
+
+                      <button
+                        className={styles.deleteButton}
+                        onClick={() =>
+                          deleteArticle({
+                            url: `/api/backoffice/articles/${article.id}/delete`,
+                          })
+                        }
+                      >
+                        <Trash2 size={14} />
+                        <span>Excluir</span>
+                      </button>
+                    </div>
                   </div>
                 </li>
               ))}

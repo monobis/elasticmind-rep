@@ -638,8 +638,37 @@
 
 .cardFooter {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardFooterRight {
+  display: flex;
+  align-items: center;
   gap: 0.6rem;
+}
+
+.viewButton {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+  border-radius: 2rem;
+  color: color-mix(in srgb, var(--color-gray-100) 50%, transparent);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.viewButton:hover {
+  border-color: var(--color-violet-200);
+  color: var(--color-violet-200);
+  background-color: color-mix(in srgb, var(--color-violet-200) 8%, transparent);
 }
 
 .actionButton,
