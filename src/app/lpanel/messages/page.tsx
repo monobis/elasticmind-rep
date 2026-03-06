@@ -51,7 +51,17 @@ export default function Messages() {
   const messages = messagesData?.messages ?? [];
   const pagination = messagesData?.pagination;
 
-  const { mutate: deleteMessage, isPending: isDeleting } = useDelete<void>();
+  const { mutate: deleteMessage, isPending: isDeleting } = usePost(
+    `/api/backoffice/messages/${confirmDeleteId}/delete`,
+    {
+      onSuccess: () => {
+        toast.success("Mensagem excluída com sucesso!");
+        setConfirmDeleteId(null);
+        refetch();
+      },
+      onError: () => toast.error("Erro ao excluir mensagem."),
+    },
+  );
 
   const { mutate: sendReply, isPending: isSending } = usePost(
     "/api/backoffice/messages/reply",
@@ -65,8 +75,8 @@ export default function Messages() {
     },
   );
 
-  function handleDeleteConfirm(id: string) {
-    deleteMessage({ url: `/api/backoffice/messages/${id}` });
+  function handleDeleteConfirm() {
+    deleteMessage({});
   }
 
   function handleReply(id: string) {
@@ -224,7 +234,7 @@ export default function Messages() {
                         </button>
                         <button
                           className={`${styles.confirmDeleteButton} ${isDeleting ? styles.sendButtonLoading : ""}`}
-                          onClick={() => handleDeleteConfirm(msg.id)}
+                          onClick={handleDeleteConfirm}
                           disabled={isDeleting}
                         >
                           {isDeleting ? (

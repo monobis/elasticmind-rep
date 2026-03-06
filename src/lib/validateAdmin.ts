@@ -1,28 +1,20 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
-export class HttpError extends Error {
-  constructor(
-    public message: string,
-    public status: number,
-  ) {
-    super(message);
-  }
-}
-
-export async function validateAdmin(
-  req: NextRequest,
-): Promise<{ adminId: string }> {
+export async function validateAdmin(req: NextRequest) {
   const adminIdHeader = req.headers.get("x-admin-id");
 
   if (!adminIdHeader) {
-    throw new HttpError("Não autorizado", 401);
+    return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   }
 
   const admin = await prisma.admin.findUnique({ where: { id: adminIdHeader } });
 
   if (!admin) {
-    throw new HttpError("Administrador não encontrado", 404);
+    return NextResponse.json(
+      { error: "Administrador não encontrado" },
+      { status: 404 },
+    );
   }
 
   return { adminId: adminIdHeader };
