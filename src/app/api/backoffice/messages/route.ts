@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { validateAdmin } from "@/lib/validateAdmin";
+import { messageRepository } from "@/repositories/message.reporitory";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -10,14 +11,7 @@ export async function GET(req: NextRequest) {
   const limit = 10;
   const skip = (page - 1) * limit;
 
-  const [messages, total] = await Promise.all([
-    prisma.message.findMany({
-      orderBy: { createdAt: "desc" },
-      skip,
-      take: limit,
-    }),
-    prisma.message.count(),
-  ]);
+  const [messages, total] = await messageRepository.findAll({ page, limit });
 
   return NextResponse.json({
     messages,

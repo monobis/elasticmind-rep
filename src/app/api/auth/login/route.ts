@@ -4,6 +4,7 @@ import argon2 from "argon2";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { loginSchema } from "@/schemas/loginSchema";
+import { adminRepository } from "@/repositories/admin.repository";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
 
   const { email, password } = parsed.data;
 
-  const existing = await prisma.admin.findFirst({ where: { email } });
+  const existing = await adminRepository.findByEmail(email);
 
   if (!existing) {
     return NextResponse.json(

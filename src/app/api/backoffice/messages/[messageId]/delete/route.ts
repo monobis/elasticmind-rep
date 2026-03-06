@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { validateAdmin } from "@/lib/validateAdmin";
+import { messageRepository } from "@/repositories/message.reporitory";
 import { logger } from "@/utils/logger";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -11,9 +12,7 @@ export async function POST(
 
   const { messageId } = await params;
 
-  const existing = await prisma.message.findUnique({
-    where: { id: messageId },
-  });
+  const existing = await messageRepository.findById(messageId);
 
   if (!existing) {
     return NextResponse.json(
@@ -22,7 +21,7 @@ export async function POST(
     );
   }
 
-  await prisma.message.delete({ where: { id: existing.id } });
+  await messageRepository.delete(existing.id);
   logger.warn("Mensagem excluída por admin", { messageId: existing.id });
 
   return NextResponse.json({}, { status: 202 });
