@@ -9,8 +9,6 @@
   overflow: hidden;
 }
 
-/* ── Background ──────────────────────────────────── */
-
 .background {
   position: fixed;
   inset: 0;
@@ -81,8 +79,6 @@
   }
 }
 
-/* ── Wrapper ─────────────────────────────────────── */
-
 .wrapper {
   position: relative;
   z-index: 1;
@@ -103,8 +99,6 @@
     transform: translateY(0);
   }
 }
-
-/* ── Header ──────────────────────────────────────── */
 
 .header {
   display: flex;
@@ -143,8 +137,6 @@
   border-color: var(--color-rose-300);
   color: var(--color-rose-300);
 }
-
-/* ── Hero ────────────────────────────────────────── */
 
 .hero {
   margin-bottom: 3rem;
@@ -210,8 +202,6 @@
   transform: translateY(-1px);
 }
 
-/* ── BLOCO ESPECÍFICO DA IMAGEM NO CARD ── */
-
 .cardMain {
   display: flex;
   gap: 1.5rem;
@@ -252,8 +242,6 @@
   }
 }
 
-/* ── Form Card ───────────────────────────────────── */
-
 .formCard {
   background: linear-gradient(
     150deg,
@@ -290,6 +278,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
 }
 
 .label {
@@ -342,8 +334,6 @@
   font-size: 0.78rem;
   margin: 0;
 }
-
-/* ── TipTap Editor ───────────────────────────────── */
 
 .editorWrapper {
   background: color-mix(in srgb, var(--color-white) 4%, transparent);
@@ -473,8 +463,6 @@
   border-top: 1px solid color-mix(in srgb, var(--color-white) 6%, transparent);
 }
 
-/* ── Toggle ──────────────────────────────────────── */
-
 .publishRow {
   display: flex;
   align-items: center;
@@ -524,8 +512,6 @@
   font-size: 0.88rem;
   color: color-mix(in srgb, var(--color-gray-100) 65%, transparent);
 }
-
-/* ── Form Actions ────────────────────────────────── */
 
 .formActions {
   display: flex;
@@ -589,8 +575,6 @@
 .submitLoading {
   opacity: 0.7;
 }
-
-/* ── Article List ────────────────────────────────── */
 
 .content {
   width: 100%;
@@ -751,8 +735,6 @@
   background-color: color-mix(in srgb, #ff6b8a 8%, transparent);
 }
 
-/* ── Empty / Loading ─────────────────────────────── */
-
 .emptyState {
   display: flex;
   flex-direction: column;
@@ -786,8 +768,6 @@
   }
 }
 
-/* ── Responsive ──────────────────────────────────── */
-
 @media (max-width: 640px) {
   .wrapper {
     padding: 2rem 1.2rem 4rem;
@@ -818,8 +798,6 @@
     padding: 1.2rem;
   }
 }
-
-/* ── Dropzone ────────────────────────────────────── */
 
 .dropzone {
   display: flex;
@@ -917,8 +895,6 @@
   background: color-mix(in srgb, #ff6b8a 10%, transparent);
 }
 
-/* ── Ajustes para o Confirm Box em Articles ──────────────── */
-
 .confirmBox {
   display: flex;
   flex-direction: column;
@@ -966,8 +942,6 @@
 .confirmDeleteButton:hover:not(:disabled) {
   opacity: 0.85;
 }
-
-/* ── Status do Botão de Envio ─────────────────────────── */
 
 .spinnerSmall {
   width: 1rem;

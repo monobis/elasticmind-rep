@@ -63,28 +63,10 @@ interface ArticleData {
 const articleSchema = z.object({
   title: z.string().min(1, "Título é obrigatório."),
   description: z.string().min(1, "Descrição é obrigatória."),
-  slug: z
-    .string()
-    .min(1, "Slug é obrigatório.")
-    .regex(
-      /^[a-z0-9-]+$/,
-      "Slug deve conter apenas letras minúsculas, números e hífens.",
-    ),
   published: z.boolean(),
 });
 
 type ArticleFormData = z.infer<typeof articleSchema>;
-
-function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .trim();
-}
 
 function EditorToolbar({ editor }: { editor: Editor | null }) {
   if (!editor) return null;
@@ -299,7 +281,6 @@ export default function Articles() {
 
   function handleTitleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setValue("title", e.target.value);
-    setValue("slug", slugify(e.target.value));
   }
 
   function handleDeleteConfirm() {
@@ -325,7 +306,6 @@ export default function Articles() {
     const formData = new FormData();
     formData.append("title", data.title);
     formData.append("description", data.description);
-    formData.append("slug", data.slug);
     formData.append("published", String(data.published));
     formData.append("content", content);
     if (imageFile) formData.append("image", imageFile);
@@ -405,7 +385,7 @@ export default function Articles() {
             </h2>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
               <div className={styles.formGrid}>
-                <div className={styles.field}>
+                <div className={`${styles.field} ${styles.fullWidth}`}>
                   <label className={styles.label}>Título</label>
                   <input
                     className={`${styles.input} ${errors.title ? styles.inputError : ""}`}
@@ -415,17 +395,6 @@ export default function Articles() {
                   />
                   {errors.title && (
                     <p className={styles.error}>{errors.title.message}</p>
-                  )}
-                </div>
-                <div className={styles.field}>
-                  <label className={styles.label}>Slug</label>
-                  <input
-                    className={`${styles.input} ${errors.slug ? styles.inputError : ""}`}
-                    placeholder="url-do-artigo"
-                    {...register("slug")}
-                  />
-                  {errors.slug && (
-                    <p className={styles.error}>{errors.slug.message}</p>
                   )}
                 </div>
               </div>
