@@ -1,7 +1,8 @@
 import { validateAdmin } from "@/lib/validateAdmin";
 import { articleRepository } from "@/repositories/article.repository";
-import { updateArticleSchema } from "@/schemas/createArticleSchema";
+import { updateArticleSchema } from "@/schemas/updateArticleSchema";
 import { logger } from "@/utils/logger";
+import { slugify } from "@/utils/slugify";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function PATCH(
@@ -30,24 +31,23 @@ export async function PATCH(
     );
   }
 
-  const { slug } = parsed.data;
+  const { title } = parsed.data;
 
-  if (slug && slug !== existing.slug) {
-    const slugExists = await articleRepository.findBySlug(slug);
-    if (slugExists) {
-      return NextResponse.json(
-        { message: "Este slug já está em uso por outro artigo." },
-        { status: 409 },
-      );
-    }
+  let newSlug;
+
+  if (title && title !== existing.title) {
+    newSlug = slugify(title);
   }
 
-  const updatedArticle = await articleRepository.update(articleId, parsed.data);
+  const updatedArticle = await articleRepository.update(articleId, {
+    ...parsed.data,
+    slug: newSlug,
+  });
 
   logger.info("Artigo atualizado por admin", {
     articleId: updatedArticle.id,
     title: updatedArticle.title,
   });
 
-  return NextResponse.json(updatedArticle, { status: 200 });
+  return NextResponse.json({ article: updatedArticle }, { status: 200 });
 }
