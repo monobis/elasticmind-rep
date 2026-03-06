@@ -1,10 +1,9 @@
-import { prisma } from "@/lib/prisma";
 import { validateAdmin } from "@/lib/validateAdmin";
 import { messageRepository } from "@/repositories/message.reporitory";
 import { logger } from "@/utils/logger";
 import { NextResponse, type NextRequest } from "next/server";
 
-export async function POST(
+export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ messageId: string }> },
 ) {
@@ -24,5 +23,5 @@ export async function POST(
   await messageRepository.delete(existing.id);
   logger.warn("Mensagem excluída por admin", { messageId: existing.id });
 
-  return NextResponse.json({}, { status: 202 });
+  return NextResponse.json({}, { status: 204 });
 }
