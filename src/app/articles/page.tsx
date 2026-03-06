@@ -1,120 +1,116 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./page.module.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { CardArticle } from "@/components/CardArticle";
-import { articles } from "@/database/data";
 import { useRouter } from "next/navigation";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
+import { ArrowRight, Clock, ChevronDown } from "react-feather";
+import { useGet } from "@/hooks/use-api";
+
+interface Article {
+  id: string;
+  title: string;
+  description: string;
+  image: string | null;
+  slug: string;
+  createdAt: string;
+}
+
+interface ArticleData {
+  articles: Article[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+function formatDate(dateString: string) {
+  return new Date(dateString).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 export default function Articles() {
   const router = useRouter();
-  const [selectedCategory, setSelectedCategory] = useState("TODOS");
+  const [page, setPage] = useState(1);
+  const [allArticles, setAllArticles] = useState<Article[]>([]);
 
-  const categories = [
-    "TODOS",
-    "POPULARES",
-    "RECENTES",
-    "ELASTICMIND",
-    "NOTÍCIAS",
-    "MUNDO",
-  ];
-
-  const principalArticle = articles.find(
-    (article) => article.principal === true,
+  const { data, isLoading } = useGet<ArticleData>(
+    `/api/articles?page=${page}&limit=6`,
   );
 
-  const filteredArticles =
-    selectedCategory === "TODOS"
-      ? articles.filter((article) => !article.principal)
-      : articles.filter(
-          (article) =>
-            !article.principal &&
-            article.category.toLowerCase() === selectedCategory.toLowerCase(),
-        );
+  useEffect(() => {
+    if (!data?.articles) return;
+    setAllArticles((prev) => {
+      const existingIds = new Set(prev.map((a) => a.id));
+      const newOnes = data.articles.filter((a) => !existingIds.has(a.id));
+      return [...prev, ...newOnes];
+    });
+  }, [data]);
+
+  const featured = allArticles[0] ?? null;
+  const rest = allArticles.slice(1);
+  const hasMore = data?.pagination && page < data.pagination.totalPages;
 
   return (
     <main className={styles.main}>
       <Header />
 
+      {/* ── Hero / Featured ─────────────────────── */}
       <section className={styles.hero}>
         <div className={styles.heroNoise} />
         <div className={styles.heroGlow} />
-
         <div className={styles.heroBadge}>
           <span className={styles.heroBadgeDot} />
           Destaque
         </div>
 
-        <div className={styles.heroContent}>
-          <p className={styles.heroLabel}>Artigo principal</p>
-          <h1 className={styles.heroTitle}>
-            {principalArticle && principalArticle.title}
-          </h1>
+        {featured && (
+          <>
+            {featured.image && (
+              <div className={styles.heroImageWrapper}>
+                <img
+                  src={featured.image}
+                  alt={featured.title}
+                  className={styles.heroImage}
+                />
+                <div className={styles.heroImageOverlay} />
+              </div>
+            )}
 
-          <p className={styles.heroDescription}>
-            {principalArticle && principalArticle.description}
-          </p>
-
-          <button
-            className={styles.heroButton}
-            onClick={() =>
-              principalArticle &&
-              router.push(`/articles/${principalArticle.id}`)
-            }
-          >
-            <span>Ler artigo</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M3 8H13M13 8L9 4M13 8L9 12"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-
-        <div className={styles.heroMeta}>
-          {principalArticle && (
-            <>
-              <span className={styles.heroCategory}>
-                {principalArticle.category}
-              </span>
-              <span className={styles.heroDivider}>·</span>
-              <span className={styles.heroAuthor}>
-                {principalArticle.author}
-              </span>
-            </>
-          )}
-        </div>
-      </section>
-
-      <section className={styles.categoriesWrapper}>
-        <Swiper spaceBetween={8} slidesPerView="auto" grabCursor={true}>
-          {categories.map((category, index) => (
-            <SwiperSlide key={index} style={{ width: "auto" }}>
+            <div className={styles.heroContent}>
+              <p className={styles.heroLabel}>Artigo em destaque</p>
+              <h1 className={styles.heroTitle}>{featured.title}</h1>
+              <p className={styles.heroDescription}>{featured.description}</p>
               <button
-                className={`${styles.categoryChip} ${
-                  selectedCategory === category ? styles.categoryChipActive : ""
-                }`}
-                onClick={() => setSelectedCategory(category)}
+                className={styles.heroButton}
+                onClick={() => router.push(`/articles/${featured.slug}`)}
               >
-                {category}
+                <span>Ler artigo</span>
+                <ArrowRight size={16} />
               </button>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+            </div>
+
+            <div className={styles.heroMeta}>
+              <Clock size={12} />
+              <span>{formatDate(featured.createdAt)}</span>
+            </div>
+          </>
+        )}
+
+        {isLoading && !featured && <div className={styles.heroSkeleton} />}
       </section>
 
-      <section className={styles.articlesSection} id="articles">
+      {/* ── Grid ────────────────────────────────── */}
+      <section className={styles.articlesSection}>
         <header className={styles.sectionHeader}>
           <div className={styles.sectionEyebrow}>
             <span className={styles.eyebrowLine} />
-            <span>ELASTICMIND — {new Date().getFullYear()}</span>
+            <span>ELASTICMIND — BLOG</span>
           </div>
           <h2 className={styles.sectionTitle}>
             Tecnologia aplicada
@@ -128,23 +124,65 @@ export default function Articles() {
         </header>
 
         <div className={styles.articlesGrid}>
-          {filteredArticles.map((article) => (
-            <CardArticle
+          {rest.map((article, i) => (
+            <article
               key={article.id}
-              id={article.id}
-              image={article.image}
-              sector={article.sector}
-              title={article.title}
-              description={article.description}
-              author={article.author}
-              authorPosition={article.authorPosition}
-              category={article.category}
-            />
+              className={styles.card}
+              style={{ animationDelay: `${i * 60}ms` }}
+              onClick={() => router.push(`/articles/${article.slug}`)}
+            >
+              <div className={styles.cardImageWrapper}>
+                {article.image ? (
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className={styles.cardImage}
+                  />
+                ) : (
+                  <div className={styles.cardImageFallback} />
+                )}
+              </div>
+
+              <div className={styles.cardBody}>
+                <div className={styles.cardMeta}>
+                  <Clock size={11} />
+                  <span>{formatDate(article.createdAt)}</span>
+                </div>
+                <h3 className={styles.cardTitle}>{article.title}</h3>
+                <p className={styles.cardDescription}>{article.description}</p>
+                <span className={styles.cardLink}>
+                  Ler artigo <ArrowRight size={13} />
+                </span>
+              </div>
+            </article>
           ))}
+
+          {isLoading &&
+            Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className={styles.skeletonCard} />
+            ))}
         </div>
+
+        {!isLoading && hasMore && (
+          <div className={styles.loadMoreWrapper}>
+            <button
+              className={styles.loadMoreButton}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              <span>Ver mais artigos</span>
+              <ChevronDown size={16} />
+            </button>
+          </div>
+        )}
+
+        {!isLoading && allArticles.length === 0 && (
+          <div className={styles.emptyState}>
+            <p>Nenhum artigo publicado ainda.</p>
+          </div>
+        )}
       </section>
 
-      <div className={styles.footer}>
+      <div className={styles.footerWrapper}>
         <Footer />
       </div>
     </main>
