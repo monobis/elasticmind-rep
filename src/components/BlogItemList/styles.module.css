@@ -1,6 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
+  height: 420px; /* altura fixa — todos os cards idênticos */
   border-radius: 1.2rem;
   background: linear-gradient(
     160deg,
@@ -22,30 +23,53 @@
   border-color: color-mix(in srgb, var(--color-rose-300) 25%, transparent);
 }
 
+/* ── Imagem ─────────────────────────────────────── */
+
 .imageWrapper {
   width: 100%;
-  overflow: hidden;
+  height: 200px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .imageBanner {
   width: 100%;
-  height: 200px;
+  height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
+}
+
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-violet-600) 30%, var(--color-gray-700)),
+    var(--color-gray-700)
+  );
 }
 
 .container:hover .imageBanner {
   transform: scale(1.04);
 }
 
+/* ── Conteúdo ────────────────────────────────────── */
+
 .content {
   display: flex;
   flex-direction: column;
+  justify-content: space-between; /* textBlock em cima, botão embaixo */
   flex: 1;
-  gap: 0.7rem;
   padding: 1.2rem 1.4rem 1.4rem;
+  min-height: 0; /* necessário para flex funcionar com overflow */
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow: hidden;
 }
 
 .title {
@@ -63,15 +87,16 @@
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--color-gray-100) 68%, transparent);
   line-height: 1.6;
-  flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
+/* ── Botão ───────────────────────────────────────── */
+
 .button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   align-self: flex-start;
@@ -82,7 +107,8 @@
   font-size: 0.82rem;
   padding: 0.4rem 1rem;
   cursor: pointer;
-  margin-top: 0.4rem;
+  margin-top: 0.8rem;
+  flex-shrink: 0;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
@@ -93,8 +119,14 @@
   color: var(--color-white);
 }
 
+/* ── Responsivo ──────────────────────────────────── */
+
 @media (max-width: 768px) {
-  .imageBanner {
+  .container {
+    height: 390px;
+  }
+
+  .imageWrapper {
     height: 170px;
   }
 
@@ -108,7 +140,11 @@
 }
 
 @media (max-width: 500px) {
-  .imageBanner {
+  .container {
+    height: 370px;
+  }
+
+  .imageWrapper {
     height: 150px;
   }
 }

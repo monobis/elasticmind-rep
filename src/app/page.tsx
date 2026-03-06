@@ -2,27 +2,21 @@
 import { Header } from "@/components/Header";
 import styles from "./page.module.css";
 import { ArrowDown } from "react-feather";
-import {
-  blogPosts,
-  businesses,
-  feedbacks,
-  priorities,
-  services,
-} from "@/database/data";
+import { businesses, feedbacks, priorities, services } from "@/database/data";
 import { CardPriority } from "@/components/CardPriority";
 import { CardService } from "@/components/CardService";
 import { CardBusinesses } from "@/components/CardBusinesses";
 import { CardFeedback } from "@/components/CardFeedback";
 import { SwiperSlide } from "swiper/react";
 import { Slider } from "@/components/Slider";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BlogItemList } from "@/components/BlogItemList";
 import { Footer } from "@/components/Footer";
 import { handleScrollToSection } from "@/utils/scrollUtils";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { usePost } from "@/hooks/use-api";
+import { useGet, usePost } from "@/hooks/use-api";
 import { toast } from "sonner";
 
 const contactSchema = z.object({
@@ -43,10 +37,30 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
+interface Article {
+  id: string;
+  title: string;
+  description: string;
+  image: string | null;
+  slug: string;
+  createdAt: string;
+}
+
+interface ArticleData {
+  articles: Article[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
 export default function Home() {
   const [service, setService] = useState<string>("");
   const [serviceError, setServiceError] = useState<string>("");
-  const [showAllBlogs, setShowAllBlogs] = useState(false);
+  const [articlesPage, setArticlesPage] = useState(1);
+  const [allArticles, setAllArticles] = useState<Article[]>([]);
 
   const {
     register,
@@ -56,6 +70,23 @@ export default function Home() {
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
+
+  const { data: articleData, isLoading: isLoadingArticles } =
+    useGet<ArticleData>(`/api/articles?page=${articlesPage}&limit=3`);
+
+  useEffect(() => {
+    if (!articleData?.articles) return;
+    setAllArticles((prev) => {
+      const existingIds = new Set(prev.map((a) => a.id));
+      const newOnes = articleData.articles.filter(
+        (a) => !existingIds.has(a.id),
+      );
+      return [...prev, ...newOnes];
+    });
+  }, [articleData]);
+
+  const hasMore =
+    articleData?.pagination && articlesPage < articleData.pagination.totalPages;
 
   const { mutate: sendContact, isPending } = usePost("/api/contact", {
     onSuccess: () => {
@@ -387,22 +418,30 @@ export default function Home() {
         <div id="blog" className={styles.blogContent}>
           <h1 className={styles.blogListTitle}>Blog</h1>
           <div className={styles.blogList}>
-            {blogPosts
-              .slice(0, showAllBlogs ? blogPosts.length : 3)
-              .map((post) => (
-                <BlogItemList
-                  key={post.id}
-                  image={post.image}
-                  title={post.title}
-                  description={post.description}
-                />
-              ))}
-            <button
-              onClick={() => setShowAllBlogs(!showAllBlogs)}
-              className={styles.buttonReadMoreBlogs}
-            >
-              {showAllBlogs ? "Ver posts recentes" : "Ver mais posts"}
-            </button>
+            {allArticles.map((article) => (
+              <BlogItemList
+                key={article.id}
+                image={article.image as string}
+                title={article.title}
+                description={article.description}
+                slug={article.slug}
+              />
+            ))}
+
+            {isLoadingArticles && (
+              <div className={styles.blogLoading}>
+                <div className={styles.blogSpinner} />
+              </div>
+            )}
+
+            {!isLoadingArticles && hasMore && (
+              <button
+                onClick={() => setArticlesPage((p) => p + 1)}
+                className={styles.buttonReadMoreBlogs}
+              >
+                Ver mais posts
+              </button>
+            )}
           </div>
         </div>
       </section>
