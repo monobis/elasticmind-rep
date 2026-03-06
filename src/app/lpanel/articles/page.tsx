@@ -14,7 +14,7 @@ import {
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, usePost, useDelete, usePatch } from "@/hooks/use-api";
+import { useGet, usePost, usePatch } from "@/hooks/use-api";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -37,12 +37,24 @@ import {
 } from "react-feather";
 
 interface Article {
-  id: number;
+  id: string;
   title: string;
   description: string;
   slug: string;
   published: boolean;
   createdAt: string;
+}
+
+interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+interface ArticleData {
+  articles: Article[];
+  pagination: Pagination;
 }
 
 const articleSchema = z.object({
@@ -226,19 +238,20 @@ function ImageDropzone({
 export default function Articles() {
   const router = useRouter();
   const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [page, setPage] = useState(1);
 
-  const {
-    data: articles,
-    isLoading,
-    refetch,
-  } = useGet<Article[]>("/api/admin/articles");
+  const { data, isLoading, refetch } = useGet<ArticleData>(
+    `/api/backoffice/articles?page=${page}`,
+  );
+
+  const articles = data?.articles ?? [];
+  const pagination = data?.pagination;
 
   const { mutate: createArticle, isPending: isCreating } = usePost(
-    "/api/admin/articles",
+    "/api/backoffice/articles",
     {
-      headers: { "Content-Type": "multipart/form-data" },
       onSuccess: () => {
         toast.success("Artigo criado com sucesso!");
         setShowForm(false);
@@ -259,7 +272,13 @@ export default function Articles() {
     onError: () => toast.error("Erro ao atualizar status."),
   });
 
-  const { mutate: deleteArticle } = useDelete();
+  const { mutate: deleteArticle } = usePost("", {
+    onSuccess: () => {
+      toast.success("Artigo excluído com sucesso!");
+      refetch();
+    },
+    onError: () => toast.error("Erro ao excluir artigo."),
+  });
 
   const {
     register,
@@ -356,9 +375,9 @@ export default function Articles() {
             <div>
               <h1 className={styles.title}>Artigos</h1>
               <p className={styles.subtitle}>
-                {articles?.length ?? 0} artigo
-                {articles?.length !== 1 ? "s" : ""} cadastrado
-                {articles?.length !== 1 ? "s" : ""}
+                {pagination?.total ?? 0} artigo
+                {(pagination?.total ?? 0) !== 1 ? "s" : ""} cadastrado
+                {(pagination?.total ?? 0) !== 1 ? "s" : ""}
               </p>
             </div>
             {!showForm && (
@@ -486,14 +505,14 @@ export default function Articles() {
             </div>
           )}
 
-          {!isLoading && articles?.length === 0 && !showForm && (
+          {!isLoading && articles.length === 0 && !showForm && (
             <div className={styles.emptyState}>
               <Edit2 size={40} className={styles.emptyIcon} />
               <p className={styles.emptyText}>Nenhum artigo criado ainda.</p>
             </div>
           )}
 
-          {!isLoading && articles && articles.length > 0 && (
+          {!isLoading && articles.length > 0 && (
             <ul className={styles.list}>
               {articles.map((article) => (
                 <li key={article.id} className={styles.card}>
@@ -519,7 +538,7 @@ export default function Articles() {
                       className={styles.actionButton}
                       onClick={() =>
                         togglePublish({
-                          url: `/api/admin/articles/${article.id}`,
+                          url: `/api/backoffice/articles/${article.id}/publish`,
                           data: { published: !article.published },
                         })
                       }
@@ -538,7 +557,7 @@ export default function Articles() {
                       className={styles.deleteButton}
                       onClick={() =>
                         deleteArticle({
-                          url: `/api/admin/articles/${article.id}`,
+                          url: `/api/backoffice/articles/${article.id}/delete`,
                         })
                       }
                     >
@@ -549,6 +568,28 @@ export default function Articles() {
                 </li>
               ))}
             </ul>
+          )}
+
+          {pagination && pagination.totalPages > 1 && (
+            <div className={styles.pagination}>
+              <button
+                className={styles.pageButton}
+                onClick={() => setPage((p) => p - 1)}
+                disabled={page === 1}
+              >
+                Anterior
+              </button>
+              <span className={styles.pageInfo}>
+                {page} / {pagination.totalPages}
+              </span>
+              <button
+                className={styles.pageButton}
+                onClick={() => setPage((p) => p + 1)}
+                disabled={page === pagination.totalPages}
+              >
+                Próxima
+              </button>
+            </div>
           )}
         </div>
       </div>
