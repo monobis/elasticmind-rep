@@ -584,12 +584,14 @@ export default function Articles() {
                   )}
 
                   <div className={styles.cardFooter}>
-                    <button
-                      className={styles.viewButton}
-                      onClick={() => router.push(`/articles/${article.slug}`)}
-                    >
-                      <ExternalLink size={14} /> <span>Ver artigo</span>
-                    </button>
+                    {article.published && (
+                      <button
+                        className={styles.viewButton}
+                        onClick={() => router.push(`/articles/${article.slug}`)}
+                      >
+                        <ExternalLink size={14} /> <span>Ver artigo</span>
+                      </button>
+                    )}
                     <div className={styles.cardFooterRight}>
                       <button
                         className={styles.actionButton}
