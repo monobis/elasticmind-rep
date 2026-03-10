@@ -59,3 +59,40 @@ model Article {
 
   @@map("articles")
 }
+
+model ContactInfo {
+  id        String   @id @default(uuid())
+  email     String?
+  phone     String?
+  address   String?
+  updatedAt DateTime @updatedAt
+
+  socials   SocialLink[]
+
+  @@map("contact_info")
+}
+
+model SocialLink {
+  id            String      @id @default(uuid())
+  platform      SocialPlatform
+  url           String
+  visible       Boolean     @default(true)
+  order         Int         @default(0)
+  contactInfoId String
+  contactInfo   ContactInfo @relation(fields: [contactInfoId], references: [id], onDelete: Cascade)
+
+  @@map("social_links")
+}
+
+enum SocialPlatform {
+  GITHUB
+  LINKEDIN
+  X
+  INSTAGRAM
+  FACEBOOK
+  YOUTUBE
+  TIKTOK
+  WHATSAPP
+
+  @@map("social_platform")
+}
