@@ -1,7 +1,13 @@
 "use client";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
-import { MessageSquare, FileText, LogOut, ArrowRight } from "react-feather";
+import {
+  MessageSquare,
+  FileText,
+  LogOut,
+  ArrowRight,
+  Share2,
+} from "react-feather";
 import { usePost } from "@/hooks/use-api";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
@@ -20,6 +26,13 @@ const menuItems = [
     description: "Crie e edite os posts do blog",
     href: "/lpanel/articles",
     accent: "violet",
+  },
+  {
+    icon: Share2,
+    label: "Informações de Contato",
+    description: "Atualize os dados exibidos no rodapé do site",
+    href: "/lpanel/contact",
+    accent: "rose",
   },
 ];
 
