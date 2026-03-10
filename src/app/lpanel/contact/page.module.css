@@ -656,6 +656,21 @@
   animation: spin 0.7s linear infinite;
 }
 
+.fieldError {
+  font-size: 0.75rem;
+  color: #ff6b8a;
+  margin: 0.25rem 0 0;
+}
+
+.inputWrapError {
+  border-color: color-mix(in srgb, #ff6b8a 50%, transparent) !important;
+}
+
+.inputError {
+  border-color: color-mix(in srgb, #ff6b8a 50%, transparent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #ff6b8a 10%, transparent) !important;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

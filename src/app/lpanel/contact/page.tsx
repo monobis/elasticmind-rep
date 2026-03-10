@@ -14,30 +14,56 @@ import {
   EyeOff,
   AlertTriangle,
   X,
-} from "react-feather";
-import {
   GitHub,
   Linkedin,
-  Twitter,
   Instagram,
   Facebook,
   Youtube,
+  Twitter,
 } from "react-feather";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
-import { useGet, usePost, useDelete } from "@/hooks/use-api";
+import { useGet, usePost, usePatch, useDelete } from "@/hooks/use-api";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-type SocialPlatform =
-  | "GITHUB"
-  | "LINKEDIN"
-  | "TWITTER"
-  | "INSTAGRAM"
-  | "FACEBOOK"
-  | "YOUTUBE"
-  | "TIKTOK"
-  | "WHATSAPP";
+const contactSchema = z.object({
+  email: z.string().email("E-mail inválido.").or(z.literal("")).optional(),
+  phone: z
+    .string()
+    .regex(
+      /^[\d\s\+\(\)\-]+$/,
+      "Telefone inválido. Use apenas números e símbolos como +, ( ) e -.",
+    )
+    .or(z.literal(""))
+    .optional(),
+  address: z
+    .string()
+    .min(5, "Endereço muito curto.")
+    .or(z.literal(""))
+    .optional(),
+});
+
+const socialSchema = z.object({
+  platform: z.enum([
+    "GITHUB",
+    "LINKEDIN",
+    "X",
+    "INSTAGRAM",
+    "FACEBOOK",
+    "YOUTUBE",
+    "TIKTOK",
+    "WHATSAPP",
+  ]),
+  url: z.string().url("URL inválida. Ex: https://instagram.com/empresa"),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
+type SocialFormData = z.infer<typeof socialSchema>;
+type SocialPlatform = SocialFormData["platform"];
 
 interface SocialLink {
   id: string;
@@ -48,7 +74,7 @@ interface SocialLink {
 }
 
 interface ContactInfo {
-  id: string;
+  id: string | null;
   email: string | null;
   phone: string | null;
   address: string | null;
@@ -58,7 +84,7 @@ interface ContactInfo {
 const PLATFORM_OPTIONS: { value: SocialPlatform; label: string }[] = [
   { value: "GITHUB", label: "GitHub" },
   { value: "LINKEDIN", label: "LinkedIn" },
-  { value: "TWITTER", label: "Twitter" },
+  { value: "X", label: "X (Twitter)" },
   { value: "INSTAGRAM", label: "Instagram" },
   { value: "FACEBOOK", label: "Facebook" },
   { value: "YOUTUBE", label: "YouTube" },
@@ -73,7 +99,7 @@ function PlatformIcon({ platform }: { platform: SocialPlatform }) {
       return <GitHub size={size} />;
     case "LINKEDIN":
       return <Linkedin size={size} />;
-    case "TWITTER":
+    case "X":
       return <Twitter size={size} />;
     case "INSTAGRAM":
       return <Instagram size={size} />;
@@ -95,41 +121,55 @@ export default function ContactPage() {
     refetch,
   } = useGet<ContactInfo>("/api/backoffice/contact");
 
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
   const [socials, setSocials] = useState<SocialLink[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const [newPlatform, setNewPlatform] = useState<SocialPlatform>("INSTAGRAM");
-  const [newUrl, setNewUrl] = useState("");
   const [showAddForm, setShowAddForm] = useState(false);
+
+  const {
+    register: registerContact,
+    handleSubmit: handleContactSubmit,
+    reset: resetContact,
+    formState: { errors: contactErrors },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: { email: "", phone: "", address: "" },
+  });
+
+  const {
+    register: registerSocial,
+    handleSubmit: handleSocialSubmit,
+    reset: resetSocial,
+    formState: { errors: socialErrors },
+  } = useForm<SocialFormData>({
+    resolver: zodResolver(socialSchema),
+    defaultValues: { platform: "INSTAGRAM", url: "" },
+  });
 
   useEffect(() => {
     if (contactData) {
-      setEmail(contactData.email ?? "");
-      setPhone(contactData.phone ?? "");
-      setAddress(contactData.address ?? "");
+      resetContact({
+        email: contactData.email ?? "",
+        phone: contactData.phone ?? "",
+        address: contactData.address ?? "",
+      });
       setSocials(contactData.socials ?? []);
     }
-  }, [contactData]);
+  }, [contactData, resetContact]);
 
-  const { mutate: saveContact, isPending: isSaving } = usePost(
-    "/api/backoffice/contact",
-    {
-      onSuccess: () => {
-        toast.success("Informações salvas com sucesso!");
-        refetch();
-      },
-      onError: () => toast.error("Erro ao salvar informações."),
+  const { mutate: saveContact, isPending: isSaving } = usePatch({
+    onSuccess: () => {
+      toast.success("Informações salvas com sucesso!");
+      refetch();
     },
-  );
+    onError: () => toast.error("Erro ao salvar informações."),
+  });
 
   const { mutate: addSocial, isPending: isAdding } = usePost(
     "/api/backoffice/contact/socials",
     {
       onSuccess: () => {
         toast.success("Rede social adicionada!");
-        setNewUrl("");
+        resetSocial({ platform: "INSTAGRAM", url: "" });
         setShowAddForm(false);
         refetch();
       },
@@ -137,30 +177,26 @@ export default function ContactPage() {
     },
   );
 
-  const { mutate: toggleSocial } = usePost(
-    "/api/backoffice/contact/socials/toggle",
-    {
-      onSuccess: () => refetch(),
-      onError: () => toast.error("Erro ao atualizar visibilidade."),
-    },
-  );
+  const { mutate: toggleSocial } = usePatch({
+    onSuccess: () => refetch(),
+    onError: () => toast.error("Erro ao atualizar visibilidade."),
+  });
 
   const { mutate: deleteSocial, isPending: isDeleting } = useDelete();
 
-  function handleSave() {
-    saveContact({ email, phone, address });
+  function onContactSubmit(data: ContactFormData) {
+    saveContact({ url: "/api/backoffice/contact", data });
   }
 
-  function handleAddSocial() {
-    if (!newUrl.trim()) {
-      toast.error("Informe a URL da rede social.");
-      return;
-    }
-    addSocial({ platform: newPlatform, url: newUrl, visible: true });
+  function onSocialSubmit(data: SocialFormData) {
+    addSocial({ platform: data.platform, url: data.url, visible: true });
   }
 
   function handleToggleVisibility(social: SocialLink) {
-    toggleSocial({ id: social.id, visible: !social.visible });
+    toggleSocial({
+      url: "/api/backoffice/contact/socials/toggle",
+      data: { id: social.id, visible: !social.visible },
+    });
   }
 
   function handleDeleteConfirm() {
@@ -228,51 +264,69 @@ export default function ContactPage() {
               <div className={styles.fieldGroup}>
                 <div className={styles.field}>
                   <label className={styles.label}>E-mail</label>
-                  <div className={styles.inputWrap}>
+                  <div
+                    className={`${styles.inputWrap} ${contactErrors.email ? styles.inputWrapError : ""}`}
+                  >
                     <Mail size={14} className={styles.inputIcon} />
                     <input
                       className={styles.input}
                       type="email"
                       placeholder="contato@empresa.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      {...registerContact("email")}
                     />
                   </div>
+                  {contactErrors.email && (
+                    <p className={styles.fieldError}>
+                      {contactErrors.email.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className={styles.field}>
                   <label className={styles.label}>Telefone</label>
-                  <div className={styles.inputWrap}>
+                  <div
+                    className={`${styles.inputWrap} ${contactErrors.phone ? styles.inputWrapError : ""}`}
+                  >
                     <Phone size={14} className={styles.inputIcon} />
                     <input
                       className={styles.input}
                       type="tel"
                       placeholder="+55 (11) 99999-9999"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      {...registerContact("phone")}
                     />
                   </div>
+                  {contactErrors.phone && (
+                    <p className={styles.fieldError}>
+                      {contactErrors.phone.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className={styles.field}>
                   <label className={styles.label}>Endereço</label>
-                  <div className={styles.inputWrap}>
+                  <div
+                    className={`${styles.inputWrap} ${contactErrors.address ? styles.inputWrapError : ""}`}
+                  >
                     <MapPin size={14} className={styles.inputIcon} />
                     <input
                       className={styles.input}
                       type="text"
                       placeholder="Rua da Tecnologia, 123 — SP, Brasil"
-                      value={address}
-                      onChange={(e) => setAddress(e.target.value)}
+                      {...registerContact("address")}
                     />
                   </div>
+                  {contactErrors.address && (
+                    <p className={styles.fieldError}>
+                      {contactErrors.address.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className={styles.saveRow}>
                 <button
                   className={`${styles.saveButton} ${isSaving ? styles.saveButtonLoading : ""}`}
-                  onClick={handleSave}
+                  onClick={handleContactSubmit(onContactSubmit)}
                   disabled={isSaving}
                 >
                   {isSaving ? (
@@ -295,7 +349,10 @@ export default function ContactPage() {
                 </h2>
                 <button
                   className={`${styles.addButton} ${showAddForm ? styles.addButtonActive : ""}`}
-                  onClick={() => setShowAddForm((v) => !v)}
+                  onClick={() => {
+                    setShowAddForm((v) => !v);
+                    resetSocial({ platform: "INSTAGRAM", url: "" });
+                  }}
                 >
                   {showAddForm ? <X size={14} /> : <Plus size={14} />}
                   <span>{showAddForm ? "Cancelar" : "Adicionar"}</span>
@@ -309,10 +366,7 @@ export default function ContactPage() {
                       <label className={styles.label}>Plataforma</label>
                       <select
                         className={styles.select}
-                        value={newPlatform}
-                        onChange={(e) =>
-                          setNewPlatform(e.target.value as SocialPlatform)
-                        }
+                        {...registerSocial("platform")}
                       >
                         {PLATFORM_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -321,23 +375,25 @@ export default function ContactPage() {
                         ))}
                       </select>
                     </div>
-
                     <div className={`${styles.field} ${styles.fieldGrow}`}>
                       <label className={styles.label}>URL</label>
                       <input
-                        className={styles.input}
+                        className={`${styles.input} ${socialErrors.url ? styles.inputError : ""}`}
                         type="url"
                         placeholder="https://instagram.com/empresa"
-                        value={newUrl}
-                        onChange={(e) => setNewUrl(e.target.value)}
+                        {...registerSocial("url")}
                       />
+                      {socialErrors.url && (
+                        <p className={styles.fieldError}>
+                          {socialErrors.url.message}
+                        </p>
+                      )}
                     </div>
                   </div>
-
                   <div className={styles.addFormActions}>
                     <button
                       className={`${styles.saveButton} ${isAdding ? styles.saveButtonLoading : ""}`}
-                      onClick={handleAddSocial}
+                      onClick={handleSocialSubmit(onSocialSubmit)}
                       disabled={isAdding}
                     >
                       {isAdding ? (
@@ -364,59 +420,61 @@ export default function ContactPage() {
 
               {socials.length > 0 && (
                 <ul className={styles.socialList}>
-                  {socials
+                  {[...socials]
                     .sort((a, b) => a.order - b.order)
                     .map((social) => (
                       <li key={social.id} className={styles.socialCard}>
-                        <div className={styles.socialInfo}>
-                          <div
-                            className={`${styles.socialIconWrap} ${!social.visible ? styles.socialIconMuted : ""}`}
-                          >
-                            <PlatformIcon platform={social.platform} />
+                        <div className={styles.socialRow}>
+                          <div className={styles.socialInfo}>
+                            <div
+                              className={`${styles.socialIconWrap} ${!social.visible ? styles.socialIconMuted : ""}`}
+                            >
+                              <PlatformIcon platform={social.platform} />
+                            </div>
+                            <div className={styles.socialDetails}>
+                              <span className={styles.socialPlatform}>
+                                {
+                                  PLATFORM_OPTIONS.find(
+                                    (o) => o.value === social.platform,
+                                  )?.label
+                                }
+                              </span>
+                              <span className={styles.socialUrl}>
+                                {social.url}
+                              </span>
+                            </div>
                           </div>
-                          <div className={styles.socialDetails}>
-                            <span className={styles.socialPlatform}>
-                              {
-                                PLATFORM_OPTIONS.find(
-                                  (o) => o.value === social.platform,
-                                )?.label
-                              }
-                            </span>
-                            <span className={styles.socialUrl}>
-                              {social.url}
-                            </span>
-                          </div>
-                        </div>
 
-                        <div className={styles.socialActions}>
-                          {!social.visible && (
-                            <span className={styles.hiddenBadge}>Oculto</span>
-                          )}
-                          <button
-                            className={styles.iconButton}
-                            onClick={() => handleToggleVisibility(social)}
-                            title={
-                              social.visible ? "Ocultar" : "Tornar visível"
-                            }
-                          >
-                            {social.visible ? (
-                              <Eye size={14} />
-                            ) : (
-                              <EyeOff size={14} />
+                          <div className={styles.socialActions}>
+                            {!social.visible && (
+                              <span className={styles.hiddenBadge}>Oculto</span>
                             )}
-                          </button>
-                          <button
-                            className={`${styles.iconButton} ${styles.iconButtonDanger} ${confirmDeleteId === social.id ? styles.iconButtonDangerActive : ""}`}
-                            onClick={() =>
-                              setConfirmDeleteId(
-                                confirmDeleteId === social.id
-                                  ? null
-                                  : social.id,
-                              )
-                            }
-                          >
-                            <Trash2 size={14} />
-                          </button>
+                            <button
+                              className={styles.iconButton}
+                              onClick={() => handleToggleVisibility(social)}
+                              title={
+                                social.visible ? "Ocultar" : "Tornar visível"
+                              }
+                            >
+                              {social.visible ? (
+                                <Eye size={14} />
+                              ) : (
+                                <EyeOff size={14} />
+                              )}
+                            </button>
+                            <button
+                              className={`${styles.iconButton} ${styles.iconButtonDanger} ${confirmDeleteId === social.id ? styles.iconButtonDangerActive : ""}`}
+                              onClick={() =>
+                                setConfirmDeleteId(
+                                  confirmDeleteId === social.id
+                                    ? null
+                                    : social.id,
+                                )
+                              }
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
                         </div>
 
                         {confirmDeleteId === social.id && (

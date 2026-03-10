@@ -6,11 +6,18 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function GET(req: NextRequest) {
   await validateAdmin(req);
 
-  const contactData = await prisma.contactInfo.findFirst({
-    include: { socials: true },
+  const contactInfo = await prisma.contactInfo.findFirst({
+    include: { socials: { orderBy: { order: "asc" } } },
   });
 
-  return NextResponse.json({ contactData }, { status: 200 });
+  if (!contactInfo) {
+    return NextResponse.json(
+      { id: null, email: null, phone: null, address: null, socials: [] },
+      { status: 200 },
+    );
+  }
+
+  return NextResponse.json(contactInfo, { status: 200 });
 }
 
 export async function PATCH(req: NextRequest) {
@@ -32,10 +39,12 @@ export async function PATCH(req: NextRequest) {
     ? await prisma.contactInfo.update({
         where: { id: existing.id },
         data: parsed.data,
+        include: { socials: { orderBy: { order: "asc" } } },
       })
     : await prisma.contactInfo.create({
         data: parsed.data,
+        include: { socials: { orderBy: { order: "asc" } } },
       });
 
-  return NextResponse.json({ contactInfo }, { status: 200 });
+  return NextResponse.json(contactInfo, { status: 200 });
 }
