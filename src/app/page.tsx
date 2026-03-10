@@ -18,6 +18,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useGet, usePost } from "@/hooks/use-api";
 import { toast } from "sonner";
+import type { ContactInfo, Prisma } from "@prisma/client";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Nome é obrigatório."),
