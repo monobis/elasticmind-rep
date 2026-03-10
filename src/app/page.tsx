@@ -88,7 +88,7 @@ export default function Home() {
   const hasMore =
     articleData?.pagination && articlesPage < articleData.pagination.totalPages;
 
-  const { mutate: sendContact, isPending } = usePost("/api/contact", {
+  const { mutate: sendMessage, isPending } = usePost("/api/message", {
     onSuccess: () => {
       toast.success("Mensagem enviada! Entraremos em contato em breve.");
       setService("");
@@ -112,7 +112,7 @@ export default function Home() {
       return;
     }
     setServiceError("");
-    sendContact({
+    sendMessage({
       name: data.name,
       email: data.email,
       phone: data.phone ?? null,
