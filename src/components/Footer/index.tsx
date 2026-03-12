@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import LogoHeaderWhite from "@/../public/logo-header-white.svg";
 import styles from "./styles.module.css";
@@ -10,9 +11,22 @@ import {
   Youtube,
   Share2,
 } from "react-feather";
-import { prisma } from "@/lib/prisma";
+import { useRouter } from "next/navigation";
+import { useGet } from "@/hooks/use-api";
 import type { SocialPlatform } from "@prisma/client";
-import { FooterClient } from "./footer-client";
+
+interface Social {
+  id: string;
+  platform: SocialPlatform;
+  url: string;
+}
+
+interface ContactInfo {
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  socials: Social[];
+}
 
 function SocialIcon({ platform }: { platform: SocialPlatform }) {
   const size = 20;
@@ -34,15 +48,9 @@ function SocialIcon({ platform }: { platform: SocialPlatform }) {
   }
 }
 
-export async function Footer() {
-  const contact = await prisma.contactInfo.findFirst({
-    include: {
-      socials: {
-        where: { visible: true },
-        orderBy: { order: "asc" },
-      },
-    },
-  });
+export function Footer() {
+  const router = useRouter();
+  const { data: contact } = useGet<ContactInfo>("/api/contact");
 
   return (
     <footer className={styles.containerFooter}>
@@ -51,7 +59,13 @@ export async function Footer() {
       <div className={styles.innerFooter}>
         <section className={styles.contentFooter}>
           <div className={styles.brandBlock}>
-            <FooterClient />
+            <div
+              className={styles.containerImg}
+              onClick={() => router.push("/")}
+            >
+              <Image src={LogoHeaderWhite} alt="Logo" priority width={130} />
+            </div>
+
             <p className={styles.tagline}>
               Soluções digitais para vender, operar e receber melhor.
             </p>
