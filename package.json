@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seed:articles": "tsx prisma/seed.articles.ts"
+
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
